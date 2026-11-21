@@ -137,6 +137,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .georow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px}
 .georow:hover{border-color:var(--accent)}
 .georow span{font-size:12px;color:var(--muted)}
+.whostar{font-size:12px;color:var(--star-ink);font-weight:500}
 .linkbtn.del{border-color:var(--line);color:var(--muted)}
 .linkbtn.del[data-armed]{border-color:var(--bad);color:var(--bad)}
 .hidsec{padding:14px 4px 4px;display:flex;flex-direction:column;gap:6px}
@@ -330,6 +331,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
     <div class="head">
       <h1>Tampa Trip</h1>
       <div class="sub" id="sub">12 月 28 日 – 1 月 2 日（暂定）· 自驾</div>
+      <div class="note" id="sync" hidden style="font-size:12.5px;color:var(--good)"></div>
       <div class="note" style="font-size:12.5px;color:var(--muted)">查看推荐和避雷 · 加星标 · 排每天行程 · 查两地车程</div>
       <div class="controls">
         <div class="seg" role="group" aria-label="类别">
@@ -368,6 +370,9 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
+<script>window.FIRE_CFG={"apiKey": "AIzaSyAPf_36Yo3iL76VGvy4yveHzLnv2MGYvzw", "authDomain": "tampatrip-2026.firebaseapp.com", "projectId": "tampatrip-2026", "storageBucket": "tampatrip-2026.firebasestorage.app", "messagingSenderId": "298481849553", "appId": "1:298481849553:web:81ee1113341089aac061f0"};</script>
 <script>
 const CATS={stay:"住",play:"玩",eat:"吃",other:"其他"};
 const SENT={good:"推荐",bad:"避雷",mixed:"褒贬",info:"信息"};
@@ -528,7 +533,7 @@ function popupHTML(p){
   byNote.sort((a,b)=>(isWinter(D.noteById[b.n])-isWinter(D.noteById[a.n])));
   const gm=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.approx?"":p.lat+","+p.lng))}`;
   const hero=p.photo?`<div class="hero"><img src="${p.photo.src}" alt="${esc(p.en)}">${p.photo.note?`<span class="gn">${esc(p.photo.note)}</span>`:""}<div class="cr">📷 <a href="${p.photo.page}" target="_blank" rel="noopener">${esc(p.photo.credit)}</a></div></div>`:`<div class="hero icon ${p.cat}">${p.icon}</div>`;
-  let h=`<div class="pop">${hero}<div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}<button class="staric${STARS.has(p.id)?" on":""}" data-star="${p.id}" title="${STARS.has(p.id)?"取消星标":"加星标"}" aria-label="${STARS.has(p.id)?"取消星标":"加星标"}" aria-pressed="${STARS.has(p.id)}">${starSVG(STARS.has(p.id))}</button></span></h3><div class="en">${esc(p.zh)} · ${AREA[p.area]||""}${p.approx?" · 位置约略":""}</div></div>${planMenuHTML(p.id)}
+  let h=`<div class="pop">${hero}<div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}<button class="staric${STARS.has(p.id)?" on":""}" data-star="${p.id}" title="${STARS.has(p.id)?"取消星标":"加星标"}" aria-label="${STARS.has(p.id)?"取消星标":"加星标"}" aria-pressed="${STARS.has(p.id)}">${starSVG(STARS.has(p.id))}</button></span></h3><div class="en">${esc(p.zh)} · ${AREA[p.area]||""}${p.approx?" · 位置约略":""}</div>${whoText(p.id)?`<div class="whostar">★ ${esc(whoText(p.id))} 标了</div>`:""}</div>${planMenuHTML(p.id)}
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="cnt ${p.cat}">${CATS[p.cat]} · 被 ${c} 篇帖子提到</span></div>
   ${navHTML(p)}
   <div class="rbtns"><button class="linkbtn" data-rf="${p.id}">从这里出发</button><button class="linkbtn" data-rt="${p.id}">到这里</button><button class="linkbtn del" data-hide="${p.id}">从地图删除</button></div>
@@ -663,7 +668,7 @@ function tabList(el){
   <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=ms.filter(m=>m.s==="good").length,b=ms.filter(m=>m.s==="bad").length;
     const on=STARS.has(p.id);
     return `<li class="prow${on?" starred":""}" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}${on?" starred":""}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span><span class="ct">${countOf(p)}</span></span>
-    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div><div class="pmeta"><span>${AREA[p.area]||""}</span>${g?`<span class="g">推荐 ${g}</span>`:""}${b?`<span class="b">避雷 ${b}</span>`:""}</div></div>
+    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div><div class="pmeta"><span>${AREA[p.area]||""}</span>${whoText(p.id)?`<span class="whostar">★ ${esc(whoText(p.id))}</span>`:""}${g?`<span class="g">推荐 ${g}</span>`:""}${b?`<span class="b">避雷 ${b}</span>`:""}</div></div>
     <button class="staric sm${on?" on":""}" data-star="${p.id}" title="${on?"取消星标":"加星标"}" aria-label="${on?"取消星标":"加星标"}" aria-pressed="${on}">${starSVG(on)}</button>
     <div class="drv"><span class="dl">开车</span><b>${dmin(p)}</b> 分钟${baseObj()&&baseObj().mine?"*":""}</div></li>`}).join("")}</ul>${(baseObj()&&baseObj().mine)||my.length?`<p class="note" style="padding:6px">* 涉及你自己加的地点时，车程按直线距离估算，误差约 ±20%。</p>`:""}`;
   if(HIDDEN.size){const hs=[...HIDDEN].map(id=>D.placeById[id]).filter(Boolean);
@@ -881,6 +886,7 @@ async function hidePlace(id,hide){
 }
 function applyStars(ids){STARS=new Set((ids||[]).filter(id=>D.placeById[id]));render()}
 async function toggleStar(id){
+  if(FIRE) return fireToggleStar(id);
   const next=new Set(STARS); next.has(id)?next.delete(id):next.add(id);
   STARS=next; render();
   const m=markers[id]; if(m&&state.sel===id){if(!map.hasLayer(m))m.addTo(map);m.openPopup()}
@@ -890,8 +896,44 @@ async function toggleStar(id){
 }
 
 /* ---------- my places ---------- */
+/* ---------- shared data on the public site (Firebase Firestore) ---------- */
+let FIRE=null, NAME="", STARWHO={};
+function tripKey(){const m=(location.hash||"").match(/t=([A-Za-z0-9]{10,40})/);if(m){save("trip",m[1]);return m[1]}return load("trip","")}
+function fireDB(){
+  if(!window.firebase||!window.FIRE_CFG) return null; const key=tripKey(); if(!key) return null;
+  try{if(!firebase.apps.length)firebase.initializeApp(window.FIRE_CFG);const fs=firebase.firestore();
+    return {kind:"fire",key,doc:p=>fs.doc(`trips/${key}/${p}`),collection:p=>fs.collection(`trips/${key}/${p}`),FV:firebase.firestore.FieldValue}}catch(e){return null}
+}
+function askName(force){
+  NAME=load("name","");
+  if(NAME&&!force) return Promise.resolve(NAME);
+  return new Promise(res=>{const m=$("#modal");
+    m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="你的昵称"><header><h2>你的昵称</h2><button class="x" id="mx" aria-label="关闭">×</button></header>
+    <div class="body"><form class="form" id="nmf"><label for="nm-in">星标和行程会显示是谁加的<input id="nm-in" maxlength="20" required placeholder="比如 Floria" value="${esc(NAME)}"></label><div class="row"><button class="btn" type="submit">好了</button></div></form></div></div>`;
+    m.hidden=false; $("#nm-in").focus();
+    $("#mx").onclick=()=>{closeModal();res(NAME||"")};
+    $("#nmf").onsubmit=e=>{e.preventDefault();NAME=$("#nm-in").value.trim().slice(0,20);save("name",NAME);closeModal();syncLine();res(NAME)};
+  });
+}
+function syncLine(){const el=$("#sync");if(!el)return;if(!FIRE){el.hidden=true;return}
+  el.hidden=false;el.innerHTML=`已连上共享数据，大家看到的是同一份 · ${NAME?`你是 <b>${esc(NAME)}</b> `:""}<button class="linkbtn" id="nm-edit" type="button" style="padding:0 8px">${NAME?"改昵称":"设置昵称"}</button>`;
+  $("#nm-edit").onclick=()=>askName(true)}
+function initFireStars(db){
+  db.collection("stars").onSnapshot(s=>{const w={};s.docs.forEach(d=>{const v=(d.data().who||[]).filter(x=>typeof x==="string");if(v.length)w[d.id]=v});
+    STARWHO=w;STARS=new Set(Object.keys(w).filter(id=>D.placeById[id]));render()},()=>{});
+}
+async function fireToggleStar(id){
+  const nm=await askName(); if(!nm){toast("先设置一个昵称，才能星标");return}
+  const who=STARWHO[id]||[], mine=who.includes(nm);
+  STARWHO={...STARWHO,[id]:mine?who.filter(x=>x!==nm):[...who,nm]}; if(!STARWHO[id].length)delete STARWHO[id];
+  STARS=new Set(Object.keys(STARWHO)); render();
+  const m=markers[id]; if(m&&state.sel===id){if(!map.hasLayer(m))m.addTo(map);m.openPopup()}
+  try{await FIRE.collection("stars").doc(id).set({who:mine?FIRE.FV.arrayRemove(nm):FIRE.FV.arrayUnion(nm),updated:Date.now()},{merge:true})}catch(e){toast("没能保存，检查一下网络")}
+}
+const whoText=id=>(FIRE&&STARWHO[id]&&STARWHO[id].length)?STARWHO[id].join("、"):"";
 async function initMy(){
   let db=null; try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db){db=fireDB(); if(db){FIRE=db;NAME=load("name","");syncLine()}}
   if(!db){myMode="local";applyPlan(load("plan",[]));applyHidden(load("hidden",[]));applyStars(load("stars",[]));setMY(load("my",[]));return}
   // For each saved setting: use the cloud copy; if the cloud has none yet but this browser does, upload it.
   planDoc=db.doc("prefs/plan");
@@ -902,10 +944,11 @@ async function initMy(){
   hideDoc.onSnapshot(s=>{if(s.exists)applyHidden(s.data().ids);
     else{const loc=load("hidden",[]);if(loc.length){applyHidden(loc);hideDoc.set({ids:[...HIDDEN],updated:Date.now()}).catch(()=>{})}}},
     ()=>{hideDoc=null;applyHidden(load("hidden",[]))});
+  if(db.kind==="fire"){initFireStars(db)}else{
   starDoc=db.doc("prefs/stars");
   starDoc.onSnapshot(s=>{if(s.exists)applyStars(s.data().ids);
     else{const loc=load("stars",[]);if(loc.length){applyStars(loc);starDoc.set({ids:[...STARS],updated:Date.now()}).catch(()=>{})}}},
-    ()=>{starDoc=null;applyStars(load("stars",[]))});
+    ()=>{starDoc=null;applyStars(load("stars",[]))});}
   myMode="db";myCol=db.collection("myplaces");let firstMy=true;
   myCol.onSnapshot(async s=>{const rows=s.docs.filter(d=>d.exists).map(d=>({...d.data(),_doc:d.id}));
     if(firstMy&&!rows.length){firstMy=false;const loc=load("my",[]);if(loc.length){for(const r of loc){const {_doc,...row}=r;try{await myCol.add(row)}catch(e){}}save("my",[]);return}}
