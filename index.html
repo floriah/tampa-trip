@@ -133,6 +133,10 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .htable td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .htable tr[data-go]{cursor:pointer}.htable tr[data-go]:hover td{background:var(--soft)}
 .htable .nopet td{color:var(--muted)}
+.geores{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.georow{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 10px;cursor:pointer;font:inherit;font-size:13px}
+.georow:hover{border-color:var(--accent)}
+.georow span{font-size:12px;color:var(--muted)}
 .linkbtn.del{border-color:var(--line);color:var(--muted)}
 .linkbtn.del[data-armed]{border-color:var(--bad);color:var(--bad)}
 .hidsec{padding:14px 4px 4px;display:flex;flex-direction:column;gap:6px}
@@ -653,7 +657,7 @@ function tabList(el){
   const myRows=my.map(p=>`<li class="prow" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}"><span class="ph">${p.icon}</span><span class="ct">我</span></span>
     <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(CATS[p.cat]||"")}</span></div><div class="pmeta"><span>${esc(p.note||"我加的地点")}</span></div></div>
     <span></span><div class="drv">${p.id===state.base?"<b>起点</b>":`<span class="dl">开车</span><b>${dmin(p)}</b> 分钟*`}</div></li>`).join("");
-  el.innerHTML=`<div class="mysec"><div class="h"><span>我的地点 · ${MY.length}${myMode==="local"?"（只存在这个浏览器）":""}</span><button class="linkbtn" data-add="stay">＋ 添加地点</button></div>
+  el.innerHTML=`<div class="mysec"><div class="h"><span>我的地点 · ${MY.length}${myMode==="local"?"（只存在这个浏览器）":""}</span><button class="linkbtn" data-add="play">＋ 添加地点</button></div>
     ${my.length?`<ul class="plist">${myRows}</ul>`:(MY.length?"":"")}</div>
   <div class="listhead"><span>${vis.length} 个地点 · ${state.q?`按和「${esc(state.q)}」的相关度排序`:"按被提到次数排序"}${state.winter?" · 仅冬天的帖子":""}</span><span>开车时间从 ${esc(bn)} 出发</span></div>
   <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=ms.filter(m=>m.s==="good").length,b=ms.filter(m=>m.s==="bad").length;
@@ -909,7 +913,7 @@ async function initMy(){
     ()=>{myMode="local";setMY(load("my",[]))});
 }
 function setMY(rows){
-  MY=rows.filter(r=>typeof r.lat==="number"&&typeof r.lng==="number"&&r.name).map(r=>({id:"my:"+r._doc,doc:r._doc,mine:true,en:String(r.name).slice(0,60),zh:"",name:String(r.name),note:String(r.note||"").slice(0,200),cat:["stay","play","eat"].includes(r.cat)?r.cat:"other",lat:r.lat,lng:r.lng,icon:r.cat==="stay"?"🏠":r.cat==="eat"?"🍴":"⭐"}));
+  MY=rows.filter(r=>typeof r.lat==="number"&&typeof r.lng==="number"&&r.name).map(r=>({id:"my:"+r._doc,doc:r._doc,mine:true,en:String(r.name).slice(0,60),zh:"",name:String(r.name),note:String(r.note||"").slice(0,200),link:/^https?:\/\//i.test(r.link||"")?String(r.link).slice(0,400):"",cat:["stay","play","eat"].includes(r.cat)?r.cat:"other",lat:r.lat,lng:r.lng,icon:r.cat==="stay"?"🏠":r.cat==="eat"?"🍴":"⭐"}));
   fillBases(); render();
 }
 function fillBases(){
@@ -923,37 +927,68 @@ function myPopupHTML(p){
   const gm=`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
   return `<div class="pop"><div class="hero icon ${p.cat}">${p.icon}</div><div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}</span></h3><div class="en">我加的地点 · ${CATS[p.cat]||""}</div></div>${planMenuHTML(p.id)}
   ${p.note?`<div class="tip">${esc(p.note)}</div>`:""}
+  ${p.link?`<a class="linkbtn" style="text-decoration:none;align-self:flex-start" href="${esc(p.link)}" target="_blank" rel="noopener">${/xhslink|xiaohongshu|rednote/i.test(p.link)?"打开小红书原帖":"打开链接"} ↗</a>`:""}
   ${navHTML(p)}
   <div class="rbtns"><button class="linkbtn" data-rf="${p.id}">从这里出发</button><button class="linkbtn" data-rt="${p.id}">到这里</button></div>
   <div class="dt">${D.bases.map(b=>`<div><b>${est(p,{lat:b[2],lng:b[3]}).min}</b>分钟<br>到${esc(b[1].replace(" / Westshore","").replace(" 市中心",""))}</div>`).join("")}</div>
   <div class="note">车程为估算（±20%）。在「车程从」里选它，地点列表就会按从这里出发的车程显示。</div>
   <div class="rbtns"><button class="linkbtn" style="border-color:var(--bad);color:var(--bad)" data-del="${p.doc}">删除这个地点</button></div></div>`;
 }
+// Read coordinates from "27.95, -82.45" or a full Google Maps URL (@lat,lng / !3dlat!4dlng / ?q=lat,lng).
+function parseLoc(s){s=String(s||"").trim();if(!s)return null;
+  const pats=[/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/,/@(-?\d+\.\d+),(-?\d+\.\d+)/,/[?&](?:q|query|ll|destination|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i,/^(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)$/];
+  for(const re of pats){const m=s.match(re);if(m)return {lat:+m[1],lng:+m[2]}}return null}
+let geoOK=null;
+async function geoSearch(q){
+  const u=`https://photon.komoot.io/api/?${new URLSearchParams({q,lat:27.95,lon:-82.6,limit:6,bbox:"-83.3,26.8,-81.5,29.6"})}`;
+  const r=await fetch(u); if(!r.ok) throw new Error("http "+r.status); const j=await r.json();
+  return (j.features||[]).map(f=>{const pr=f.properties||{};return {name:pr.name||pr.street||"",addr:[pr.housenumber,pr.street,pr.city||pr.town||pr.county].filter(Boolean).join(" "),lat:f.geometry.coordinates[1],lng:f.geometry.coordinates[0]}}).filter(x=>x.name);
+}
 function openAddForm(){
   const a=ADD, m=$("#modal");
-  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="添加我的地点"><header><h2>添加我的地点</h2><button class="x" id="mx" aria-label="关闭">×</button></header>
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="添加地点"><header><h2>添加地点</h2><button class="x" id="mx" aria-label="关闭">×</button></header>
   <div class="body"><form class="form" id="addf">
-    <label for="mf-name">名字<input id="mf-name" required maxlength="60" placeholder="比如：我们的酒店 Hyatt Place" value="${esc(a.name)}"></label>
+    <label for="mf-name">名字<input id="mf-name" required maxlength="60" placeholder="比如：Columbia Restaurant" value="${esc(a.name)}"></label>
     <label for="mf-cat">类别<select id="mf-cat">${["stay","play","eat","other"].map(c=>`<option value="${c}" ${a.cat===c?"selected":""}>${CATS[c]}</option>`).join("")}</select></label>
-    <label for="mf-note">地址 / 备注（可选）<input id="mf-note" maxlength="200" placeholder="比如：1200 W Cass St · 12/28–1/2 入住" value="${esc(a.note)}"></label>
-    <label for="mf-coord">位置<input id="mf-coord" placeholder="粘贴 Google 地图坐标，如 27.9506, -82.4572" value="${a.lat!=null?a.lat+", "+a.lng:""}"></label>
-    <div class="row"><button class="btn ghost" type="button" id="mf-pick">在地图上点选位置</button><span class="note">${a.lat!=null?"✓ 已选好位置":"在 Google 地图上右键一个地点，点第一行的坐标就能复制。"}</span></div>
+    <div class="geo" id="mf-geo"><label for="mf-q">搜索位置<input id="mf-q" placeholder="输入地点名或地址，比如 Columbia Restaurant Ybor" autocomplete="off" value="${esc(a.q||"")}"></label><div class="geores" id="mf-res"></div></div>
+    <label for="mf-coord">或者粘贴坐标 / Google 地图链接<input id="mf-coord" placeholder="27.9506, -82.4572 或 google.com/maps/... 的完整链接" value="${a.lat!=null?a.lat+", "+a.lng:""}"></label>
+    <div class="row"><button class="btn ghost" type="button" id="mf-pick">在地图上点选位置</button><span class="note" id="mf-locnote">${a.lat!=null?"✓ 已选好位置":""}</span></div>
+    <label for="mf-link">小红书 / 网页链接（可选）<input id="mf-link" maxlength="400" placeholder="粘贴小红书分享链接，弹窗里可以一键打开" value="${esc(a.link||"")}"></label>
+    <div class="note" id="mf-linknote" hidden>页面读不了小红书帖子的内容，名字和位置需要自己填。想要整理好的推荐和避雷，把链接发给 Claude。</div>
+    <label for="mf-note">备注（可选）<input id="mf-note" maxlength="200" placeholder="比如：朋友推荐 · 要预约" value="${esc(a.note)}"></label>
     <div class="err" id="mf-err"></div>
     <div class="row"><button class="btn" type="submit">保存</button><button class="btn ghost" type="button" id="mf-cancel">取消</button></div>
   </form></div></div>`;
   m.hidden=false;
-  const grab=()=>{a.name=$("#mf-name").value.trim();a.cat=$("#mf-cat").value;a.note=$("#mf-note").value.trim();const c=$("#mf-coord").value.match(/(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)/);if(c){a.lat=+c[1];a.lng=+c[2]}};
+  const setLoc=(lat,lng,label)=>{a.lat=+(+lat).toFixed(5);a.lng=+(+lng).toFixed(5);$("#mf-coord").value=a.lat+", "+a.lng;$("#mf-locnote").textContent="✓ 已选好位置"+(label?"："+label:"")};
+  const grab=()=>{a.name=$("#mf-name").value.trim();a.cat=$("#mf-cat").value;a.note=$("#mf-note").value.trim();a.link=$("#mf-link").value.trim();a.q=$("#mf-q").value.trim();const c=parseLoc($("#mf-coord").value);if(c){a.lat=c.lat;a.lng=c.lng}};
+  // name search (works where the page may reach OpenStreetMap; inside Claude it can't, so we hide it)
+  const res=$("#mf-res"); let qt, seq=0;
+  if(geoOK===false) $("#mf-geo").hidden=true;
+  $("#mf-q").addEventListener("input",e=>{clearTimeout(qt);const q=e.target.value.trim();if(q.length<3){res.innerHTML="";return}
+    qt=setTimeout(async()=>{const my=++seq;res.innerHTML=`<div class="note">搜索中…</div>`;
+      try{const list=await geoSearch(q);geoOK=true;if(my!==seq)return;
+        res.innerHTML=list.length?list.map((x,i)=>`<button type="button" class="georow" data-i="${i}"><b>${esc(x.name)}</b><span>${esc(x.addr)}</span></button>`).join(""):`<div class="note">没找到，换个写法，或者点地图选位置。</div>`;
+        res.querySelectorAll(".georow").forEach(b=>b.onclick=()=>{const x=list[+b.dataset.i];setLoc(x.lat,x.lng,x.name);if(!$("#mf-name").value.trim())$("#mf-name").value=x.name;res.innerHTML="";map.setView([x.lat,x.lng],Math.max(map.getZoom(),13))});
+      }catch(err){geoOK=false;$("#mf-geo").hidden=true;$("#mf-locnote").textContent="这里不能按名字搜索（Claude 里不允许连外部网站），请粘贴坐标 / Google 地图链接，或在地图上点选。"}
+    },400)});
+  $("#mf-coord").addEventListener("input",e=>{const v=e.target.value.trim();const c=parseLoc(v);
+    if(c){setLoc(c.lat,c.lng);e.target.value=v.startsWith("http")?c.lat+", "+c.lng:v}
+    else if(/goo\.gl|maps\.app/i.test(v)) $("#mf-locnote").textContent="这种短链接读不出坐标：在 Google 地图里点开地点，复制浏览器地址栏的完整链接，或右键复制坐标。"});
+  $("#mf-link").addEventListener("input",e=>{$("#mf-linknote").hidden=!/xhslink|xiaohongshu|rednote/i.test(e.target.value)});
+  if(/xhslink|xiaohongshu|rednote/i.test(a.link||"")) $("#mf-linknote").hidden=false;
   $("#mx").onclick=$("#mf-cancel").onclick=()=>{ADD=null;closeModal()};
   $("#mf-pick").onclick=()=>{grab();closeModal();startPick()};
   $("#addf").onsubmit=async e=>{e.preventDefault();grab();
     if(!a.name){$("#mf-err").textContent="请填写名字。";return}
-    if(a.lat==null||isNaN(a.lat)||Math.abs(a.lat)>90||Math.abs(a.lng)>180){$("#mf-err").textContent="请在地图上点选位置，或粘贴「纬度, 经度」坐标。";return}
+    if(a.lat==null||isNaN(a.lat)||Math.abs(a.lat)>90||Math.abs(a.lng)>180){$("#mf-err").textContent="还没有位置：搜索地点名、粘贴坐标 / Google 地图链接，或者在地图上点选。";return}
     if(hav(a,{lat:27.95,lng:-82.5})>300){$("#mf-err").textContent="这个位置离 Tampa 超过 300 英里，检查一下坐标顺序（纬度在前）。";return}
-    const row={name:a.name,cat:a.cat,note:a.note,lat:a.lat,lng:a.lng,created:Date.now()};
+    if(a.link&&!/^https?:\/\//i.test(a.link)){const m2=a.link.match(/https?:\/\/\S+/);a.link=m2?m2[0]:""}
+    const row={name:a.name,cat:a.cat,note:a.note,link:(a.link||"").slice(0,400),lat:a.lat,lng:a.lng,created:Date.now()};
     try{
       if(myMode==="db"&&myCol){await myCol.add(row)}
       else{const list=load("my",[]);list.push({...row,_doc:"loc"+Date.now()});save("my",list);setMY(list)}
-      ADD=null;closeModal();
+      ADD=null;closeModal();toast(`已添加 ${row.name}`);
     }catch(err){$("#mf-err").textContent="没能保存（"+(err&&err.code||"错误")+"），请稍后再试。"}
   };
   $("#mf-name").focus();
