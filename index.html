@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Tampa Trip</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+.leaflet-image-layer,.leaflet-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane,.leaflet-pane>canvas,.leaflet-pane>svg,.leaflet-tile,.leaflet-tile-container,.leaflet-zoom-box{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:0 0}.leaflet-safari .leaflet-tile{image-rendering:-webkit-optimize-contrast}.leaflet-safari .leaflet-tile-container{width:1600px;height:1600px;-webkit-transform-origin:0 0}.leaflet-marker-icon,.leaflet-marker-shadow{display:block}.leaflet-container .leaflet-overlay-pane svg{max-width:none!important;max-height:none!important}.leaflet-container .leaflet-marker-pane img,.leaflet-container .leaflet-shadow-pane img,.leaflet-container .leaflet-tile,.leaflet-container .leaflet-tile-pane img,.leaflet-container img.leaflet-image-layer{max-width:none!important;max-height:none!important;width:auto;padding:0}.leaflet-container img.leaflet-tile{mix-blend-mode:plus-lighter}.leaflet-container.leaflet-touch-zoom{-ms-touch-action:pan-x pan-y;touch-action:pan-x pan-y}.leaflet-container.leaflet-touch-drag{-ms-touch-action:pinch-zoom;touch-action:none;touch-action:pinch-zoom}.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom{-ms-touch-action:none;touch-action:none}.leaflet-container{-webkit-tap-highlight-color:transparent}.leaflet-container a{-webkit-tap-highlight-color:rgba(51,181,229,.4)}.leaflet-tile{filter:inherit;visibility:hidden}.leaflet-tile-loaded{visibility:inherit}.leaflet-zoom-box{width:0;height:0;-moz-box-sizing:border-box;box-sizing:border-box;z-index:800}.leaflet-overlay-pane svg{-moz-user-select:none}.leaflet-pane{z-index:400}.leaflet-tile-pane{z-index:200}.leaflet-overlay-pane{z-index:400}.leaflet-shadow-pane{z-index:500}.leaflet-marker-pane{z-index:600}.leaflet-tooltip-pane{z-index:650}.leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:100}.leaflet-map-pane svg{z-index:200}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:none;display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:0 0;-ms-transform-origin:0 0;transform-origin:0 0}svg.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-pan-anim .leaflet-tile,.leaflet-zoom-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-control,.leaflet-popup-pane{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-image-layer,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-image-layer.leaflet-interactive,.leaflet-marker-icon.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:"Helvetica Neue",Arial,Helvetica,sans-serif;font-size:12px;font-size:.75rem;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:#000}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:focus,.leaflet-bar a:hover{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:none;width:36px;height:36px}.leaflet-retina .leaflet-control-layers-toggle{background-image:none;background-size:26px 26px}.leaflet-touch .leaflet-control-layers-toggle{width:44px;height:44px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:13px;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:none}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.8);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:focus,.leaflet-control-attribution a:hover{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;white-space:nowrap;-moz-box-sizing:border-box;box-sizing:border-box;background:rgba(255,255,255,.8);text-shadow:1px 1px #fff}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers{box-shadow:none}.leaflet-touch .leaflet-bar,.leaflet-touch .leaflet-control-layers{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;font-size:13px;font-size:1.08333em;min-height:1px}.leaflet-popup-content p{margin:17px 0;margin:1.3em 0}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-top:-1px;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#fff;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:0 0}.leaflet-container a.leaflet-popup-close-button:focus,.leaflet-container a.leaflet-popup-close-button:hover{color:#585858}.leaflet-popup-scrolled{overflow:auto}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before,.leaflet-tooltip-top:before{position:absolute;pointer-events:none;border:6px solid transparent;background:0 0;content:""}.leaflet-tooltip-bottom{margin-top:6px}.leaflet-tooltip-top{margin-top:-6px}.leaflet-tooltip-bottom:before,.leaflet-tooltip-top:before{left:50%;margin-left:-6px}.leaflet-tooltip-top:before{bottom:0;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-bottom:before{top:0;margin-top:-12px;margin-left:-6px;border-bottom-color:#fff}.leaflet-tooltip-left{margin-left:-6px}.leaflet-tooltip-right{margin-left:6px}.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{top:50%;margin-top:-6px}.leaflet-tooltip-left:before{right:0;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{left:0;margin-left:-12px;border-right-color:#fff}@media print{.leaflet-control{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+<style>
+/* Layout: split screen — field-guide panel on the left, hand-drawn Gulf coast map on the right; stacks map-over-panel on phones. */
+:root{
+  color-scheme:light;
+  --bg:#eef3f3; --panel:#ffffff; --ink:#13262c; --muted:#56696f; --line:#d6e1e2; --soft:#f4f8f8;
+  --water:#cfe3e9; --land:#f3eee3; --land-line:#d9cfbb; --road:#c9a36a;
+  --accent:#0e7c86; --stay:#3d5a99; --play:#11806b; --eat:#cf5039;
+  --star:#d99a06; --star-ink:#a86f00; --good:#23824a; --bad:#c2410c; --mixed:#a16207; --info:#5f7279; --winter:#2c6cb0; --holiday:#b5357a;
+  --f-display:"Bricolage Grotesque","Noto Sans SC",system-ui,sans-serif;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --shadow:0 6px 24px rgba(19,38,44,.14);
+}
+html,body{height:100%}
+[hidden]{display:none!important}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.55}
+.app{display:grid;grid-template-columns:minmax(340px,430px) 1fr;height:100%;min-height:0}
+.panel{display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--panel);border-right:1px solid var(--line)}
+.head{padding-block:18px 12px;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:18px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--f-display);font-size:26px;line-height:1.15;margin:0;font-weight:700;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:var(--soft)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:13px;padding:5px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12);font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.dot.stay{background:var(--stay)}.dot.play{background:var(--play)}.dot.eat{background:var(--eat)}
+.chip-toggle{border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:13px;padding:5px 11px;border-radius:999px;cursor:pointer}
+.chip-toggle[aria-pressed="true"]{background:var(--winter);border-color:var(--winter);color:#fff}
+label.sel{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+select{font:inherit;font-size:13px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:4px 6px}
+.tabs{display:flex;gap:2px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:10px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;font:inherit;font-size:14px;color:var(--muted);padding:10px 10px 9px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent);font-weight:700}
+.tabbody{flex:1;overflow-y:auto;min-height:0;padding-block:6px 24px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:12px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* place list */
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.prow{display:grid;grid-template-columns:42px 1fr auto auto;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}
+.prow:hover{background:var(--soft)}
+.badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;line-height:1;color:#fff;font-family:var(--f-display);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.badge.stay{background:var(--stay)}.badge.play{background:var(--play)}.badge.eat{background:var(--eat)}
+.pname{font-weight:500;line-height:1.3}
+.pmeta{font-size:12px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.pmeta .g{color:var(--good)}.pmeta .b{color:var(--bad)}
+.drv{font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.drv b{color:var(--ink);font-family:var(--f-display);font-size:15px}
+.drv .dl{display:block;font-size:11px;line-height:1.1}
+.prow.starred{background:color-mix(in srgb,var(--star) 9%,transparent)}
+.lthumb.starred .ph{box-shadow:0 0 0 2px var(--panel),0 0 0 5px var(--star)}
+.staric.sm{width:28px;height:28px}.staric.sm svg{width:19px;height:19px}
+.listhead{display:flex;justify-content:space-between;align-items:baseline;padding:10px 6px 4px;color:var(--muted);font-size:12px}
+
+/* map */
+.mapwrap{position:relative;min-height:0;background:var(--water)}
+#map{position:absolute;inset:0;background:var(--water)}
+.leaflet-container{font-family:var(--f-body);background:var(--water)}
+.pin{position:relative;width:var(--s);height:var(--s);cursor:pointer;transform:scale(var(--k,1));transform-origin:50% 50%}
+.pin .ph{width:100%;height:100%;border-radius:50%;background:var(--soft) center/cover no-repeat;border:3px solid var(--c);box-shadow:0 2px 8px rgba(0,0,0,.3);display:grid;place-items:center;font-size:calc(var(--s) * .5);line-height:1;box-sizing:border-box;transition:transform .15s}
+.pin:hover .ph{transform:scale(1.1)}
+.pin.stay{--c:var(--stay)}.pin.play{--c:var(--play)}.pin.eat{--c:var(--eat)}
+.leaflet-marker-icon.nolabel .pin .nm{display:none}
+.pin .ct{position:absolute;top:-5px;right:-7px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--c);color:#fff;font:700 10.5px/1 var(--f-display);border:1.5px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.pin .nm{position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;height:18px;padding:0 6px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 11.5px/1 var(--f-display);color:var(--ink);border-radius:5px;background:color-mix(in srgb,var(--panel) 88%,transparent);pointer-events:none}
+
+#map.z1 .routelbl,#map.routemode .routelbl{display:none}
+.apt{position:relative;width:36px;height:36px}
+.apt .ai{width:36px;height:36px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;border:2.5px solid var(--panel);box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.28)}
+.apt .ai svg{width:20px;height:20px;display:block;fill:#fff}
+.apt .an{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap;height:20px;padding:0 8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-display);color:var(--accent);background:var(--panel);border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.lthumb{position:relative;width:38px;height:38px}
+.lthumb .ph{width:38px;height:38px;border-radius:50%;background:var(--soft) center/cover no-repeat;border:2.5px solid var(--c);display:grid;place-items:center;font-size:18px;line-height:1;box-sizing:border-box}
+.lthumb .ct{position:absolute;top:-4px;right:-6px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--c);color:#fff;font:700 10px/1 var(--f-display);border:1.5px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.lthumb.stay{--c:var(--stay)}.lthumb.play{--c:var(--play)}.lthumb.eat{--c:var(--eat)}
+.pin.starred .ph{border-color:var(--star);border-width:4px;box-shadow:0 0 0 2px color-mix(in srgb,var(--star) 45%,transparent),0 2px 8px rgba(0,0,0,.3)}
+h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.staric{border:0;background:none;padding:2px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);flex:none}
+.staric svg{width:22px;height:22px;display:block}
+.staric:hover{background:var(--soft)}
+.th .acts{display:inline-flex;gap:2px;align-items:center;flex:none}
+.addic.on{color:var(--accent)}
+.planmenu{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.planmenu .pmh{width:100%;font-size:12px;color:var(--muted)}
+.daychip{height:28px;padding:0 11px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:4px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 12.5px/1 var(--f-body);cursor:pointer}
+.daychip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tday{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
+.tday.dim{opacity:.5}
+.tdh{display:flex;align-items:center;gap:8px}
+.tdh b{font-size:14px}
+.tdh .note{margin-left:auto}
+.tstop{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px dashed var(--line)}
+.tstop .tn{min-width:0}
+.tstop .tn .nmx{font-weight:500;cursor:pointer}
+.tstop .tn .lg{font-size:12px;color:var(--muted)}
+.tctl{display:flex;gap:4px;align-items:center}
+.ib{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);background:var(--soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer}
+.ib svg{width:15px;height:15px;display:block}
+.ib:disabled{opacity:.35;cursor:default}
+.tctl select{height:28px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:12px/1 var(--f-body);padding:0 8px}
+.onum.static{position:static}
+.sheetbar{display:none}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:4000;background:var(--ink);color:var(--panel);height:36px;padding:0 16px;box-sizing:border-box;border-radius:999px;display:flex;align-items:center;justify-content:center;font:500 13px/1 var(--f-body);box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+.navrow{display:flex;gap:8px}
+.navbtn{flex:1 1 0;min-width:0;height:36px;padding:0 10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font:700 13px/1 var(--f-body);white-space:nowrap}
+.navbtn.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.leaflet-container a.navbtn{color:#fff}
+.leaflet-container a.navbtn.alt{color:var(--ink)}
+.navbtn svg{width:15px;height:15px;display:block;flex:none}
+.hbox{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:var(--soft)}
+.hbh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.petpill{height:24px;padding:0 10px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font:700 12px/1 var(--f-body);color:#fff}
+.petpill.yes{background:var(--good)}.petpill.no{background:var(--muted)}
+.hprices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hprices div{background:var(--panel);border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;color:var(--muted);line-height:1.3}
+.hprices b{display:block;font-family:var(--f-display);font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.htable{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;min-width:0}
+.mtx table.htable{min-width:0;width:100%}
+.htable th{font-weight:500;color:var(--muted);text-align:right;padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.htable th:first-child,.htable td:first-child{text-align:left}
+.htable td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.htable tr[data-go]{cursor:pointer}.htable tr[data-go]:hover td{background:var(--soft)}
+.htable .nopet td{color:var(--muted)}
+.linkbtn.del{border-color:var(--line);color:var(--muted)}
+.linkbtn.del[data-armed]{border-color:var(--bad);color:var(--bad)}
+.hidsec{padding:14px 4px 4px;display:flex;flex-direction:column;gap:6px}
+.hidrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--muted);padding:4px 2px}
+.chip-toggle .rs{width:14px;height:14px;display:inline-block;vertical-align:-2px;margin-right:4px}
+.staric:hover{color:var(--star)}
+.staric.on{color:var(--star)}
+.pin .st{position:absolute;top:-6px;left:-7px;width:18px;height:18px;border-radius:50%;background:var(--star);color:#fff;font-size:11px;line-height:18px;text-align:center;border:1.5px solid var(--panel);box-sizing:border-box}
+.starbtn{border:1px solid var(--star);background:transparent;color:var(--star-ink);font:inherit;font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:999px;cursor:pointer}
+.starbtn.on{background:var(--star);color:#fff}
+.lstar{color:var(--star);margin-right:2px}
+.chip-toggle#staronly[aria-pressed="true"]{background:var(--star);border-color:var(--star);color:#fff}
+.itin{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;cursor:pointer;background:var(--panel)}
+.itin:hover{border-color:var(--accent)}
+.itin.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);cursor:default}
+.itin h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.itin .meta{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.dayrow{display:grid;grid-template-columns:14px 1fr;gap:8px;padding:6px 0;border-top:1px dashed var(--line);cursor:pointer}
+.dayrow.dim{opacity:.45}
+.dayrow .dd{width:12px;height:12px;border-radius:50%;margin-top:4px}
+.dayrow .dt2{font-weight:700;font-size:13px}
+.dayrow .chain{font-size:12.5px;line-height:1.7}
+.dayrow .chain .leg{color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.dayrow .chain span[data-go]{cursor:pointer;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.daybar{display:flex;gap:6px;flex-wrap:wrap}
+.daybar button{border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:12px;border-radius:999px;padding:2px 10px;cursor:pointer}
+.daybar button[aria-pressed="true"]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.onum{width:22px;height:22px;border-radius:50%;color:#fff;font:700 11px/1 var(--f-display);border:2px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.leglbl{height:20px;padding:0 8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--f-body);color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
+.leaflet-tooltip.rtip{background:var(--ink);color:var(--panel);border:0;border-radius:999px;padding:0 12px;height:26px;display:flex;align-items:center;font:500 12.5px/1 var(--f-body);box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap}
+.leaflet-tooltip-top.rtip:before{border-top-color:var(--ink)}
+.search{display:flex;align-items:center;gap:8px}
+.search input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.search input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+#qn{font-size:12px;color:var(--muted);white-space:nowrap}
+.pin.other,.lthumb.other,.hero.other{--c:var(--accent)}
+.pin.mine .ph{border-style:dashed;background:var(--panel)}
+.pickbar{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:700;background:var(--ink);color:var(--panel);padding:8px 14px;border-radius:999px;font-size:13px;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow)}
+.pickbar button{border:0;background:var(--panel);color:var(--ink);font:inherit;font-size:12px;padding:2px 10px;border-radius:999px;cursor:pointer}
+.mapwrap.picking #map{cursor:crosshair}
+.rtool{display:flex;flex-direction:column;gap:8px}
+.rtool label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.rtool input{flex:1;min-width:0;font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.rtool .sw{align-self:flex-start;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:inherit;font-size:12px;border-radius:999px;padding:2px 10px;cursor:pointer}
+.rres{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+.rres .big{font-family:var(--f-display);font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.rres .big small{font-size:14px;color:var(--muted);font-weight:500}
+.rbtns{display:flex;gap:6px;flex-wrap:wrap}
+.form{display:flex;flex-direction:column;gap:10px}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted)}
+.form input,.form select{font:inherit;font-size:14px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.form .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:0;background:var(--accent);color:var(--panel);font:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.err{color:var(--bad);font-size:12.5px}
+.mysec{display:flex;flex-direction:column;gap:6px;padding:8px 4px 4px}
+.mysec .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.book{border:1px solid var(--accent);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:7px;background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
+.book .bh{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent)}
+.book .bt{font-size:12.5px;color:var(--ink)}
+.book .bl{display:flex;flex-wrap:wrap;gap:6px}
+.book a{background:var(--accent);color:var(--panel);text-decoration:none;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px}
+.book a:hover{filter:brightness(1.1)}
+.lvl{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.lvl.must{background:var(--bad)}.lvl.ticket{background:var(--info)}
+.brow{display:grid;grid-template-columns:42px 1fr;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.brow .bn{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:500;cursor:pointer}
+.brow .bn:hover{color:var(--accent)}
+.hero{margin:0 -16px;flex:none;position:relative;border-radius:14px 14px 0 0;overflow:hidden;background:var(--soft)}
+.hero img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero .cr{position:absolute;left:0;right:0;bottom:0;padding:14px 10px 5px;font-size:10px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.hero .cr a{color:#fff}
+.hero .gn{position:absolute;top:8px;left:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.5);padding:1px 7px;border-radius:999px}
+.hero.icon{display:grid;place-items:center;height:110px;font-size:54px;line-height:1;background:color-mix(in srgb,var(--c) 16%,var(--soft))}
+.hero.stay{--c:var(--stay)}.hero.play{--c:var(--play)}.hero.eat{--c:var(--eat)}
+.maplabel{font-family:var(--f-display);color:var(--muted);font-size:12px;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 3px var(--land),0 0 3px var(--land)}
+.maplabel.sea{font-style:italic;color:var(--accent);text-shadow:none;font-size:13px;letter-spacing:.18em}
+.maplabel.city{font-weight:700;color:var(--ink);opacity:.7}
+.lblicon{overflow:visible}
+.lblwrap{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:max-content}
+.routelbl{height:20px;padding:0 8px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 11px/1 var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--road);border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer}
+.legend{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:12px;z-index:500;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.leaflet-control-zoom a{background:var(--panel)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.leaflet-control-attribution{background:color-mix(in srgb,var(--panel) 80%,transparent)!important;color:var(--muted)!important;font-size:10px}
+
+/* popup */
+.leaflet-popup-content-wrapper{background:var(--panel);color:var(--ink);border-radius:14px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.leaflet-popup-tip{background:var(--panel)}
+.leaflet-popup-content{margin:0;width:min(380px,78vw)!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--muted);top:6px;right:6px}
+.pop{max-height:min(66vh,600px);overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.pop h3{margin:0;font-size:17px;line-height:1.3;padding-right:18px}
+.pop .en{font-size:12px;color:var(--muted)}
+.cnt{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;color:#fff}
+.cnt.stay{background:var(--stay)}.cnt.play{background:var(--play)}.cnt.eat{background:var(--eat)}
+.tip{background:var(--soft);border-radius:8px;padding:7px 10px;font-size:13px}
+.dt{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:11px;color:var(--muted);text-align:center}
+.dt div{background:var(--soft);border-radius:6px;padding:4px 2px;border:1px solid transparent}
+.dt div.on{border-color:var(--accent)}
+.dt b{display:block;font-family:var(--f-display);font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.mn{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.mnh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.mnh .t{color:var(--ink);font-weight:500;font-size:13px}
+.sent{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.sent.good{color:var(--good)}.sent.bad{color:var(--bad)}.sent.mixed{color:var(--mixed)}.sent.info{color:var(--info)}
+.season{font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;white-space:nowrap}
+.season.holiday{background:var(--holiday)}.season.winter{background:var(--winter)}
+.quote{font-size:13.5px;line-height:1.6;border-left:3px solid var(--line);padding-left:10px;margin:0}
+.quote.good{border-left-color:var(--good)}.quote.bad{border-left-color:var(--bad)}.quote.mixed{border-left-color:var(--mixed)}
+.thumbs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.thumbs img{width:68px;height:90px;object-fit:cover;border-radius:6px;flex:none;cursor:zoom-in;background:var(--soft)}
+.linkbtn{align-self:flex-start;border:1px solid var(--accent);color:var(--accent);background:transparent;font:inherit;font-size:12.5px;padding:3px 10px;border-radius:999px;cursor:pointer}
+.linkbtn:hover{background:var(--accent);color:var(--panel)}
+.gm{font-size:12px;color:var(--accent)}
+
+/* sections */
+.sec{display:flex;flex-direction:column;gap:12px;padding:12px 4px}
+.sec h2{font-size:17px;margin:6px 0 0;font-family:var(--f-display)}
+.sec p{margin:0;max-width:65ch}
+.note{font-size:12.5px;color:var(--muted)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--panel)}
+.card h3{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card .pro,.card .con{font-size:13px;margin:0;padding-left:16px}
+.card .pro li::marker{color:var(--good)}.card .con li::marker{color:var(--bad)}
+.hotel{display:flex;justify-content:space-between;gap:8px;font-size:13px;cursor:pointer;padding:3px 0;border-top:1px dashed var(--line)}
+.hotel:hover{color:var(--accent)}
+.pick{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pill{font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 7px;white-space:nowrap}
+.mtx{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.mtx table{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;min-width:560px}
+.mtx th,.mtx td{padding:5px 6px;text-align:center;border-bottom:1px solid var(--line)}
+.mtx th{color:var(--muted);font-weight:500;background:var(--soft);position:sticky;top:0}
+.mtx th.r{text-align:left;position:sticky;left:0;background:var(--soft);white-space:nowrap}
+.mtx td.z{color:var(--line)}
+.day{display:grid;grid-template-columns:62px 1fr;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.day .d{font-family:var(--f-display);font-weight:700;font-size:15px;line-height:1.2}
+.day .d small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+.day ul{margin:4px 0 0;padding-left:16px;font-size:13px}
+.facts{display:flex;flex-direction:column;gap:10px}
+.fact{display:grid;grid-template-columns:86px 1fr;gap:10px;font-size:13px;border-top:1px solid var(--line);padding-top:10px}
+.fact b{font-size:13px}
+.cite{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:12px}
+.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.post{border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;background:var(--panel);display:flex;flex-direction:column}
+.post img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--soft);display:block}
+.post .pb{padding:7px 9px 9px;display:flex;flex-direction:column;gap:4px}
+.post .pt{font-size:13px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.post .pm{font-size:11px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(8,18,22,.55);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.sheet{background:var(--panel);color:var(--ink);border-radius:16px;max-width:560px;width:100%;max-height:100%;display:flex;flex-direction:column;box-shadow:var(--shadow);min-height:0}
+.sheet header{display:flex;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:flex-start}
+.sheet header h2{margin:0;font-size:18px;line-height:1.35}
+.sheet .x{border:0;background:var(--soft);color:var(--ink);font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;flex:none}
+.sheet .body{overflow-y:auto;padding:14px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.openx{align-self:flex-start;background:var(--accent);color:var(--panel);text-decoration:none;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px}
+.post .ps{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.sheet .txt{white-space:pre-wrap;font-size:14px;line-height:1.7;margin:0}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-content:start}
+.gal img{width:100%;border-radius:8px;cursor:zoom-in;background:var(--soft);display:block}
+.lb{position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:16px}
+.lb img{max-height:100%;max-width:100%;border-radius:6px}
+
+@media (max-width:820px){
+  .app{display:block;height:100%}
+  .mapwrap{position:fixed;inset:0}
+  .panel{position:fixed;left:0;right:0;bottom:0;height:var(--sheet-h,78px);z-index:1200;border-right:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 28px rgba(19,38,44,.2);overflow:hidden;transition:height .28s cubic-bezier(.2,.8,.2,1)}
+  .panel.dragging{transition:none}
+  .sheetbar{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px max(16px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:grab;touch-action:none;flex:none;user-select:none}
+  .sheetbar .grab{width:40px;height:5px;border-radius:999px;background:var(--line)}
+  .sbrow{width:100%;height:30px;display:flex;align-items:center;justify-content:space-between}
+  .sbrow b{font-family:var(--f-display);font-size:18px}
+  .sbhint{font-size:12.5px;color:var(--muted)}
+  .head{padding-block:2px 10px;gap:8px}
+  .head h1,.head .sub,.head .note{display:none}
+  .tabbody{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(var(--sheet-h,78px) + 12px)}
+  .leaflet-control-zoom{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+  <aside class="panel" id="panel">
+    <div class="sheetbar" id="sheetbar" role="button" tabindex="0" aria-label="展开或收起列表" aria-expanded="false">
+      <span class="grab" aria-hidden="true"></span>
+      <div class="sbrow"><b>Tampa Trip</b><span class="sbhint" id="sbhint">上拉查看地点</span></div>
+    </div>
+    <div class="head">
+      <h1>Tampa Trip</h1>
+      <div class="sub" id="sub">12 月 28 日 – 1 月 2 日（暂定）· 自驾</div>
+      <div class="note" style="font-size:12.5px;color:var(--muted)">查看推荐和避雷 · 加星标 · 排每天行程 · 查两地车程</div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="类别">
+          <button id="c-all" data-cat="all" aria-pressed="true">全部</button>
+          <button id="c-stay" data-cat="stay" aria-pressed="false"><i class="dot stay"></i>住</button>
+          <button id="c-play" data-cat="play" aria-pressed="false"><i class="dot play"></i>玩</button>
+          <button id="c-eat" data-cat="eat" aria-pressed="false"><i class="dot eat"></i>吃</button>
+        </div>
+        <button class="chip-toggle" id="staronly" aria-pressed="false">只看星标</button>
+        <button class="chip-toggle" id="winter" aria-pressed="false" title="只统计 11月下旬–2月 出行的帖子">❄️ 只看冬天的帖子</button>
+        <label class="sel" for="base">车程从
+          <select id="base"></select>
+        </label>
+      </div>
+      <div class="search"><input id="q" type="search" placeholder="搜索地点：英文 / 中文 / 关键词，如 海牛、石头蟹、sunset" autocomplete="off" aria-label="搜索地点"><span id="qn"></span></div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="t-list" data-tab="list" aria-selected="true">地点</button>
+      <button role="tab" id="t-stay" data-tab="stay" aria-selected="false">住哪</button>
+      <button role="tab" id="t-plan" data-tab="plan" aria-selected="false">冬季行程</button>
+      <button role="tab" id="t-trip" data-tab="trip" aria-selected="false">我的行程</button>
+      <button role="tab" id="t-itin" data-tab="itin" aria-selected="false">参考路线</button>
+      <button role="tab" id="t-book" data-tab="book" aria-selected="false">预订</button>
+      <button role="tab" id="t-drive" data-tab="drive" aria-selected="false">车程</button>
+      <button role="tab" id="t-posts" data-tab="posts" aria-selected="false">全部帖子</button>
+    </nav>
+    <div class="tabbody" id="tabbody"></div>
+  </aside>
+  <main class="mapwrap">
+    <div id="map" aria-label="Tampa 地图"></div>
+    <div class="pickbar" id="pickbar" hidden><span id="pickmsg">在地图上点一下选位置</span><button id="pickcancel">取消</button></div>
+  </main>
+</div>
+<div class="modal" id="modal" hidden></div>
+<div class="lb" id="lb" hidden><img id="lbimg" alt=""></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const CATS={stay:"住",play:"玩",eat:"吃",other:"其他"};
+const SENT={good:"推荐",bad:"避雷",mixed:"褒贬",info:"信息"};
+const SEASON={holiday:"🎄 圣诞-新年",winter:"❄️ 冬季"};
+const AREA={tampa:"Tampa 市区",clearwater:"Clearwater / 海滩",stpete:"St. Pete",sarasota:"Sarasota / Siesta",springs:"北边泉水",tarpon:"Tarpon / Honeymoon",far:"较远"};
+const APT=[27.9772,-82.5311];
+let D, map, markers={}, state={cat:"all",winter:false,base:"airport",tab:"list",sel:null,q:"",rFrom:null,rTo:null};
+let itinLayer=null, ITIN={id:"mine",day:"all"};
+const DAYC=["#e4572e","#2e86ab","#7b2cbf","#2a9d8f","#f4a259","#c2185b","#5c6b73"];
+let HIDDEN=new Set(), hideDoc=null;
+const TDAYS=[{d:"12/28",w:"周一"},{d:"12/29",w:"周二"},{d:"12/30",w:"周三"},{d:"12/31",w:"周四"},{d:"1/1",w:"周五"},{d:"1/2",w:"周六"}];
+let PLAN=TDAYS.map(()=>[]), planDoc=null, TRIPDAY="all";
+const inPlan=id=>PLAN.some(d=>d.includes(id));
+const plusSVG=on=>on?`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.8v8.4M7.8 12h8.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`;
+const ICO={up:`<svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  down:`<svg viewBox="0 0 24 24"><path d="M6 10l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  x:`<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`};
+function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">加到哪一天？（可以选多天，再点一次取消）</div>${TDAYS.map((d,i)=>`<button class="daychip${PLAN[i].includes(id)?" on":""}" data-plan="${id}" data-day="${i}">${d.d} ${d.w}</button>`).join("")}</div>`}
+function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
+let STARS=new Set(), starDoc=null, starOnly=false;
+let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
+const norm=s=>String(s||"").toLowerCase();
+const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
+function getPt(id){if(id==="airport-pt")return AIRPORT;return D.placeById[id]||MY.find(m=>m.id===id)}
+function hav(a,b){const R=3958.8,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lng-a.lng)*r;const h=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+function est(a,b){const m=hav(a,b);return {min:Math.round(12+1.43*m),mi:Math.round(m*1.26),est:true}}
+function route(a,b){if(!a||!b)return null;if(a.id===b.id)return {min:0,mi:0,est:false};if(a.airport&&b.drive)return {min:b.drive.airport[0],mi:b.drive.airport[1],est:false};if(b.airport&&a.drive)return {min:a.drive.airport[0],mi:a.drive.airport[1],est:false};if(!a.mine&&!b.mine&&a._i!=null&&b._i!=null)return {min:D.mx.dur[a._i][b._i],mi:D.mx.mi[a._i][b._i],est:false};return est(a,b)}
+function baseObj(){if(state.base.startsWith("my:"))return getPt(state.base);const b=D.bases.find(x=>x[0]===state.base);return {id:b[0],en:b[1],lat:b[2],lng:b[3]}}
+function baseName(){const b=baseObj();return b?(b.mine?"我的："+b.en:b.en):""}
+function dmin(p){const b=baseObj();if(!b)return 0;if(!b.mine&&!p.mine)return p.drive[b.id][0];return est(b,p).min}
+function score(p,q){if(!q)return 1;let total=0;for(const tk of norm(q).split(/\s+/).filter(Boolean)){let s=0;const en=norm(p.en),zh=norm(p.zh),nm=norm(p.name);
+  if(en===tk||zh===tk)s+=100;else if(en.startsWith(tk)||nm.startsWith(tk)||zh.startsWith(tk))s+=60;else if(en.includes(tk)||zh.includes(tk)||nm.includes(tk))s+=40;
+  if(norm(p.tip).includes(tk))s+=15;if(p.note&&norm(p.note).includes(tk))s+=20;
+  if(p.mentions)s+=Math.min(p.mentions.filter(m=>norm(m.q).includes(tk)).length,4)*6;
+  if(norm(AREA[p.area]).includes(tk)||norm(CATS[p.cat]).includes(tk))s+=10;
+  if(!s)return 0;total+=s}return total}
+function ptLabel(p){if(p.airport)return "TPA 机场";return p.mine?`我的：${p.en}`:`${p.en} · ${p.zh}`}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fillImgs(){}
+const isWinter=n=>n.season==="holiday"||n.season==="winter";
+function load(k,d){try{const v=localStorage.getItem("tpa_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+function save(k,v){try{localStorage.setItem("tpa_"+k,JSON.stringify(v))}catch(e){}}
+
+fetch("data.json").then(r=>r.json()).then(data=>{
+  D=data; D.noteById={}; D.notes.forEach(n=>D.noteById[n.id]=n);
+  D.placeById={}; const mxi={}; D.mx.ids.forEach((id,i)=>mxi[id]=i); D.places.forEach(p=>{D.placeById[p.id]=p;p._i=mxi[p.id]});
+  state.cat=load("cat","all"); state.winter=load("winter",false); state.base=load("base","airport"); state.tab=load("tab","list");
+  fillBases();
+  const w=D.notes.filter(isWinter).length;
+  starOnly=load("staronly",false); initMap(); bind(); initSheet(); render(); initMy();
+}).catch(e=>{$("#sub").textContent="数据加载失败，请刷新页面。"});
+
+function bind(){
+  document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;save("cat",state.cat);render()});
+  $("#winter").onclick=()=>{state.winter=!state.winter;save("winter",state.winter);render()};
+  $("#base").onchange=e=>{state.base=e.target.value;save("base",state.base);render()};
+  $("#staronly").onclick=()=>{starOnly=!starOnly;save("staronly",starOnly);render()};
+  let qt; $("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();if(state.q&&state.tab!=="list"){state.tab="list"}render()},150)});
+  $("#pickcancel").onclick=()=>{stopPick();openAddForm()};
+  document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{const was=state.tab;state.tab=b.dataset.tab;save("tab",state.tab);if(["itin","trip"].includes(state.tab)||["itin","trip"].includes(was))render();else renderTab();if(["itin","trip"].includes(state.tab))fitItin()});
+  $("#lb").onclick=()=>{$("#lb").hidden=true};
+  $("#modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#lb").hidden)$("#lb").hidden=true;else closeModal()}});
+  document.addEventListener("click",e=>{
+    const t=e.target.closest("[data-note]"); if(t){e.preventDefault();openNote(t.dataset.note);return}
+    const z=e.target.closest("img[data-n]"); if(z&&z.getAttribute("src")){openLB(z.src);return}
+    const rf=e.target.closest("[data-rf]"); if(rf){setRoute("rFrom",rf.dataset.rf);return}
+    const rt=e.target.closest("[data-rt]"); if(rt){setRoute("rTo",rt.dataset.rt);return}
+    const ad=e.target.closest("[data-add]"); if(ad){ADD={name:"",cat:ad.dataset.add||"stay",note:"",lat:null,lng:null};openAddForm();return}
+    const pm=e.target.closest("[data-planmenu]"); if(pm){const m=pm.closest(".pop").querySelector(".planmenu");if(m)m.hidden=!m.hidden;return}
+    const pa=e.target.closest("[data-plan]"); if(pa){togglePlan(pa.dataset.plan,+pa.dataset.day,pa);return}
+    const tu=e.target.closest("[data-tmv]"); if(tu){const [i,k,dir]=tu.dataset.tmv.split("|").map(Number);moveStop(i,k,dir);return}
+    const tr=e.target.closest("[data-trm]"); if(tr){const [i,k]=tr.dataset.trm.split("|").map(Number);const d=PLAN.map(x=>x.slice());d[i].splice(k,1);setPlan(d);return}
+    const tday=e.target.closest("[data-tday]"); if(tday){const v=tday.dataset.tday;TRIPDAY=v==="all"?"all":+v;render();fitItin();return}
+    const imp=e.target.closest("[data-import]"); if(imp){if(imp.dataset.armed||!PLAN.some(d=>d.length)){const it=D.itins.find(x=>x.id==="mine");setPlan(TDAYS.map((_,i)=>it.days[i]?it.days[i].stops.slice():[]))}else{imp.dataset.armed="1";imp.textContent="会覆盖现在的行程，再点一次确认"}return}
+    const hd=e.target.closest("[data-hide]"); if(hd){if(hd.dataset.armed){hidePlace(hd.dataset.hide,true)}else{hd.dataset.armed="1";hd.textContent="再点一次确认删除"}return}
+    const un=e.target.closest("[data-unhide]"); if(un){hidePlace(un.dataset.unhide,false);return}
+    const dl=e.target.closest("[data-del]"); if(dl){if(dl.dataset.armed){delMy(dl.dataset.del)}else{dl.dataset.armed="1";dl.textContent="再点一次确认删除"}return}
+    const sb=e.target.closest("[data-star]"); if(sb){toggleStar(sb.dataset.star);return}
+    const g=e.target.closest("[data-go]"); if(g){goPlace(g.dataset.go)}
+  },true);
+}
+
+function mentionsOf(p){if(!p.mentions)return [];return state.winter?p.mentions.filter(m=>isWinter(D.noteById[m.n])):p.mentions}
+function countOf(p){return new Set(mentionsOf(p).map(m=>m.n)).size}
+function visible(){return D.places.filter(p=>!HIDDEN.has(p.id)&&(state.cat==="all"||p.cat===state.cat)&&countOf(p)>0&&score(p,state.q)>0&&(!starOnly||STARS.has(p.id)))}
+function visibleMy(){return MY.filter(p=>(state.cat==="all"||p.cat===state.cat)&&score(p,state.q)>0)}
+const starSVG=(on,cls="")=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.96 5.58L12 16.4l-5.01 2.63.96-5.58L3.9 9.5l5.6-.8z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const pri=p=>p.mine?1e6:(STARS.has(p.id)?1e4:0)+countOf(p);
+
+function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+let landLayer, roadLayer, labelLayer;
+function initMap(){
+  map=L.map("map",{zoomControl:true,attributionControl:false,preferCanvas:true,minZoom:7,maxZoom:18,zoomSnap:.5,zoomDelta:1,wheelPxPerZoomLevel:36,wheelDebounceTime:20}).setView([27.95,-82.62],9.25);
+  map.createPane("land").style.zIndex=200; map.createPane("roads").style.zIndex=300;
+  drawBase();
+  const zc=()=>{const z=map.getZoom(),el=map.getContainer();el.classList.toggle("z1",z<10.5);el.style.setProperty("--k",pinK())};
+  map.on("click",e=>{if(!picking)return;ADD.lat=+e.latlng.lat.toFixed(5);ADD.lng=+e.latlng.lng.toFixed(5);stopPick();openAddForm()});
+  map.on("zoomend",()=>{zc();declutter()}); map.on("moveend",declutter); zc();
+  labelLayer=L.layerGroup().addTo(map);
+  L.marker(APT,{zIndexOffset:9000,keyboard:false,title:"Tampa 国际机场 (TPA)",icon:L.divIcon({className:"",html:`<div class="apt"><span class="ai"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span><span class="an">TPA 机场</span></div>`,iconSize:[36,36],iconAnchor:[18,18],popupAnchor:[0,-20]})})
+    .bindPopup(`<div class="pop" style="padding-top:14px"><h3>Tampa 国际机场（TPA）</h3><div class="tip">租车在机场的租车中心取还。去 Clearwater Beach 约 36 分钟，去 Downtown 约 16 分钟，去 Siesta/Ringling 约 73 分钟（不含堵车）。</div><div class="rbtns"><button class="linkbtn" data-rf="airport-pt">从机场出发</button><button class="linkbtn" data-rt="airport-pt">到机场</button></div></div>`,{maxWidth:320}).addTo(map);
+  [["Gulf of Mexico · 墨西哥湾",27.55,-83.05,"sea"],["Tampa Bay",27.70,-82.56,"sea"],["Old Tampa Bay",27.93,-82.62,"sea"],
+   ["Tampa",27.985,-82.43,"city"],["St. Petersburg",27.81,-82.68,"city"],["Clearwater",28.01,-82.76,"city"],["Sarasota",27.34,-82.49,"city"],
+   ["Weeki Wachee",28.55,-82.50,"city"],["Ocala",29.19,-82.10,"city"],["Crystal River",28.92,-82.53,"city"],["Bradenton",27.47,-82.55,"city"]]
+   .forEach(([t,la,ln,c])=>L.marker([la,ln],{interactive:false,icon:L.divIcon({className:"",html:`<div class="maplabel ${c}">${t}</div>`,iconSize:null})}).addTo(labelLayer));
+}
+// A time label centred on a point; tapping (or hovering) it shows where the leg goes from and to.
+function lblMarker(ll,html,tip,opts){
+  const m=L.marker(ll,Object.assign({keyboard:false,icon:L.divIcon({className:"lblicon",html:`<div class="lblwrap">${html}</div>`,iconSize:[0,0],iconAnchor:[0,0]})},opts||{}));
+  m.bindTooltip(esc(tip),{direction:"top",offset:[0,-12],className:"rtip",opacity:1});
+  return m;
+}
+function drawBase(){
+  if(!map) return;
+  if(landLayer) map.removeLayer(landLayer); if(roadLayer) map.removeLayer(roadLayer);
+  const land=cssv("--land"), ll=cssv("--land-line"), road=cssv("--road");
+  landLayer=L.layerGroup();
+  D.land.forEach(c=>c.p.forEach(poly=>L.polygon(poly.map(r=>r.map(([x,y])=>[y,x])),{pane:"land",color:ll,weight:.8,fillColor:land,fillOpacity:1,interactive:false}).addTo(landLayer)));
+  landLayer.addTo(map);
+  roadLayer=L.layerGroup();
+  D.routes.forEach(r=>{
+    L.polyline(r.c,{pane:"roads",color:road,weight:2.5,opacity:.9,interactive:false}).addTo(roadLayer);
+    const mid=r.c[Math.floor(r.c.length/2)];
+    lblMarker(mid,`<div class="routelbl">${r.min} 分钟</div>`,`${r.n.replace("→"," → ")} · ${r.mi} 英里`,{pane:"roads"}).addTo(roadLayer);
+  });
+  roadLayer.addTo(map);
+}
+
+function render(){
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===state.cat));
+  $("#winter").setAttribute("aria-pressed",state.winter); $("#staronly").setAttribute("aria-pressed",starOnly); $("#staronly").innerHTML=`${starSVG(true,"rs")}只看星标${STARS.size?`（${STARS.size}）`:""}`; $("#base").value=state.base;
+  Object.values(markers).forEach(m=>map.removeLayer(m)); markers={};
+  const vis=visible().sort((a,b)=>countOf(a)-countOf(b));
+  [...(itinStops()||[]),state.rFrom,state.rTo].map(id=>id&&D.placeById[id]).forEach(p=>{if(p&&!vis.includes(p))vis.push(p)});
+  vis.forEach(p=>{
+    const c=countOf(p), tier=c>=4?"t1":c>=2?"t2":"t3", s=tier==="t1"?48:tier==="t2"?38:30;
+    const ph=p.thumb?`style="background-image:url('${p.thumb}')"`:"";
+    const m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="pin ${p.cat} ${tier}${state.sel===p.id?" sel":""}${STARS.has(p.id)?" starred":""}" style="--s:${s}px"><div class="ph" ${ph}>${p.thumb?"":p.icon}</div><span class="ct">${c}</span><div class="nm">${esc(p.en)}</div></div>`,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2-2]}),title:p.en+" · "+p.zh,riseOnHover:true,zIndexOffset:c*10+(STARS.has(p.id)?1000:0)});
+    m.bindPopup(()=>popupHTML(p),{maxWidth:400,minWidth:260,autoPanPaddingTopLeft:[20,20],autoPanPaddingBottomRight:[20,isPhone()?SHEET.peek+20:20]});
+    m.on("popupopen",()=>{state.sel=p.id}); m._p=p; m._s=s; markers[p.id]=m;
+  });
+  visibleMy().forEach(p=>{
+    const s=40, m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="pin mine ${p.cat}${state.sel===p.id?" sel":""}" style="--s:${s}px"><div class="ph">${p.icon}</div><span class="ct">我</span><div class="nm">${esc(p.en)}</div></div>`,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2-2]}),title:p.en,riseOnHover:true,zIndexOffset:2000});
+    m.bindPopup(()=>myPopupHTML(p),{maxWidth:400,minWidth:260}); m.on("popupopen",()=>{state.sel=p.id}); m._p=p; m._s=s; markers[p.id]=m;
+  });
+  $("#qn").textContent=state.q?`${vis.length+visibleMy().length} 个结果`:"";
+  declutter();
+  renderTab();
+  drawRoute(false);
+}
+
+function driveCell(p,b){const v=p.drive[b];return v?`${v[0]}<small> 分</small>`:"—"}
+function popupHTML(p){
+  const ms=mentionsOf(p), c=countOf(p);
+  const byNote=[]; ms.forEach(m=>{let g=byNote.find(x=>x.n===m.n); if(!g){g={n:m.n,items:[]};byNote.push(g)} g.items.push(m)});
+  byNote.sort((a,b)=>(isWinter(D.noteById[b.n])-isWinter(D.noteById[a.n])));
+  const gm=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name+" "+(p.approx?"":p.lat+","+p.lng))}`;
+  const hero=p.photo?`<div class="hero"><img src="${p.photo.src}" alt="${esc(p.en)}">${p.photo.note?`<span class="gn">${esc(p.photo.note)}</span>`:""}<div class="cr">📷 <a href="${p.photo.page}" target="_blank" rel="noopener">${esc(p.photo.credit)}</a></div></div>`:`<div class="hero icon ${p.cat}">${p.icon}</div>`;
+  let h=`<div class="pop">${hero}<div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}<button class="staric${STARS.has(p.id)?" on":""}" data-star="${p.id}" title="${STARS.has(p.id)?"取消星标":"加星标"}" aria-label="${STARS.has(p.id)?"取消星标":"加星标"}" aria-pressed="${STARS.has(p.id)}">${starSVG(STARS.has(p.id))}</button></span></h3><div class="en">${esc(p.zh)} · ${AREA[p.area]||""}${p.approx?" · 位置约略":""}</div></div>${planMenuHTML(p.id)}
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="cnt ${p.cat}">${CATS[p.cat]} · 被 ${c} 篇帖子提到</span></div>
+  ${navHTML(p)}
+  <div class="rbtns"><button class="linkbtn" data-rf="${p.id}">从这里出发</button><button class="linkbtn" data-rt="${p.id}">到这里</button><button class="linkbtn del" data-hide="${p.id}">从地图删除</button></div>
+  ${state.base.startsWith("my:")&&baseObj()?`<div class="tip">从「${esc(baseObj().en)}」开车约 <b>${dmin(p)}</b> 分钟（估算）</div>`:""}
+  ${p.hotel?hotelHTML(p):""}
+  ${p.book?bookHTML(p):""}
+  ${p.tip?`<div class="tip">${esc(p.tip)}</div>`:""}
+  <div class="dt">${D.bases.map(b=>`<div class="${b[0]===state.base?"on":""}"><b>${p.drive[b[0]][0]}</b>分钟<br>从${esc(b[1].replace(" / Westshore","").replace(" 市中心",""))}</div>`).join("")}</div>`;
+  byNote.forEach(g=>{
+    const n=D.noteById[g.n];
+    h+=`<div class="mn"><div class="mnh"><span class="t">${esc(n.title)}</span></div>
+      <div class="mnh">${SEASON[n.season]?`<span class="season ${n.season}">${SEASON[n.season]}</span>`:""}<span>${esc(n.trip)}</span><span>· ♥ ${esc(n.likes)}</span></div>`;
+    g.items.forEach(m=>{h+=`<div style="display:flex;flex-direction:column;gap:4px"><span><span class="sent ${m.s}">${SENT[m.s]}</span></span><p class="quote ${m.s}">${esc(m.q)}</p></div>`});
+    h+=`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="linkbtn" data-note="${n.id}">这篇的整理</button><a class="gm" href="${n.url}" target="_blank" rel="noopener">小红书原帖（${n.imgs} 张图）↗</a></div></div>`;
+  });
+  return h+`</div>`;
+}
+
+// Show the best-known places first; skip any pin whose circle+name would overlap one already shown.
+// Show as many places as fit. Higher priority first (stars, then most-mentioned). A place whose name would collide
+// keeps its circle and drops the name; a place whose circle would collide is hidden until you zoom in.
+const _mctx=document.createElement("canvas").getContext("2d");
+function textW(s){_mctx.font='700 11.5px "Bricolage Grotesque","Noto Sans SC",system-ui,sans-serif';return _mctx.measureText(s).width}
+// Pins shrink as you zoom out so more of them fit.
+function pinK(){const z=map?map.getZoom():10;return z<9?.74:z<9.75?.8:z<10.5?.86:z<11.25?.93:1}
+let dotLayer=null;
+const hit=(a,list)=>list.some(b=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1]);
+function declutter(){
+  if(!map) return;
+  const size=map.getSize(), taken=[], k=pinK(), dots=[];
+  if(dotLayer){map.removeLayer(dotLayer);dotLayer=null}
+  const list=Object.values(markers).sort((a,b)=>(b._p.id===state.sel)-(a._p.id===state.sel)||pri(b._p)-pri(a._p));
+  const rset=itinStops();
+  if(rset){list.forEach(m=>{const hm=L.latLng(m._p.lat,m._p.lng);if(!m.getLatLng().equals(hm))m.setLatLng(hm);const show=rset.has(m._p.id);if(show&&!map.hasLayer(m))m.addTo(map);if(!show&&map.hasLayer(m)&&!m.isPopupOpen())map.removeLayer(m);const el=m.getElement();if(el)el.classList.remove("nolabel")});return}
+  const ap=map.latLngToContainerPoint(APT);
+  taken.push([ap.x-19,ap.y-19,ap.x+19,ap.y+19],[ap.x-38,ap.y+21,ap.x+38,ap.y+43]);
+  // Zoomed in to street level, a crowded place moves to the nearest free spot (with a thin line back to its real location).
+  const nudge=map.getZoom()>=13, leaders=[];
+  list.forEach(m=>{
+    const p=m._p, s=m._s*k, g=2, home=L.latLng(p.lat,p.lng);
+    const boxes=pt=>{const lw=(textW(p.en)+12)*k;return [[pt.x-s/2-g, pt.y-s/2-7*k, pt.x+s/2+9*k, pt.y+s/2+g],[pt.x-lw/2-g, pt.y+s/2+3*k-g, pt.x+lw/2+g, pt.y+s/2+21*k+g]]};
+    let pt=map.latLngToContainerPoint(home), [circ,lab]=boxes(pt);
+    const forced=p.id===state.sel||p.id===state.rFrom||p.id===state.rTo;
+    let show=forced||!hit(circ,taken), label=show&&(forced||!hit(lab,taken)), moved=false;
+    if(nudge&&!forced&&(!show||!label)){
+      search: for(const r of [s*1.25,s*2.1,s*3,s*4]) for(let a=0;a<12;a++){const ang=-Math.PI/2+a*Math.PI/6;
+        const c=L.point(pt.x+r*Math.cos(ang),pt.y+r*Math.sin(ang)); const [c1,l1]=boxes(c);
+        if(!hit(c1,taken)&&!hit(l1,taken)){pt=c;circ=c1;lab=l1;show=true;label=true;moved=true;break search}}
+    }
+    const pos=moved?map.containerPointToLatLng(pt):home;
+    if(!m.getLatLng().equals(pos)) m.setLatLng(pos);
+    if(moved) leaders.push([home,pos,p]);
+    const onScreen=pt.x>-80&&pt.y>-80&&pt.x<size.x+80&&pt.y<size.y+80;
+    if(show&&onScreen){taken.push(circ);if(label)taken.push(lab)}
+    if(show&&!map.hasLayer(m)) m.addTo(map);
+    if(!show&&map.hasLayer(m)&&!m.isPopupOpen()) map.removeLayer(m);
+    const el=m.getElement(); if(el) el.classList.toggle("nolabel",show&&!label);
+    if(!show&&onScreen) dots.push(p);
+  });
+  // places that don't fit stay on the map as small coloured dots
+  if(dots.length||leaders.length){dotLayer=L.layerGroup();
+    leaders.forEach(([h,q,p])=>{L.polyline([h,q],{color:cssv("--ink"),weight:1.2,opacity:.55,dashArray:"3 3",interactive:false}).addTo(dotLayer);
+      L.circleMarker(h,{radius:3.5,color:cssv("--panel"),weight:1.5,fillColor:cssv("--"+(p.cat in CATS&&p.cat!=="other"?p.cat:"accent")),fillOpacity:1,interactive:false}).addTo(dotLayer)});
+    dots.forEach(p=>L.circleMarker([p.lat,p.lng],{radius:4.5,color:cssv("--panel"),weight:1.5,fillColor:cssv("--"+(p.cat in CATS&&p.cat!=="other"?p.cat:"accent")),fillOpacity:1})
+      .bindTooltip(esc(p.en),{direction:"top",offset:[0,-6],className:"rtip",opacity:1}).on("click",()=>goPlace(p.id)).addTo(dotLayer));
+    dotLayer.addTo(map)}
+}
+function navHTML(p){
+  const dest=p.approx?encodeURIComponent(p.name):`${p.lat},${p.lng}`;
+  const g=`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`;
+  return `<div class="navrow"><a class="navbtn" href="${g}" target="_blank" rel="noopener">${NAVSVG}Google 导航</a></div>`}
+const NAVSVG=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.8 10.6c-.8.3-.7 1.4.1 1.6l6.6 1.6 1.6 6.6c.2.8 1.3.9 1.6.1z" fill="currentColor"/></svg>`;
+const money=n=>"$"+Number(n).toLocaleString("en-US");
+function hotelHTML(p){const h=p.hotel;if(!h)return "";
+  return `<div class="hbox"><div class="hbh"><span class="petpill ${h.pet?"yes":"no"}">${h.pet?"可带狗":"不能带狗"}</span><span class="note">12/28–1/2 · 5 晚 · 每间 2 人</span></div>
+  <div class="note" style="color:var(--ink)">${esc(h.petNote)}</div>
+  <div class="hprices"><div><b>${money(h.night)}</b>每晚起</div><div><b>${h.two?money(h.two[0]):"待确认"}</b>两床房/晚</div><div><b>${h.estSure?"":"≥"}${money(h.est)}</b>两间 5 晚</div></div>
+  ${h.twoNote?`<div class="note">${esc(h.twoNote)}</div>`:""}
+  <div class="note">Google Hotels 11/20 查的价格，可能不含税、度假村费和宠物费。</div>
+  <a class="linkbtn" style="text-decoration:none;align-self:flex-start" href="${h.link}" target="_blank" rel="noopener">去官网看房型和价格 ↗</a></div>`}
+function bookHTML(p){const b=p.book;
+  return `<div class="book"><div class="bh"><span class="lvl ${b.level}">${b.level==="must"?"需提前预订":"买票 / 营业时间"}</span></div><div class="bt">${esc(b.tip)}</div><div class="bl">${b.links.map(l=>`<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div></div>`}
+/* ---------- phone bottom sheet ---------- */
+const isPhone=()=>matchMedia("(max-width:820px)").matches;
+const SHEET={peek:78};
+let sheetState="peek";
+function sheetH(st){const h=innerHeight;return st==="full"?Math.round(h-72):st==="half"?Math.round(h*.52):SHEET.peek}
+function setSheet(st,animate=true){
+  sheetState=st; const pn=$("#panel"); if(!pn) return;
+  if(!isPhone()){pn.style.removeProperty("height");document.documentElement.style.removeProperty("--sheet-h");return}
+  const h=sheetH(st); pn.classList.toggle("dragging",!animate); document.documentElement.style.setProperty("--sheet-h",h+"px");
+  $("#sheetbar").setAttribute("aria-expanded",st!=="peek"); $("#sbhint").textContent=st==="peek"?"上拉查看地点":st==="half"?"继续上拉展开":"下拉收起";
+}
+function initSheet(){
+  const bar=$("#sheetbar"), pn=$("#panel"); let y0=null,h0=0,moved=false;
+  const measure=()=>{if(isPhone())SHEET.peek=Math.ceil(bar.getBoundingClientRect().height)+1};
+  measure(); addEventListener("resize",measure);
+  bar.addEventListener("pointerdown",e=>{if(!isPhone())return;y0=e.clientY;h0=pn.getBoundingClientRect().height;moved=false;bar.setPointerCapture(e.pointerId);pn.classList.add("dragging")});
+  bar.addEventListener("pointermove",e=>{if(y0==null)return;const dy=y0-e.clientY;if(Math.abs(dy)>4)moved=true;const h=Math.max(SHEET.peek,Math.min(sheetH("full"),h0+dy));document.documentElement.style.setProperty("--sheet-h",h+"px")});
+  const end=e=>{if(y0==null)return;pn.classList.remove("dragging");const h=pn.getBoundingClientRect().height;y0=null;
+    if(!moved){setSheet(sheetState==="peek"?"half":"peek");return}
+    const opts=["peek","half","full"];let best="peek",bd=1e9;opts.forEach(o=>{const d=Math.abs(sheetH(o)-h);if(d<bd){bd=d;best=o}});setSheet(best)};
+  bar.addEventListener("pointerup",end); bar.addEventListener("pointercancel",end);
+  bar.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setSheet(sheetState==="peek"?"half":"peek")}});
+  addEventListener("resize",()=>setSheet(sheetState,false));
+  setSheet("peek",false);
+}
+function goPlace(id){
+  if(isPhone()&&sheetState!=="peek") setSheet("peek");
+  const p=getPt(id); if(!p) return;
+  if(!markers[id]){ if(state.cat!=="all"&&state.cat!==p.cat){state.cat=p.cat;save("cat",state.cat)} if(!p.mine&&countOf(p)===0){state.winter=false;save("winter",false)} if(state.q&&score(p,state.q)===0){state.q="";$("#q").value=""} render(); }
+  state.sel=id; const m=markers[id]; if(!m) return; if(!map.hasLayer(m)) m.addTo(map);
+  map.flyTo([p.lat,p.lng],Math.max(map.getZoom(),11),{duration:.6});
+  setTimeout(()=>m.openPopup(),650);
+}
+
+function renderTab(){
+  document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===state.tab));
+  const el=$("#tabbody"); el.scrollTop=0;
+  ({list:tabList,stay:tabStay,plan:tabPlan,itin:tabItin,trip:tabTrip,book:tabBook,drive:tabDrive,posts:tabPosts})[state.tab](el);
+  syncItin();
+}
+function tabList(el){
+  const vis=visible().sort((a,b)=>(state.q?score(b,state.q)-score(a,state.q):0)||(STARS.has(b.id)-STARS.has(a.id))||countOf(b)-countOf(a)||dmin(a)-dmin(b));
+  const bn=baseName(), my=visibleMy();
+  const myRows=my.map(p=>`<li class="prow" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}"><span class="ph">${p.icon}</span><span class="ct">我</span></span>
+    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(CATS[p.cat]||"")}</span></div><div class="pmeta"><span>${esc(p.note||"我加的地点")}</span></div></div>
+    <span></span><div class="drv">${p.id===state.base?"<b>起点</b>":`<span class="dl">开车</span><b>${dmin(p)}</b> 分钟*`}</div></li>`).join("");
+  el.innerHTML=`<div class="mysec"><div class="h"><span>我的地点 · ${MY.length}${myMode==="local"?"（只存在这个浏览器）":""}</span><button class="linkbtn" data-add="stay">＋ 添加地点</button></div>
+    ${my.length?`<ul class="plist">${myRows}</ul>`:(MY.length?"":"")}</div>
+  <div class="listhead"><span>${vis.length} 个地点 · ${state.q?`按和「${esc(state.q)}」的相关度排序`:"按被提到次数排序"}${state.winter?" · 仅冬天的帖子":""}</span><span>开车时间从 ${esc(bn)} 出发</span></div>
+  <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=ms.filter(m=>m.s==="good").length,b=ms.filter(m=>m.s==="bad").length;
+    const on=STARS.has(p.id);
+    return `<li class="prow${on?" starred":""}" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}${on?" starred":""}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span><span class="ct">${countOf(p)}</span></span>
+    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div><div class="pmeta"><span>${AREA[p.area]||""}</span>${g?`<span class="g">推荐 ${g}</span>`:""}${b?`<span class="b">避雷 ${b}</span>`:""}</div></div>
+    <button class="staric sm${on?" on":""}" data-star="${p.id}" title="${on?"取消星标":"加星标"}" aria-label="${on?"取消星标":"加星标"}" aria-pressed="${on}">${starSVG(on)}</button>
+    <div class="drv"><span class="dl">开车</span><b>${dmin(p)}</b> 分钟${baseObj()&&baseObj().mine?"*":""}</div></li>`}).join("")}</ul>${(baseObj()&&baseObj().mine)||my.length?`<p class="note" style="padding:6px">* 涉及你自己加的地点时，车程按直线距离估算，误差约 ±20%。</p>`:""}`;
+  if(HIDDEN.size){const hs=[...HIDDEN].map(id=>D.placeById[id]).filter(Boolean);
+    el.insertAdjacentHTML("beforeend",`<div class="hidsec"><div class="note">已删除 ${hs.length} 个地点（不在地图和列表里显示）</div>${hs.map(p=>`<div class="hidrow"><span>${esc(p.en)} <span class="note">${esc(p.zh)}</span></span><button class="linkbtn" data-unhide="${p.id}">恢复</button></div>`).join("")}</div>`)}
+  el.querySelectorAll(".prow").forEach(r=>r.addEventListener("keydown",e=>{if(e.key==="Enter")goPlace(r.dataset.go)}));
+}
+function hub(i,j){return D.matrix[i][j]}
+function tabStay(el){
+  const stays=id=>D.places.filter(p=>p.cat==="stay"&&p.area===id);
+  const hotelRow=p=>{const g=p.mentions.filter(m=>m.s==="good").length,b=p.mentions.filter(m=>m.s==="bad").length;
+    return `<div class="hotel" data-go="${p.id}"><span>${esc(p.zh)} · <span class="note">${esc(p.name)}</span></span><span class="note">${p.count} 篇${g?` · 推荐${g}`:""}${b?` · 避雷${b}`:""}</span></div>`};
+  const H=D.hubs.map(h=>h[0]);
+  const row=i=>`<div class="note">开车到 Clearwater ${hub(i,2)} · St. Pete ${hub(i,3)} · Siesta/Ringling ${hub(i,4)} · Weeki ${hub(i,5)} · Silver Springs ${hub(i,6)} 分钟</div>`;
+  const hs=D.places.filter(p=>p.hotel).sort((a,b)=>(b.hotel.pet-a.hotel.pet)||(a.hotel.est-b.hotel.est));
+  const htable=`<div class="card"><h3>带狗 · 两间房 · 12/28–1/2</h3>
+    <div class="mtx" style="border:0"><table class="htable"><thead><tr><th>酒店</th><th>带狗</th><th>每晚起</th><th>两间 5 晚约</th></tr></thead><tbody>
+    ${hs.map(p=>`<tr data-go="${p.id}" class="${p.hotel.pet?"":"nopet"}"><td>${esc(p.en)}</td><td>${p.hotel.pet?"✓":"✕"}</td><td>${money(p.hotel.night)}</td><td>${p.hotel.estSure?"":"≥"}${money(p.hotel.est)}</td></tr>`).join("")}
+    </tbody></table></div>
+    <p class="note">Google Hotels 11/20 查的最低价，每间 2 位大人；可能不含税、度假村费和宠物费。「两间 5 晚」= 一间最便宜的房 + 一间两床房，两床房没查到时按最便宜房估（标 ≥）。点一行看宠物规定。</p></div>`;
+  el.innerHTML=`<div class="sec">${htable}
+  <p>帖子里的共识是：Tampa 景点分成几块（Clearwater 海滩、St. Pete、Sarasota、北边泉水看海牛），块和块之间开车很远，最好<strong>一天只玩一块</strong> <span class="cite" data-note="${D.notes.find(n=>n.s==="03340f").id}">— Anaklusmos</span>。下面按住的区域对比，数字是不堵车的开车时间。</p>
+  <div class="card pick"><h3>机场 / Westshore <span class="pill">最适合你们</span></h3>
+    ${row(0)}
+    <ul class="pro"><li>在所有区域的正中间，去哪都不超过 75 分钟（Silver Springs 除外）</li><li>28 号落地就能直接入住</li><li>Grand Hyatt 被 3 篇帖子推荐，可用积分换</li></ul>
+    <ul class="con"><li>不在海边，看日落要开车 35 分钟以上</li></ul>
+    ${stays("tampa").filter(p=>["grand-hyatt"].includes(p.id)).map(hotelRow).join("")}</div>
+  <div class="card"><h3>Clearwater Beach</h3>
+    ${row(2)}
+    <ul class="pro"><li>Little Toot 追海豚、海钓码头、日落、Frenchy's 都走路可到</li><li>海景房，度假感最强</li></ul>
+    <ul class="con"><li>去 Sarasota 80+ 分钟、Silver Springs 2.5 小时</li><li>节假日过桥上岛会堵（情人节"中午之后就堵死了"）；酒店多是强制 valet 停车</li></ul>
+    ${stays("clearwater").map(hotelRow).join("")}</div>
+  <div class="card"><h3>Downtown Tampa</h3>
+    ${row(1)}
+    <ul class="pro"><li>吃饭选择多（Bulla、Ulele、Oxford Exchange、Edison）</li><li>离电厂看海牛、水族馆近</li></ul>
+    <ul class="con"><li>"downtown没什么玩的"；停车贵（Home2 一晚 $37）</li></ul>
+    ${stays("tampa").filter(p=>p.id!=="grand-hyatt").map(hotelRow).join("")}</div>
+  <div class="card"><h3>St. Pete</h3>
+    ${row(3)}
+    <ul class="pro"><li>去 Sarasota/Siesta 最近（50 分钟），达利博物馆、Pier 在旁边</li></ul>
+    <ul class="con"><li>收藏里没有人住这里，没有具体酒店反馈</li></ul></div>
+  <div class="card"><h3>Sarasota / Siesta Key</h3>
+    <ul class="pro"><li>Siesta Key "非常美，人少一些"</li></ul><ul class="con"><li>离其他区域都远，只适合专门多留一晚</li></ul>
+    ${stays("sarasota").map(hotelRow).join("")}</div>
+  <p class="note">组合方案：如果想住海边，可以 28–30 号住机场附近，30–1 号换到 Clearwater Beach（跨年夜 + 海钓 + Little Toot 都在岛上）。</p>
+  </div>`;
+}
+function tabPlan(el){
+  const N=s=>D.notes.find(n=>n.s===s);
+  const c=(s,label)=>`<span class="cite" data-note="${N(s).id}">${label||N(s).author}</span>`;
+  const go=(id,t)=>`<span class="cite" data-go="${id}">${t}</span>`;
+  el.innerHTML=`<div class="sec">
+  <h2>12/28–1/2 要注意的</h2>
+  <div class="facts">
+    <div class="fact"><b>海牛季</b><div>11/15–3/31 是海牛季，天冷时海牛会躲进温暖的泉水，正好赶上。帖子里说天冷时 Silver Springs 看到海牛的概率更高 ${c("039cce")}；Weeki Wachee 冬天也有人一次看到 4 只 ${c("03b288")}。不想划船可以去免费的${go("manatee-center","电厂看海牛")} ${c("022fb3")}。</div></div>
+    <div class="fact"><b>Ringling 1/1 闭馆</b><div>Ringling 博物馆圣诞节和元旦闭馆（官网），要排在 12/29–12/31。圣诞那天也有人扑空 ${c("032a04")}。</div></div>
+    <div class="fact"><b>日落约 17:45</b><div>Little Toot 选最晚一班 / 日落场，几篇都说最值 ${c("009c3e")} ${c("0030f9")}。停车要车尾朝外，否则吃罚单 ${c("009c3e")}。</div></div>
+    <div class="fact"><b>天气</b><div>往年这几天白天约 21–23°C，早晚 12°C 左右，海水约 18°C。沙滩以散步看日落为主，下水偏冷（潜水的人说"水里好冷" ${c("03345a")}）。Weeki 划船裤子会湿，带干衣服 ${c("008209")}。</div></div>
+    <div class="fact"><b>假期要早订</b><div>Weeki Wachee 官网订票、别迟到（迟到 15 分钟作废）${c("00802b")}；Little Toot 提前订 ${c("039cce","没订到的后悔帖")}；海钓提前 1 小时到，船上只收现金 ${c("0377b7")} ${c("00802b")}。Queen Fleet 有人遇到 check-in 混乱 ${c("00c2f9")}。</div></div>
+    <div class="fact"><b>石头蟹季</b><div>10 月中到 5 月初是石头蟹季，冬天正好吃：${go("seafood-connection","Seafood Connection")}、${go("frenchys","Frenchy's")}、${go("tides-market","The Tides Market")}、${go("rusty-bellies","Rusty Bellies")}。</div></div>
+    <div class="fact"><b>租车</b><div>一定提前租，晚了没车还贵 ${c("03340f")}。可以 waive 租车公司的 toll 套餐，带自己的 E-ZPass ${c("021000")}。</div></div>
+  </div>
+  <h2>按区域排的参考路线</h2>
+  <p class="note">我根据帖子"一天一块区域"的建议排的，住机场 / Westshore。车程是不堵车的估计，节假日多留 20–30%。</p>
+  <div class="day"><div class="d">12/28<small>周一</small></div><div>落地取车，入住机场附近。<ul><li>${go("grand-hyatt","Grand Hyatt Tampa Bay")}（离机场 5 分钟）</li></ul></div></div>
+  <div class="day"><div class="d">12/29<small>海牛日</small></div><div>机场 → Weeki Wachee 65 分 → Tarpon Springs 47 分 → Honeymoon Island 30 分
+    <ul><li>${go("weeki","Weeki Wachee")} 上午划船（早场水清人少）</li><li>午饭 ${go("hellas","Hellas 希腊菜")}，逛 ${go("tarpon","希腊小镇")} 买海绵</li><li>回程 ${go("seafood-connection","Seafood Connection")} 买石头蟹，带去 ${go("honeymoon","Honeymoon Island")} 看日落</li><li>想看更多海牛：换成 ${go("silver-springs","Silver Springs")}（单程约 2 小时）</li></ul></div></div>
+  <div class="day"><div class="d">12/30<small>Sarasota</small></div><div>机场 → Ringling 73 分 → Siesta 25 分
+    <ul><li>${go("ringling","Ringling 博物馆")}（至少 2–3 小时，元旦闭馆所以今天去）</li><li>${go("jungle-gardens","Jungle Gardens 喂火烈鸟")}（带 25 美分硬币）</li><li>${go("siesta","Siesta Beach")} 看日落，晚饭 ${go("walts","Walt's Fish Market")}</li></ul></div></div>
+  <div class="day"><div class="d">12/31<small>Clearwater</small></div><div>机场 → Clearwater Beach 36 分
+    <ul><li>上午 ${go("fishing","半天海钓")}，鱼拿去 ${go("salt-cracker","Salt Cracker")} 加工</li><li>午饭 ${go("frenchys","Frenchy's")} 石斑鱼堡 / ${go("bait-house","The Bait House")}</li><li>${go("little-toot","Little Toot")} 日落场追海豚，然后在海滩跨年</li></ul></div></div>
+  <div class="day"><div class="d">1/1<small>St. Pete</small></div><div>机场 → St. Pete 30 分
+    <ul><li>${go("pass-a-grille","Pass-a-Grille")} 退潮时捡贝壳（查 St Pete Beach tide chart）</li><li>${go("dali","达利博物馆")} / ${go("stpete-pier","St. Pete Pier")}（元旦营业时间出发前查官网）</li><li>或者去 ${go("manatee-center","电厂看海牛")}（免费）</li></ul></div></div>
+  <div class="day"><div class="d">1/2<small>返程</small></div><div>
+    <ul><li>${go("oxford","Oxford Exchange")} brunch（要预约）→ ${go("ut-riverwalk","坦帕大学银顶 + Riverwalk")}</li><li>去机场前吃 ${go("royal-thai","Royal Thai")}（机场附近，芒果糯米饭）</li></ul></div></div>
+  <p class="note">晚饭备选：${go("bulla","Bulla 西班牙菜")}（多篇强推，记得订位）、${go("mr-mrs-crab","Mr & Mrs Crab")}。${go("ulele","Ulele")} 被提到 8 次，但一半说太咸。</p>
+  </div>`;
+}
+function curItin(){return D.itins.find(x=>x.id===ITIN.id)||D.itins[0]}
+function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.day};if(state.tab==="trip"&&PLAN.some(d=>d.length))return {days:PLAN.map(s=>({stops:s.filter(id=>getPt(id))})),day:TRIPDAY};return null}
+function itinStops(){const it=mapItin();if(!it)return null;const s=new Set();it.days.forEach((d,i)=>{if(it.day==="all"||it.day===i)d.stops.forEach(id=>s.add(id))});return s}
+function tabTrip(el){
+  const n=PLAN.reduce((a,d)=>a+d.length,0);
+  let h=`<div class="sec"><p class="note">在地图弹窗里点标题旁的 ＋，选日期，就会加到那一天。地图上按天连线，数字是顺序，车程按道路算、不含堵车。</p>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="linkbtn" data-import="1">${n?"用参考路线替换我的行程":"先用参考路线填一版"}</button></div>
+    <div class="daybar"><button data-tday="all" aria-pressed="${TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}</div>`;
+  TDAYS.forEach((d,i)=>{
+    const stops=PLAN[i].map(getPt).filter(Boolean); let tot=0;
+    const rows=stops.map((p,k)=>{let lg="当天第一站";if(k>0){const r=route(stops[k-1],p);tot+=r.min;lg=`从上一站开车 ${r.est?"约 ":""}${r.min} 分钟`}
+      const id=PLAN[i][PLAN[i].indexOf(p.id)];
+      return `<div class="tstop"><span class="onum static" style="background:${DAYC[i%DAYC.length]}">${k+1}</span>
+        <div class="tn"><div class="nmx" data-go="${p.id}">${esc(p.en)} <span class="note">${esc(p.zh||"")}</span></div><div class="lg">${lg}</div></div>
+        <div class="tctl"><button class="ib" data-tmv="${i}|${k}|-1" ${k===0?"disabled":""} aria-label="上移">${ICO.up}</button><button class="ib" data-tmv="${i}|${k}|1" ${k===stops.length-1?"disabled":""} aria-label="下移">${ICO.down}</button>
+          <select data-tmove="${i}|${k}" aria-label="移到其他天">${TDAYS.map((x,j)=>`<option value="${j}" ${j===i?"selected":""}>${x.d}</option>`).join("")}</select>
+          <button class="ib" data-trm="${i}|${k}" aria-label="从行程删除">${ICO.x}</button></div></div>`}).join("");
+    h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}</b>${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}</div>
+      ${rows||`<div class="note">还没有安排。在地图上点一个地点，再点标题旁的 ＋ 选 ${d.d}。</div>`}</div>`;
+  });
+  el.innerHTML=h+`</div>`;
+  el.querySelectorAll("[data-tmove]").forEach(s=>s.addEventListener("change",()=>{const [i,k]=s.dataset.tmove.split("|").map(Number);const j=+s.value;if(j===i)return;const d=PLAN.map(x=>x.slice());const [id]=d[i].splice(k,1);if(!d[j].includes(id))d[j].push(id);setPlan(d)}));
+}
+function tabItin(el){
+  const it=curItin();
+  const card=x=>{const n=x.s?D.notes.find(nn=>nn.s===x.s):null;const on=x.id===it.id;
+    let h=`<div class="itin${on?" on":""}" data-itin="${x.id}"><h3><span>${esc(x.title)}</span><span class="note">${x.days.length} 天</span></h3>
+      <div class="meta">${n&&SEASON[n.season]?`<span class="season ${n.season}">${SEASON[n.season]}</span>`:""}<span>${n?esc(n.author)+" · "+esc(n.trip):esc(x.by||"")}</span>${n?`<button class="linkbtn" data-note="${n.id}">这篇的整理</button>`:""}</div>`;
+    if(on){
+      h+=`<div class="daybar"><button data-iday="all" aria-pressed="${ITIN.day==="all"}">全部</button>${x.days.map((d,i)=>`<button data-iday="${i}" aria-pressed="${ITIN.day===i}" style="border-color:${DAYC[i%DAYC.length]}">${esc(d.d)}</button>`).join("")}</div>`;
+      x.days.forEach((d,i)=>{let tot=0;const parts=d.stops.map((id,k)=>{const pp=D.placeById[id];let leg="";if(k>0){const r=route(D.placeById[d.stops[k-1]],pp);tot+=r.min;leg=`<span class="leg"> —${r.min}分→ </span>`}return `${leg}<span data-go="${id}">${esc(pp.en)}</span>`}).join("");
+        h+=`<div class="dayrow${ITIN.day!=="all"&&ITIN.day!==i?" dim":""}" data-iday="${i}"><span class="dd" style="background:${DAYC[i%DAYC.length]}"></span><div><div class="dt2">${esc(d.d)} · ${esc(d.label)}</div><div class="chain">${parts}</div>${tot?`<div class="note">当天开车合计约 ${tot} 分钟</div>`:""}</div></div>`});
+    }
+    return h+`</div>`};
+  el.innerHTML=`<div class="sec"><p class="note">帖子里按天写的路线，选一条在地图上看，不同颜色是不同天，数字是顺序，线上是每段车程（不含堵车）。第一条是我按帖子给你们 12/28–1/2 整理的参考。</p>
+    ${D.itins.map(card).join("")}</div>`;
+  el.querySelectorAll("[data-itin]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("[data-note],[data-go],[data-iday]"))return;if(ITIN.id!==c.dataset.itin){ITIN={id:c.dataset.itin,day:"all"};render();fitItin()}}));
+  el.querySelectorAll("[data-iday]").forEach(b=>b.addEventListener("click",e=>{if(e.target.closest("[data-go]"))return;const v=b.dataset.iday;ITIN.day=v==="all"?"all":+v;render();fitItin()}));
+}
+function syncItin(){
+  if(!map) return;
+  if(itinLayer){map.removeLayer(itinLayer);itinLayer=null}
+  const it=mapItin(); map.getContainer().classList.toggle("routemode",!!it); if(!it){declutter();return}
+  itinLayer=L.layerGroup();
+  it.days.forEach((d,i)=>{if(it.day!=="all"&&it.day!==i)return;const col=DAYC[i%DAYC.length];
+    const pts=d.stops.map(id=>getPt(id)).filter(Boolean);
+    if(pts.length>1)L.polyline(pts.map(p=>[p.lat,p.lng]),{color:col,weight:4,opacity:.85,interactive:false}).addTo(itinLayer);
+    pts.forEach((p,k)=>{
+      if(k>0){const a=pts[k-1],r=route(a,p);if(r.min>=8)lblMarker([(a.lat+p.lat)/2,(a.lng+p.lng)/2],`<div class="leglbl" style="border-color:${col}">${r.min} 分钟</div>`,`${a.en} → ${p.en}`,{zIndexOffset:4000}).addTo(itinLayer)}
+      L.marker([p.lat,p.lng],{interactive:false,zIndexOffset:5000,icon:L.divIcon({className:"",html:`<div class="onum" style="background:${col}">${k+1}</div>`,iconSize:[20,20],iconAnchor:[-6,26]})}).addTo(itinLayer);
+    });
+  });
+  itinLayer.addTo(map); declutter();
+}
+function fitItin(){const s=itinStops();if(!s||!s.size)return;const ll=[...s].map(getPt).filter(Boolean).map(p=>[p.lat,p.lng]);if(!ll.length)return;const b=L.latLngBounds(ll);map.fitBounds(b,{padding:[60,60],maxZoom:12})}
+function tabBook(el){
+  const row=p=>`<div class="brow"><span class="lthumb ${p.cat}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span><span class="ct">${p.count}</span></span>
+    <div style="min-width:0;display:flex;flex-direction:column;gap:5px"><div class="bn" data-go="${p.id}">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div>
+    <div class="note" style="color:var(--ink)">${esc(p.book.tip)}</div>
+    <div class="bl" style="display:flex;flex-wrap:wrap;gap:6px">${p.book.links.map(l=>`<a class="linkbtn" style="text-decoration:none" href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div></div></div>`;
+  const must=D.places.filter(p=>!HIDDEN.has(p.id)&&p.book&&p.book.level==="must").sort((a,b)=>b.count-a.count);
+  const tick=D.places.filter(p=>!HIDDEN.has(p.id)&&p.book&&p.book.level==="ticket").sort((a,b)=>b.count-a.count);
+  el.innerHTML=`<div class="sec"><p class="note">帖子里提到要提前订的，以及建议网上买票或查节假日营业的。链接都是官网或官方合作的预订页。12/28–1/2 是旺季，船和皮划艇越早订越好。</p>
+  <h2>需要提前预订 · ${must.length}</h2><div>${must.map(row).join("")}</div>
+  <h2>买票 / 查营业时间 · ${tick.length}</h2><div>${tick.map(row).join("")}</div></div>`;
+}
+function tabDrive(el){
+  const H=D.hubs, M=D.matrix, max=180;
+  const pts=[AIRPORT,...MY,...D.places];
+  el.innerHTML=`<div class="sec"><div class="card rtool"><h3>两地车程</h3>
+    <label for="rf">从<input id="rf" list="ptl" placeholder="输入或选择地点" value="${state.rFrom&&getPt(state.rFrom)?esc(ptLabel(getPt(state.rFrom))):""}"></label>
+    <button class="sw" id="rsw" type="button">⇅ 对调</button>
+    <label for="rt">到<input id="rt" list="ptl" placeholder="输入或选择地点" value="${state.rTo&&getPt(state.rTo)?esc(ptLabel(getPt(state.rTo))):""}"></label>
+    <datalist id="ptl">${pts.map(p=>`<option value="${esc(ptLabel(p))}"></option>`).join("")}</datalist>
+    <div class="rres" id="rres"></div>
+    <p class="note">也可以在地图弹窗里点「从这里出发 / 到这里」。</p></div>
+  <p>主要区域之间的开车时间（分钟，OSRM 按道路算，不含堵车）。地图上的棕色线是这些路线。</p>
+  <div class="mtx"><table><thead><tr><th class="r">从 ＼ 到</th>${H.map(h=>`<th>${esc(h[0])}</th>`).join("")}</tr></thead><tbody>
+  ${H.map((h,i)=>`<tr><th class="r">${esc(h[0])}</th>${M[i].map((v,j)=>i===j?`<td class="z">—</td>`:`<td style="background:color-mix(in srgb,var(--eat) ${Math.round(Math.min(v,max)/max*42)}%,transparent)">${v}</td>`).join("")}</tr>`).join("")}
+  </tbody></table></div>
+  <p class="note">帖子里的实际体验：机场到 Clearwater 约 40 分钟，节假日中午后很堵 ${`<span class="cite" data-note="${D.notes.find(n=>n.s==="03340f").id}">Anaklusmos</span>`}；Silver Springs 来回 4.5 小时 ${`<span class="cite" data-note="${D.notes.find(n=>n.s==="010000").id}">徐或非</span>`}；不租车去 Silver Springs 回程打车要 $300 ${`<span class="cite" data-note="${D.notes.find(n=>n.s==="00802b").id}">屁股带火别惹我</span>`}。</p>
+  <p class="note">切换左上角「车程从」可以看每个地点从不同住处出发要开多久。</p>
+  <p class="note" style="font-size:11.5px">底图：US Census 县界。路线和车程：OSRM，数据 © OpenStreetMap contributors。</p></div>`;
+  const lab={}; pts.forEach(p=>lab[ptLabel(p)]=p.id);
+  const pick=(inp,key)=>{const v=inp.value.trim();let id=lab[v];if(!id&&v){const best=pts.map(p=>[p,score(p,v)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1])[0];if(best&&inp===document.activeElement&&false)id=best[0].id}
+    if(id!==state[key]){state[key]=id||null;drawRoute(true)}showRoute()};
+  ["rf","rt"].forEach(i=>{const inp=$("#"+i);inp.addEventListener("change",()=>pick(inp,i==="rf"?"rFrom":"rTo"));inp.addEventListener("input",()=>{if(lab[inp.value.trim()])pick(inp,i==="rf"?"rFrom":"rTo")})});
+  $("#rsw").onclick=()=>{[state.rFrom,state.rTo]=[state.rTo,state.rFrom];renderTab();drawRoute(true)};
+  showRoute();
+}
+function showRoute(){
+  const el=$("#rres"); if(!el) return;
+  const a=getPt(state.rFrom), b=getPt(state.rTo);
+  if(!a||!b){el.innerHTML=`<div class="note">选好起点和终点就能看到车程。</div>`;return}
+  const r=route(a,b);
+  const gm=`https://www.google.com/maps/dir/?api=1&origin=${a.lat},${a.lng}&destination=${b.lat},${b.lng}&travelmode=driving`;
+  el.innerHTML=`<div class="big">${r.est?"约 ":""}${r.min} <small>分钟 · ${r.mi} 英里${r.est?"（估算）":""}</small></div>
+    <div class="note">${esc(ptLabel(a))} → ${esc(ptLabel(b))}<br>${r.est?"有自己加的地点，按直线距离估算，误差约 ±20%。":"按道路计算，不含堵车；节假日多留 20–30%。"}</div>
+    <div class="rbtns"><a class="linkbtn" style="text-decoration:none" href="${gm}" target="_blank" rel="noopener">在 Google 地图导航 ↗</a><button class="linkbtn" id="rclear" type="button">清除</button></div>`;
+  $("#rclear").onclick=()=>{state.rFrom=state.rTo=null;drawRoute(false);renderTab()};
+}
+function drawRoute(fit){
+  if(!map) return;
+  if(routeLayer){map.removeLayer(routeLayer);routeLayer=null}
+  const a=getPt(state.rFrom), b=getPt(state.rTo); if(!a||!b) return;
+  routeLayer=L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:cssv("--accent"),weight:4,dashArray:"8 8",interactive:false}).addTo(map);
+  [a,b].forEach(p=>{const m=markers[p.id];if(m&&!map.hasLayer(m))m.addTo(map)});
+  if(fit) map.fitBounds(routeLayer.getBounds(),{padding:[70,70],maxZoom:12});
+}
+function setRoute(key,id){state[key]=id;state.tab="drive";save("tab","drive");map.closePopup();renderTab();drawRoute(true)}
+
+/* ---------- stars ---------- */
+let toastT;function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600)}
+function applyPlan(days){PLAN=TDAYS.map((_,i)=>Array.isArray(days&&days[i])?days[i].filter(x=>typeof x==="string").slice(0,30):[]);if(state.tab==="trip")render();}
+async function setPlan(days){
+  PLAN=days; if(state.tab==="trip"||state.tab==="itin")render(); else renderTab();
+  const data={updated:Date.now()}; TDAYS.forEach((_,i)=>data["d"+i]=PLAN[i]);
+  save("plan",PLAN);
+  try{ if(planDoc){await planDoc.set(data)} else toast("已保存在这个浏览器（没连上云端）") }catch(e){ toast("没能保存到云端，先存在这个浏览器里") }
+}
+function togglePlan(id,i,btn){
+  const d=PLAN.map(x=>x.slice()); const k=d[i].indexOf(id); k>=0?d[i].splice(k,1):d[i].push(id);
+  if(btn){btn.classList.toggle("on",k<0);const pop=btn.closest(".pop");const a=pop&&pop.querySelector(".addic");if(a){const on=d.some(x=>x.includes(id));a.classList.toggle("on",on);a.innerHTML=plusSVG(on)}}
+  PLAN=d; renderTab(); if(state.tab==="trip")syncItin();
+  const nm=(getPt(id)||{}).en||""; toast(k<0?`已把 ${nm} 加到 ${TDAYS[i].d}`:`已从 ${TDAYS[i].d} 移除 ${nm}`);
+  setPlan(d);
+}
+function moveStop(i,k,dir){const d=PLAN.map(x=>x.slice());const j=k+dir;if(j<0||j>=d[i].length)return;[d[i][k],d[i][j]]=[d[i][j],d[i][k]];setPlan(d)}
+function applyHidden(ids){HIDDEN=new Set((ids||[]).filter(id=>D.placeById[id]));render()}
+async function hidePlace(id,hide){
+  const next=new Set(HIDDEN); hide?next.add(id):next.delete(id); HIDDEN=next;
+  if(hide){map.closePopup(); if(STARS.has(id)){}; if(state.rFrom===id)state.rFrom=null; if(state.rTo===id)state.rTo=null}
+  render();
+  const ids=[...next];
+  save("hidden",ids);
+  const nm=D.placeById[id]?D.placeById[id].en:"";
+  try{ if(hideDoc){await hideDoc.set({ids,updated:Date.now()});toast(hide?`已删除 ${nm}，可在「地点」最下面恢复`:`已恢复 ${nm}`)} else toast("已保存在这个浏览器（没连上云端）") }catch(e){ toast("没能保存到云端，先存在这个浏览器里") }
+}
+function applyStars(ids){STARS=new Set((ids||[]).filter(id=>D.placeById[id]));render()}
+async function toggleStar(id){
+  const next=new Set(STARS); next.has(id)?next.delete(id):next.add(id);
+  STARS=next; render();
+  const m=markers[id]; if(m&&state.sel===id){if(!map.hasLayer(m))m.addTo(map);m.openPopup()}
+  const ids=[...next];
+  save("stars",ids);
+  try{ if(starDoc){await starDoc.set({ids,updated:Date.now()})} else toast("已保存在这个浏览器（没连上云端）") }catch(e){ toast("没能保存到云端，先存在这个浏览器里") }
+}
+
+/* ---------- my places ---------- */
+async function initMy(){
+  let db=null; try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db){myMode="local";applyPlan(load("plan",[]));applyHidden(load("hidden",[]));applyStars(load("stars",[]));setMY(load("my",[]));return}
+  // For each saved setting: use the cloud copy; if the cloud has none yet but this browser does, upload it.
+  planDoc=db.doc("prefs/plan");
+  planDoc.onSnapshot(s=>{if(s.exists){const v=s.data();applyPlan(TDAYS.map((_,i)=>v["d"+i]||[]))}
+    else{const loc=load("plan",[]);if(Array.isArray(loc)&&loc.some(d=>d&&d.length)){applyPlan(loc);const data={updated:Date.now()};TDAYS.forEach((_,i)=>data["d"+i]=PLAN[i]);planDoc.set(data).catch(()=>{})}}},
+    ()=>{planDoc=null;applyPlan(load("plan",[]))});
+  hideDoc=db.doc("prefs/hidden");
+  hideDoc.onSnapshot(s=>{if(s.exists)applyHidden(s.data().ids);
+    else{const loc=load("hidden",[]);if(loc.length){applyHidden(loc);hideDoc.set({ids:[...HIDDEN],updated:Date.now()}).catch(()=>{})}}},
+    ()=>{hideDoc=null;applyHidden(load("hidden",[]))});
+  starDoc=db.doc("prefs/stars");
+  starDoc.onSnapshot(s=>{if(s.exists)applyStars(s.data().ids);
+    else{const loc=load("stars",[]);if(loc.length){applyStars(loc);starDoc.set({ids:[...STARS],updated:Date.now()}).catch(()=>{})}}},
+    ()=>{starDoc=null;applyStars(load("stars",[]))});
+  myMode="db";myCol=db.collection("myplaces");let firstMy=true;
+  myCol.onSnapshot(async s=>{const rows=s.docs.filter(d=>d.exists).map(d=>({...d.data(),_doc:d.id}));
+    if(firstMy&&!rows.length){firstMy=false;const loc=load("my",[]);if(loc.length){for(const r of loc){const {_doc,...row}=r;try{await myCol.add(row)}catch(e){}}save("my",[]);return}}
+    firstMy=false;setMY(rows)},
+    ()=>{myMode="local";setMY(load("my",[]))});
+}
+function setMY(rows){
+  MY=rows.filter(r=>typeof r.lat==="number"&&typeof r.lng==="number"&&r.name).map(r=>({id:"my:"+r._doc,doc:r._doc,mine:true,en:String(r.name).slice(0,60),zh:"",name:String(r.name),note:String(r.note||"").slice(0,200),cat:["stay","play","eat"].includes(r.cat)?r.cat:"other",lat:r.lat,lng:r.lng,icon:r.cat==="stay"?"🏠":r.cat==="eat"?"🍴":"⭐"}));
+  fillBases(); render();
+}
+function fillBases(){
+  const sel=$("#base"); sel.innerHTML="";
+  D.bases.forEach(b=>{const o=document.createElement("option");o.value=b[0];o.textContent=b[1];sel.appendChild(o)});
+  MY.forEach(m=>{const o=document.createElement("option");o.value=m.id;o.textContent="我的："+m.en;sel.appendChild(o)});
+  if(!getPt(state.base)&&!D.bases.some(b=>b[0]===state.base)) state.base="airport";
+  sel.value=state.base;
+}
+function myPopupHTML(p){
+  const gm=`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
+  return `<div class="pop"><div class="hero icon ${p.cat}">${p.icon}</div><div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}</span></h3><div class="en">我加的地点 · ${CATS[p.cat]||""}</div></div>${planMenuHTML(p.id)}
+  ${p.note?`<div class="tip">${esc(p.note)}</div>`:""}
+  ${navHTML(p)}
+  <div class="rbtns"><button class="linkbtn" data-rf="${p.id}">从这里出发</button><button class="linkbtn" data-rt="${p.id}">到这里</button></div>
+  <div class="dt">${D.bases.map(b=>`<div><b>${est(p,{lat:b[2],lng:b[3]}).min}</b>分钟<br>到${esc(b[1].replace(" / Westshore","").replace(" 市中心",""))}</div>`).join("")}</div>
+  <div class="note">车程为估算（±20%）。在「车程从」里选它，地点列表就会按从这里出发的车程显示。</div>
+  <div class="rbtns"><button class="linkbtn" style="border-color:var(--bad);color:var(--bad)" data-del="${p.doc}">删除这个地点</button></div></div>`;
+}
+function openAddForm(){
+  const a=ADD, m=$("#modal");
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="添加我的地点"><header><h2>添加我的地点</h2><button class="x" id="mx" aria-label="关闭">×</button></header>
+  <div class="body"><form class="form" id="addf">
+    <label for="mf-name">名字<input id="mf-name" required maxlength="60" placeholder="比如：我们的酒店 Hyatt Place" value="${esc(a.name)}"></label>
+    <label for="mf-cat">类别<select id="mf-cat">${["stay","play","eat","other"].map(c=>`<option value="${c}" ${a.cat===c?"selected":""}>${CATS[c]}</option>`).join("")}</select></label>
+    <label for="mf-note">地址 / 备注（可选）<input id="mf-note" maxlength="200" placeholder="比如：1200 W Cass St · 12/28–1/2 入住" value="${esc(a.note)}"></label>
+    <label for="mf-coord">位置<input id="mf-coord" placeholder="粘贴 Google 地图坐标，如 27.9506, -82.4572" value="${a.lat!=null?a.lat+", "+a.lng:""}"></label>
+    <div class="row"><button class="btn ghost" type="button" id="mf-pick">在地图上点选位置</button><span class="note">${a.lat!=null?"✓ 已选好位置":"在 Google 地图上右键一个地点，点第一行的坐标就能复制。"}</span></div>
+    <div class="err" id="mf-err"></div>
+    <div class="row"><button class="btn" type="submit">保存</button><button class="btn ghost" type="button" id="mf-cancel">取消</button></div>
+  </form></div></div>`;
+  m.hidden=false;
+  const grab=()=>{a.name=$("#mf-name").value.trim();a.cat=$("#mf-cat").value;a.note=$("#mf-note").value.trim();const c=$("#mf-coord").value.match(/(-?\d+(?:\.\d+)?)\s*[,，\s]\s*(-?\d+(?:\.\d+)?)/);if(c){a.lat=+c[1];a.lng=+c[2]}};
+  $("#mx").onclick=$("#mf-cancel").onclick=()=>{ADD=null;closeModal()};
+  $("#mf-pick").onclick=()=>{grab();closeModal();startPick()};
+  $("#addf").onsubmit=async e=>{e.preventDefault();grab();
+    if(!a.name){$("#mf-err").textContent="请填写名字。";return}
+    if(a.lat==null||isNaN(a.lat)||Math.abs(a.lat)>90||Math.abs(a.lng)>180){$("#mf-err").textContent="请在地图上点选位置，或粘贴「纬度, 经度」坐标。";return}
+    if(hav(a,{lat:27.95,lng:-82.5})>300){$("#mf-err").textContent="这个位置离 Tampa 超过 300 英里，检查一下坐标顺序（纬度在前）。";return}
+    const row={name:a.name,cat:a.cat,note:a.note,lat:a.lat,lng:a.lng,created:Date.now()};
+    try{
+      if(myMode==="db"&&myCol){await myCol.add(row)}
+      else{const list=load("my",[]);list.push({...row,_doc:"loc"+Date.now()});save("my",list);setMY(list)}
+      ADD=null;closeModal();
+    }catch(err){$("#mf-err").textContent="没能保存（"+(err&&err.code||"错误")+"），请稍后再试。"}
+  };
+  $("#mf-name").focus();
+}
+function startPick(){picking=true;$("#pickbar").hidden=false;$("#pickmsg").textContent=`在地图上点一下「${ADD.name||"新地点"}」的位置`;document.querySelector(".mapwrap").classList.add("picking")}
+function stopPick(){picking=false;$("#pickbar").hidden=true;document.querySelector(".mapwrap").classList.remove("picking")}
+async function delMy(doc){
+  try{
+    if(myMode==="db"&&myCol){await myCol.doc(doc).delete()}
+    else{const list=load("my",[]).filter(r=>r._doc!==doc);save("my",list);setMY(list)}
+    if(state.base==="my:"+doc){state.base="airport";save("base","airport")}
+    map.closePopup();
+  }catch(e){}
+}
+function tabPosts(el){
+  const order={holiday:0,winter:1,shoulder:2,other:3};
+  const ns=[...D.notes].filter(n=>!state.winter||isWinter(n)).sort((a,b)=>order[a.season]-order[b.season]||(+b.likes)-(+a.likes));
+  el.innerHTML=`<div class="listhead"><span>${ns.length} 篇 · 圣诞-新年去的排最前</span></div><div class="posts">${ns.map(n=>`<div class="post" data-note="${n.id}" tabindex="0">
+    <div class="pb"><div class="pt">${esc(n.title)}</div><div class="ps">${esc(n.sum)}</div>
+    <div class="pm">${SEASON[n.season]?`<span class="season ${n.season}">${SEASON[n.season]}</span>`:""}<span>${esc(n.trip)}</span></div>
+    <div class="pm"><span>${esc(n.author)}</span><span>♥ ${esc(n.likes)}</span></div></div></div>`).join("")}</div>`;
+}
+function openNote(id){
+  const n=D.noteById[id]; if(!n) return;
+  const places=D.places.filter(p=>p.mentions.some(m=>m.n===id));
+  const m=$("#modal");
+  m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="${esc(n.title)}"><header><div><h2>${esc(n.title)}</h2>
+   <div class="mnh" style="margin-top:4px">${SEASON[n.season]?`<span class="season ${n.season}">${SEASON[n.season]}</span>`:""}<span>${esc(n.trip)}</span><span>· ${esc(n.author)} · 发布于 ${n.date} · ♥ ${esc(n.likes)}</span>
+   </div></div>
+   <button class="x" id="mx" aria-label="关闭">×</button></header>
+   <div class="body"><div class="note">我的整理（原文和配图请看小红书原帖）</div><p class="txt">${esc(n.sum)}</p>
+   ${places.length?`<div><div class="note" style="margin-bottom:6px">这篇提到的地点（点一下在地图上看）</div><div style="display:flex;flex-wrap:wrap;gap:6px">${places.map(p=>`<button class="linkbtn" data-go="${p.id}" style="border-color:var(--${p.cat});color:var(--${p.cat})">${esc(p.zh)}</button>`).join("")}</div></div>`:""}
+   <a class="openx" href="${n.url}" target="_blank" rel="noopener">在小红书打开原帖 · ${n.imgs} 张配图 ↗</a></div></div>`;
+  m.hidden=false; $("#mx").onclick=closeModal; $("#mx").focus();
+  m.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>closeModal()));
+}
+function closeModal(){$("#modal").hidden=true;$("#modal").innerHTML=""}
+function openLB(src){$("#lbimg").src=src;$("#lb").hidden=false}
+</script>
+
+</html>
