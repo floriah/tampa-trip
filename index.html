@@ -472,11 +472,12 @@ function bind(){
 }
 
 function mentionsOf(p){if(!p.mentions)return [];return state.winter?p.mentions.filter(m=>isWinter(D.noteById[m.n])):p.mentions}
-function countOf(p){return new Set(mentionsOf(p).map(m=>m.n)).size}
+function countOf(p){if(p.mine)return /xhslink|xiaohongshu|rednote/i.test(p.link||"")?1:0;return new Set(mentionsOf(p).map(m=>m.n)).size}
 function visible(){return D.places.filter(p=>!HIDDEN.has(p.id)&&(state.cat==="all"||p.cat===state.cat)&&countOf(p)>0&&score(p,state.q)>0&&(!starOnly||STARS.has(p.id)))}
-function visibleMy(){return MY.filter(p=>(state.cat==="all"||p.cat===state.cat)&&score(p,state.q)>0)}
+function visibleMy(){return MY.filter(p=>(state.cat==="all"||p.cat===state.cat)&&score(p,state.q)>0&&(!starOnly||STARS.has(p.id)))}
+const starOK=id=>!!D.placeById[id]||String(id).startsWith("my:");
 const starSVG=(on,cls="")=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.5 5.1 5.6.8-4.05 3.95.96 5.58L12 16.4l-5.01 2.63.96-5.58L3.9 9.5l5.6-.8z" fill="${on?"currentColor":"none"}" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
-const pri=p=>p.mine?1e6:(STARS.has(p.id)?1e4:0)+countOf(p);
+const pri=p=>(STARS.has(p.id)?1e4:0)+countOf(p);
 
 function cssv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
 let landLayer, roadLayer, labelLayer;
@@ -531,7 +532,7 @@ function render(){
     m.on("popupopen",()=>{state.sel=p.id}); m._p=p; m._s=s; markers[p.id]=m;
   });
   visibleMy().forEach(p=>{
-    const s=40, m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="pin mine ${p.cat}${state.sel===p.id?" sel":""}" style="--s:${s}px"><div class="ph">${p.icon}</div><span class="ct">我</span><div class="nm">${esc(p.en)}</div></div>`,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2-2]}),title:p.en,riseOnHover:true,zIndexOffset:2000});
+    const c=countOf(p), on=STARS.has(p.id), s=30, m=L.marker([p.lat,p.lng],{icon:L.divIcon({className:"",html:`<div class="pin ${p.cat} t3${state.sel===p.id?" sel":""}${on?" starred":""}" style="--s:${s}px"><div class="ph">${p.icon}</div>${c?`<span class="ct">${c}</span>`:""}<div class="nm">${esc(p.en)}</div></div>`,iconSize:[s,s],iconAnchor:[s/2,s/2],popupAnchor:[0,-s/2-2]}),title:p.en,riseOnHover:true,zIndexOffset:c*10+(on?1000:0)});
     m.bindPopup(()=>myPopupHTML(p),{maxWidth:400,minWidth:260}); m.on("popupopen",()=>{state.sel=p.id}); m._p=p; m._s=s; markers[p.id]=m;
   });
   $("#qn").textContent=state.q?`${vis.length+visibleMy().length} 个结果`:"";
@@ -671,21 +672,18 @@ function renderTab(){
   syncItin();
 }
 function tabList(el){
-  const vis=visible().sort((a,b)=>(state.q?score(b,state.q)-score(a,state.q):0)||(STARS.has(b.id)-STARS.has(a.id))||countOf(b)-countOf(a)||dmin(a)-dmin(b));
-  const bn=baseName(), my=visibleMy();
-  const myRows=my.map(p=>`<li class="prow" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}"><span class="ph">${p.icon}</span><span class="ct">我</span></span>
-    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(CATS[p.cat]||"")}</span></div><div class="pmeta"><span>${esc(p.note||"我加的地点")}</span></div></div>
-    <span></span><div class="drv">${p.id===state.base?"<b>起点</b>":`<span class="dl">开车</span><b>${dmin(p)}</b> 分钟*`}</div></li>`).join("");
-  el.innerHTML=`<div class="mysec"><div class="h"><span>我的地点 · ${MY.length}${myMode==="local"?"（只存在这个浏览器）":""}</span><button class="linkbtn" data-add="play">＋ 添加地点</button></div>
-    ${my.length?`<ul class="plist">${myRows}</ul>`:(MY.length?"":"")}
+  const my=visibleMy();
+  const vis=[...visible(),...my].sort((a,b)=>(state.q?score(b,state.q)-score(a,state.q):0)||(STARS.has(b.id)-STARS.has(a.id))||countOf(b)-countOf(a)||dmin(a)-dmin(b));
+  const bn=baseName();
+  el.innerHTML=`<div class="mysec"><div class="h"><span>${MY.length?`添加的地点 ${MY.length} 个，已混在下面的列表里${myMode==="local"?"（只存在这个浏览器）":""}`:"刷到新地方？粘贴小红书链接或自己填"}</span><button class="linkbtn" data-add="play">＋ 添加地点</button></div>
     ${INBOX.length?`<div class="inbox"><div class="h"><span>等 Claude 整理 · ${INBOX.length}</span></div>${INBOX.map(r=>`<div class="ibrow${r.status==="fail"?" fail":""}"><span class="ibtxt">${r.status==="fail"?`⚠ ${esc(r.reason||"没找到具体地点")}`:"⏳ 等待整理"} · <a href="${esc(r.link)}" target="_blank" rel="noopener">小红书原帖 ↗</a>${r.by?` · ${esc(r.by)}`:""}</span><button class="linkbtn" data-unq="${esc(r._doc)}">移除</button></div>`).join("")}</div>`:""}</div>
   <div class="listhead"><span>${vis.length} 个地点 · ${state.q?`按和「${esc(state.q)}」的相关度排序`:"按被提到次数排序"}${state.winter?" · 仅冬天的帖子":""}</span><span>开车时间从 ${esc(bn)} 出发</span></div>
-  <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=ms.filter(m=>m.s==="good").length,b=ms.filter(m=>m.s==="bad").length;
+  <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=p.mine?(p.good?1:0):ms.filter(m=>m.s==="good").length,b=p.mine?(p.bad?1:0):ms.filter(m=>m.s==="bad").length;
     const on=STARS.has(p.id);
-    return `<li class="prow${on?" starred":""}" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}${on?" starred":""}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span><span class="ct">${countOf(p)}</span></span>
-    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div><div class="pmeta"><span>${AREA[p.area]||""}</span>${whoText(p.id)?`<span class="whostar">★ ${esc(whoText(p.id))}</span>`:""}${g?`<span class="g">推荐 ${g}</span>`:""}${b?`<span class="b">避雷 ${b}</span>`:""}</div></div>
+    return `<li class="prow${on?" starred":""}" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}${on?" starred":""}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span>${p.mine&&!countOf(p)?"":`<span class="ct">${countOf(p)}</span>`}</span>
+    <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div><div class="pmeta"><span>${p.mine?(p.src==="claude"?"小红书新帖":"自己添加")+(p.addr?" · "+esc((p.addr.split(",")[1]||"").trim()):""):AREA[p.area]||""}</span>${whoText(p.id)?`<span class="whostar">★ ${esc(whoText(p.id))}</span>`:""}${g?`<span class="g">推荐 ${g}</span>`:""}${b?`<span class="b">避雷 ${b}</span>`:""}</div></div>
     <button class="staric sm${on?" on":""}" data-star="${p.id}" title="${on?"取消星标":"加星标"}" aria-label="${on?"取消星标":"加星标"}" aria-pressed="${on}">${starSVG(on)}</button>
-    <div class="drv"><span class="dl">开车</span><b>${dmin(p)}</b> 分钟${baseObj()&&baseObj().mine?"*":""}</div></li>`}).join("")}</ul>${(baseObj()&&baseObj().mine)||my.length?`<p class="note" style="padding:6px">* 涉及你自己加的地点时，车程按直线距离估算，误差约 ±20%。</p>`:""}`;
+    <div class="drv"><span class="dl">开车</span><b>${dmin(p)}</b> 分钟${(baseObj()&&baseObj().mine)||p.mine?"*":""}</div></li>`}).join("")}</ul>${(baseObj()&&baseObj().mine)||my.length?`<p class="note" style="padding:6px">* 涉及你自己加的地点时，车程按直线距离估算，误差约 ±20%。</p>`:""}`;
   if(HIDDEN.size){const hs=[...HIDDEN].map(id=>D.placeById[id]).filter(Boolean);
     el.insertAdjacentHTML("beforeend",`<div class="hidsec"><div class="note">已删除 ${hs.length} 个地点（不在地图和列表里显示）</div>${hs.map(p=>`<div class="hidrow"><span>${esc(p.en)} <span class="note">${esc(p.zh)}</span></span><button class="linkbtn" data-unhide="${p.id}">恢复</button></div>`).join("")}</div>`)}
   el.querySelectorAll(".prow").forEach(r=>r.addEventListener("keydown",e=>{if(e.key==="Enter")goPlace(r.dataset.go)}));
@@ -899,7 +897,7 @@ async function hidePlace(id,hide){
   const nm=D.placeById[id]?D.placeById[id].en:"";
   try{ if(hideDoc){await hideDoc.set({ids,updated:Date.now()});toast(hide?`已删除 ${nm}，可在「地点」最下面恢复`:`已恢复 ${nm}`)} else toast("已保存在这个浏览器（没连上云端）") }catch(e){ toast("没能保存到云端，先存在这个浏览器里") }
 }
-function applyStars(ids){STARS=new Set((ids||[]).filter(id=>D.placeById[id]));render()}
+function applyStars(ids){STARS=new Set((ids||[]).filter(starOK));render()}
 async function toggleStar(id){
   if(FIRE) return fireToggleStar(id);
   const next=new Set(STARS); next.has(id)?next.delete(id):next.add(id);
@@ -936,7 +934,7 @@ function syncLine(){const el=$("#sync");if(!el)return;if(!FIRE){el.hidden=true;r
   $("#nm-edit").onclick=()=>askName(true)}
 function initFireStars(db){
   db.collection("stars").onSnapshot(s=>{const w={};s.docs.forEach(d=>{const v=(d.data().who||[]).filter(x=>typeof x==="string");if(v.length)w[d.id]=v});
-    STARWHO=w;STARS=new Set(Object.keys(w).filter(id=>D.placeById[id]));render()},()=>{});
+    STARWHO=w;STARS=new Set(Object.keys(w).filter(starOK));render()},()=>{});
 }
 async function fireToggleStar(id){
   const nm=await askName(); if(!nm){toast("先设置一个昵称，才能星标");return}
@@ -986,7 +984,7 @@ function fillBases(){
 }
 function myPopupHTML(p){
   const gm=`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
-  return `<div class="pop"><div class="hero icon ${p.cat}">${p.icon}</div><div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}</span></h3><div class="en">${p.src==="claude"?"Claude 从小红书整理":"我加的地点"} · ${CATS[p.cat]||""}</div>${p.addr?`<div class="note">${esc(p.addr)}</div>`:""}</div>${planMenuHTML(p.id)}
+  return `<div class="pop"><div class="hero icon ${p.cat}">${p.icon}</div><div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}<button class="staric${STARS.has(p.id)?" on":""}" data-star="${p.id}" title="${STARS.has(p.id)?"取消星标":"加星标"}" aria-label="${STARS.has(p.id)?"取消星标":"加星标"}" aria-pressed="${STARS.has(p.id)}">${starSVG(STARS.has(p.id))}</button></span></h3><div class="en">${p.src==="claude"?"小红书新帖 · Claude 整理":"自己添加"} · ${CATS[p.cat]||""}</div>${p.addr?`<div class="note">${esc(p.addr)}</div>`:""}${whoText(p.id)?`<div class="whostar">★ ${esc(whoText(p.id))} 标了</div>`:""}</div>${planMenuHTML(p.id)}
   ${p.note?`<div class="tip">${esc(p.note)}</div>`:""}
   ${p.good?`<div class="tip good">👍 ${esc(p.good)}</div>`:""}
   ${p.bad?`<div class="tip bad">⚠️ ${esc(p.bad)}</div>`:""}
@@ -1076,7 +1074,7 @@ function startPick(){picking=true;$("#pickbar").hidden=false;$("#pickmsg").textC
 function stopPick(){picking=false;$("#pickbar").hidden=true;document.querySelector(".mapwrap").classList.remove("picking")}
 async function delMy(doc){
   try{
-    if(myMode==="db"&&myCol){await myCol.doc(doc).delete()}
+    if(myMode==="db"&&myCol){await myCol.doc(doc).delete();if(FIRE&&STARWHO["my:"+doc])FIRE.collection("stars").doc("my:"+doc).delete().catch(()=>{})}
     else{const list=load("my",[]).filter(r=>r._doc!==doc);save("my",list);setMY(list)}
     if(state.base==="my:"+doc){state.base="airport";save("base","airport")}
     map.closePopup();
