@@ -193,6 +193,18 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .btn{border:0;background:var(--accent);color:var(--panel);font:inherit;font-weight:700;font-size:13px;padding:7px 14px;border-radius:999px;cursor:pointer}
 .btn.ghost{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 .err{color:var(--bad);font-size:12.5px}
+.xhsbox{background:var(--soft);border-radius:12px;padding:12px}
+.xhsbox textarea{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical;background:var(--panel);color:var(--ink);width:100%;box-sizing:border-box}
+.orline{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px;margin:14px 0 10px}
+.orline::before,.orline::after{content:"";flex:1;height:1px;background:var(--line)}
+.inbox{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.inbox .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.ibrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:6px 10px;border:1px dashed var(--line);border-radius:10px}
+.ibrow.fail{border-color:var(--bad)}
+.ibtxt{min-width:0;color:var(--muted)}
+.ibtxt a{color:var(--accent)}
+.tip.good{background:#e9f5ee}
+.tip.bad{background:#fcebea}
 .mysec{display:flex;flex-direction:column;gap:6px;padding:8px 4px 4px}
 .mysec .h{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 .book{border:1px solid var(--accent);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:7px;background:color-mix(in srgb,var(--accent) 7%,var(--panel))}
@@ -372,7 +384,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
-<script>window.FIRE_CFG={"apiKey": "AIzaSyAPf_36Yo3iL76VGvy4yveHzLnv2MGYvzw", "authDomain": "tampatrip-2026.firebaseapp.com", "projectId": "tampatrip-2026", "storageBucket": "tampatrip-2026.firebasestorage.app", "messagingSenderId": "298481849553", "appId": "1:298481849553:web:81ee1113341089aac061f0"};</script>
+<script>window.FIRE_CFG={apiKey:"AIzaSyAPf_36Yo3iL76VGvy4yveHzLnv2MGYvzw",authDomain:"tampatrip-2026.firebaseapp.com",projectId:"tampatrip-2026",storageBucket:"tampatrip-2026.firebasestorage.app",messagingSenderId:"298481849553",appId:"1:298481849553:web:81ee1113341089aac061f0"};</script>
 <script>
 const CATS={stay:"住",play:"玩",eat:"吃",other:"其他"};
 const SENT={good:"推荐",bad:"避雷",mixed:"褒贬",info:"信息"};
@@ -393,6 +405,7 @@ const ICO={up:`<svg viewBox="0 0 24 24"><path d="M6 14l6-6 6 6" fill="none" stro
 function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">加到哪一天？（可以选多天，再点一次取消）</div>${TDAYS.map((d,i)=>`<button class="daychip${PLAN[i].includes(id)?" on":""}" data-plan="${id}" data-day="${i}">${d.d} ${d.w}</button>`).join("")}</div>`}
 function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
 let STARS=new Set(), starDoc=null, starOnly=false;
+let INBOX=[], inboxCol=null;
 let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
 const norm=s=>String(s||"").toLowerCase();
 const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
@@ -451,6 +464,7 @@ function bind(){
     const imp=e.target.closest("[data-import]"); if(imp){if(imp.dataset.armed||!PLAN.some(d=>d.length)){const it=D.itins.find(x=>x.id==="mine");setPlan(TDAYS.map((_,i)=>it.days[i]?it.days[i].stops.slice():[]))}else{imp.dataset.armed="1";imp.textContent="会覆盖现在的行程，再点一次确认"}return}
     const hd=e.target.closest("[data-hide]"); if(hd){if(hd.dataset.armed){hidePlace(hd.dataset.hide,true)}else{hd.dataset.armed="1";hd.textContent="再点一次确认删除"}return}
     const un=e.target.closest("[data-unhide]"); if(un){hidePlace(un.dataset.unhide,false);return}
+    const uq=e.target.closest("[data-unq]"); if(uq){if(inboxCol)inboxCol.doc(uq.dataset.unq).delete().catch(()=>toast("没能移除，稍后再试"));return}
     const dl=e.target.closest("[data-del]"); if(dl){if(dl.dataset.armed){delMy(dl.dataset.del)}else{dl.dataset.armed="1";dl.textContent="再点一次确认删除"}return}
     const sb=e.target.closest("[data-star]"); if(sb){toggleStar(sb.dataset.star);return}
     const g=e.target.closest("[data-go]"); if(g){goPlace(g.dataset.go)}
@@ -663,7 +677,8 @@ function tabList(el){
     <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(CATS[p.cat]||"")}</span></div><div class="pmeta"><span>${esc(p.note||"我加的地点")}</span></div></div>
     <span></span><div class="drv">${p.id===state.base?"<b>起点</b>":`<span class="dl">开车</span><b>${dmin(p)}</b> 分钟*`}</div></li>`).join("");
   el.innerHTML=`<div class="mysec"><div class="h"><span>我的地点 · ${MY.length}${myMode==="local"?"（只存在这个浏览器）":""}</span><button class="linkbtn" data-add="play">＋ 添加地点</button></div>
-    ${my.length?`<ul class="plist">${myRows}</ul>`:(MY.length?"":"")}</div>
+    ${my.length?`<ul class="plist">${myRows}</ul>`:(MY.length?"":"")}
+    ${INBOX.length?`<div class="inbox"><div class="h"><span>等 Claude 整理 · ${INBOX.length}</span></div>${INBOX.map(r=>`<div class="ibrow${r.status==="fail"?" fail":""}"><span class="ibtxt">${r.status==="fail"?`⚠ ${esc(r.reason||"没找到具体地点")}`:"⏳ 等待整理"} · <a href="${esc(r.link)}" target="_blank" rel="noopener">小红书原帖 ↗</a>${r.by?` · ${esc(r.by)}`:""}</span><button class="linkbtn" data-unq="${esc(r._doc)}">移除</button></div>`).join("")}</div>`:""}</div>
   <div class="listhead"><span>${vis.length} 个地点 · ${state.q?`按和「${esc(state.q)}」的相关度排序`:"按被提到次数排序"}${state.winter?" · 仅冬天的帖子":""}</span><span>开车时间从 ${esc(bn)} 出发</span></div>
   <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=ms.filter(m=>m.s==="good").length,b=ms.filter(m=>m.s==="bad").length;
     const on=STARS.has(p.id);
@@ -898,6 +913,7 @@ async function toggleStar(id){
 /* ---------- my places ---------- */
 /* ---------- shared data on the public site (Firebase Firestore) ---------- */
 let FIRE=null, NAME="", STARWHO={};
+addEventListener("hashchange",()=>{const m=(location.hash||"").match(/t=([A-Za-z0-9]{10,40})/);if(m&&(!FIRE||FIRE.key!==m[1]))location.reload()});
 function tripKey(){const m=(location.hash||"").match(/t=([A-Za-z0-9]{10,40})/);if(m){save("trip",m[1]);return m[1]}return load("trip","")}
 function fireDB(){
   if(!window.firebase||!window.FIRE_CFG) return null; const key=tripKey(); if(!key) return null;
@@ -954,9 +970,11 @@ async function initMy(){
     if(firstMy&&!rows.length){firstMy=false;const loc=load("my",[]);if(loc.length){for(const r of loc){const {_doc,...row}=r;try{await myCol.add(row)}catch(e){}}save("my",[]);return}}
     firstMy=false;setMY(rows)},
     ()=>{myMode="local";setMY(load("my",[]))});
+  inboxCol=db.collection("inbox");
+  inboxCol.onSnapshot(s=>{INBOX=s.docs.filter(d=>d.exists).map(d=>({...d.data(),_doc:d.id})).filter(r=>typeof r.link==="string").sort((a,b)=>(a.created||0)-(b.created||0));render()},()=>{inboxCol=null;INBOX=[]});
 }
 function setMY(rows){
-  MY=rows.filter(r=>typeof r.lat==="number"&&typeof r.lng==="number"&&r.name).map(r=>({id:"my:"+r._doc,doc:r._doc,mine:true,en:String(r.name).slice(0,60),zh:"",name:String(r.name),note:String(r.note||"").slice(0,200),link:/^https?:\/\//i.test(r.link||"")?String(r.link).slice(0,400):"",cat:["stay","play","eat"].includes(r.cat)?r.cat:"other",lat:r.lat,lng:r.lng,icon:r.cat==="stay"?"🏠":r.cat==="eat"?"🍴":"⭐"}));
+  MY=rows.filter(r=>typeof r.lat==="number"&&typeof r.lng==="number"&&r.name).map(r=>({id:"my:"+r._doc,doc:r._doc,mine:true,en:String(r.name).slice(0,60),zh:"",name:String(r.name),note:String(r.note||"").slice(0,200),link:/^https?:\/\//i.test(r.link||"")?String(r.link).slice(0,400):"",good:String(r.good||"").slice(0,400),bad:String(r.bad||"").slice(0,400),addr:String(r.addr||"").slice(0,120),src:r.src==="claude"?"claude":"",cat:["stay","play","eat"].includes(r.cat)?r.cat:"other",lat:r.lat,lng:r.lng,icon:r.cat==="stay"?"🏠":r.cat==="eat"?"🍴":"⭐"}));
   fillBases(); render();
 }
 function fillBases(){
@@ -968,8 +986,10 @@ function fillBases(){
 }
 function myPopupHTML(p){
   const gm=`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
-  return `<div class="pop"><div class="hero icon ${p.cat}">${p.icon}</div><div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}</span></h3><div class="en">我加的地点 · ${CATS[p.cat]||""}</div></div>${planMenuHTML(p.id)}
+  return `<div class="pop"><div class="hero icon ${p.cat}">${p.icon}</div><div><h3 class="th"><span>${esc(p.en)}</span><span class="acts">${addBtnHTML(p.id)}</span></h3><div class="en">${p.src==="claude"?"Claude 从小红书整理":"我加的地点"} · ${CATS[p.cat]||""}</div>${p.addr?`<div class="note">${esc(p.addr)}</div>`:""}</div>${planMenuHTML(p.id)}
   ${p.note?`<div class="tip">${esc(p.note)}</div>`:""}
+  ${p.good?`<div class="tip good">👍 ${esc(p.good)}</div>`:""}
+  ${p.bad?`<div class="tip bad">⚠️ ${esc(p.bad)}</div>`:""}
   ${p.link?`<a class="linkbtn" style="text-decoration:none;align-self:flex-start" href="${esc(p.link)}" target="_blank" rel="noopener">${/xhslink|xiaohongshu|rednote/i.test(p.link)?"打开小红书原帖":"打开链接"} ↗</a>`:""}
   ${navHTML(p)}
   <div class="rbtns"><button class="linkbtn" data-rf="${p.id}">从这里出发</button><button class="linkbtn" data-rt="${p.id}">到这里</button></div>
@@ -990,14 +1010,19 @@ async function geoSearch(q){
 function openAddForm(){
   const a=ADD, m=$("#modal");
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="添加地点"><header><h2>添加地点</h2><button class="x" id="mx" aria-label="关闭">×</button></header>
-  <div class="body"><form class="form" id="addf">
+  <div class="body"><div class="form xhsbox">
+    <label for="mf-xhs">只有小红书链接？交给 Claude 整理<textarea id="mf-xhs" rows="2" maxlength="1200" placeholder="把小红书的分享内容整段粘进来就行"></textarea></label>
+    <div class="row"><button class="btn" type="button" id="mf-xhsgo">交给 Claude</button><span class="note">Claude 会读帖子，找到地址、分好类，加到地图上</span></div>
+    <div class="err" id="mf-xerr"></div></div>
+    <div class="orline"><span>或者自己填</span></div>
+    <form class="form" id="addf">
     <label for="mf-name">名字<input id="mf-name" required maxlength="60" placeholder="比如：Columbia Restaurant" value="${esc(a.name)}"></label>
     <label for="mf-cat">类别<select id="mf-cat">${["stay","play","eat","other"].map(c=>`<option value="${c}" ${a.cat===c?"selected":""}>${CATS[c]}</option>`).join("")}</select></label>
     <div class="geo" id="mf-geo"><label for="mf-q">搜索位置<input id="mf-q" placeholder="输入地点名或地址，比如 Columbia Restaurant Ybor" autocomplete="off" value="${esc(a.q||"")}"></label><div class="geores" id="mf-res"></div></div>
     <label for="mf-coord">或者粘贴坐标 / Google 地图链接<input id="mf-coord" placeholder="27.9506, -82.4572 或 google.com/maps/... 的完整链接" value="${a.lat!=null?a.lat+", "+a.lng:""}"></label>
     <div class="row"><button class="btn ghost" type="button" id="mf-pick">在地图上点选位置</button><span class="note" id="mf-locnote">${a.lat!=null?"✓ 已选好位置":""}</span></div>
     <label for="mf-link">小红书 / 网页链接（可选）<input id="mf-link" maxlength="400" placeholder="粘贴小红书分享链接，弹窗里可以一键打开" value="${esc(a.link||"")}"></label>
-    <div class="note" id="mf-linknote" hidden>页面读不了小红书帖子的内容，名字和位置需要自己填。想要整理好的推荐和避雷，把链接发给 Claude。</div>
+    <div class="note" id="mf-linknote" hidden>自己填的话名字和位置要手动填。想让 Claude 读帖子自动整理，用上面的「交给 Claude」。</div>
     <label for="mf-note">备注（可选）<input id="mf-note" maxlength="200" placeholder="比如：朋友推荐 · 要预约" value="${esc(a.note)}"></label>
     <div class="err" id="mf-err"></div>
     <div class="row"><button class="btn" type="submit">保存</button><button class="btn ghost" type="button" id="mf-cancel">取消</button></div>
@@ -1021,6 +1046,17 @@ function openAddForm(){
   $("#mf-link").addEventListener("input",e=>{$("#mf-linknote").hidden=!/xhslink|xiaohongshu|rednote/i.test(e.target.value)});
   if(/xhslink|xiaohongshu|rednote/i.test(a.link||"")) $("#mf-linknote").hidden=false;
   $("#mx").onclick=$("#mf-cancel").onclick=()=>{ADD=null;closeModal()};
+  $("#mf-xhsgo").onclick=async()=>{const err=$("#mf-xerr"),raw=$("#mf-xhs").value;err.textContent="";
+    const link=(raw.match(/https?:\/\/[^\s，。、！!“”"'<>]+/)||[""])[0].replace(/[),.;]+$/,"");
+    if(!link){err.textContent="没找到链接，把小红书「分享 → 复制链接」的内容粘进来。";return}
+    if(!/xhslink|xiaohongshu|rednote/i.test(link)){err.textContent="这里只收小红书链接；别的网页请用下面的表单自己填。";return}
+    if(!inboxCol){err.textContent=FIRE||myMode==="db"?"共享数据还没连上，稍等几秒再试。":"这个功能要用带 #t= 的共享链接打开才能用。";return}
+    const key=s=>s.replace(/[?#].*$/,"");
+    if(INBOX.some(r=>key(r.link)===key(link))){err.textContent="这个链接已经在等 Claude 整理了。";return}
+    if(MY.some(p=>p.link&&key(p.link)===key(link))){err.textContent="这个帖子里的地点已经加过了。";return}
+    const b=$("#mf-xhsgo");b.disabled=true;
+    try{await inboxCol.add({link:link.slice(0,400),by:NAME||"",created:Date.now(),status:"new"});ADD=null;closeModal();state.tab="list";render();toast("已交给 Claude，整理好会自动出现在地图上")}
+    catch(e){b.disabled=false;err.textContent="没能保存（"+(e&&e.code||"错误")+"），请稍后再试。"}};
   $("#mf-pick").onclick=()=>{grab();closeModal();startPick()};
   $("#addf").onsubmit=async e=>{e.preventDefault();grab();
     if(!a.name){$("#mf-err").textContent="请填写名字。";return}
