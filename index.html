@@ -362,7 +362,6 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
           <button id="c-eat" data-cat="eat" aria-pressed="false"><i class="dot eat"></i>吃</button>
         </div>
         <button class="chip-toggle" id="staronly" aria-pressed="false">只看星标</button>
-        <button class="chip-toggle" id="winter" aria-pressed="false" title="只统计 11月下旬–2月 出行的帖子">❄️ 只看冬天的帖子</button>
         <label class="sel" for="base">车程从
           <select id="base"></select>
         </label>
@@ -370,8 +369,8 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
       <div class="search"><input id="q" type="search" placeholder="搜索地点：英文 / 中文 / 关键词，如 海牛、石头蟹、sunset" autocomplete="off" aria-label="搜索地点"><span id="qn"></span></div>
     </div>
     <nav class="tabs" role="tablist">
-      <button role="tab" id="t-list" data-tab="list" aria-selected="true">地点</button>
       <button role="tab" id="t-trip" data-tab="trip" aria-selected="false">行程安排</button>
+      <button role="tab" id="t-list" data-tab="list" aria-selected="true">地点</button>
       <button role="tab" id="t-book" data-tab="book" aria-selected="false">预订</button>
       <button role="tab" id="t-posts" data-tab="posts" aria-selected="false">全部帖子</button>
       <button role="tab" id="t-plan" data-tab="plan" aria-selected="false">注意事项</button>
@@ -440,7 +439,7 @@ function save(k,v){try{localStorage.setItem("tpa_"+k,JSON.stringify(v))}catch(e)
 fetch("data.json").then(r=>r.json()).then(data=>{
   D=data; D.noteById={}; D.notes.forEach(n=>D.noteById[n.id]=n);
   D.placeById={}; const mxi={}; D.mx.ids.forEach((id,i)=>mxi[id]=i); D.places.forEach(p=>{D.placeById[p.id]=p;p._i=mxi[p.id]});
-  state.cat=load("cat","all"); state.winter=load("winter",false); state.base=load("base2","home"); state.tab=load("tab","list"); if(!["list","trip","book","posts","plan"].includes(state.tab))state.tab="list";
+  state.cat=load("cat","all"); state.winter=false; state.base=load("base2","home"); state.tab=load("tab","list"); if(!["list","trip","book","posts","plan"].includes(state.tab))state.tab="list";
   HOME={...D.home,id:"home",home:true};
   fillBases();
   const w=D.notes.filter(isWinter).length;
@@ -449,7 +448,6 @@ fetch("data.json").then(r=>r.json()).then(data=>{
 
 function bind(){
   document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;save("cat",state.cat);render()});
-  $("#winter").onclick=()=>{state.winter=!state.winter;save("winter",state.winter);render()};
   $("#base").onchange=e=>{state.base=e.target.value;save("base2",state.base);render()};
   $("#staronly").onclick=()=>{starOnly=!starOnly;save("staronly",starOnly);render()};
   let qt; $("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();if(state.q&&state.tab!=="list"){state.tab="list"}render()},150)});
@@ -530,7 +528,7 @@ function drawBase(){
 
 function render(){
   document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cat===state.cat));
-  $("#winter").setAttribute("aria-pressed",state.winter); $("#staronly").setAttribute("aria-pressed",starOnly); $("#staronly").innerHTML=`${starSVG(true,"rs")}只看星标${STARS.size?`（${STARS.size}）`:""}`; $("#base").value=state.base;
+  $("#staronly").setAttribute("aria-pressed",starOnly); $("#staronly").innerHTML=`${starSVG(true,"rs")}只看星标${STARS.size?`（${STARS.size}）`:""}`; $("#base").value=state.base;
   Object.values(markers).forEach(m=>map.removeLayer(m)); markers={};
   const vis=visible().sort((a,b)=>countOf(a)-countOf(b));
   [...(itinStops()||[]),state.rFrom,state.rTo].map(id=>id&&D.placeById[id]).forEach(p=>{if(p&&!vis.includes(p))vis.push(p)});
