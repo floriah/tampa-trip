@@ -372,7 +372,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
       <button role="tab" id="t-trip" data-tab="trip" aria-selected="false">行程安排</button>
       <button role="tab" id="t-book" data-tab="book" aria-selected="false">预订</button>
       <button role="tab" id="t-posts" data-tab="posts" aria-selected="false">全部帖子</button>
-      <button role="tab" id="t-plan" data-tab="plan" aria-selected="false">冬季行程</button>
+      <button role="tab" id="t-plan" data-tab="plan" aria-selected="false">注意事项</button>
     </nav>
     <div class="tabbody" id="tabbody"></div>
   </aside>
@@ -747,7 +747,7 @@ function tabPlan(el){
   const c=(s,label)=>`<span class="cite" data-note="${N(s).id}">${label||N(s).author}</span>`;
   const go=(id,t)=>`<span class="cite" data-go="${id}">${t}</span>`;
   el.innerHTML=`<div class="sec">
-  <h2>12/25–12/29 要注意的</h2>
+  <h2>12/25–12/29 注意事项</h2>
   <div class="facts">
     <div class="fact"><b>圣诞当天很多地方关门</b><div>12/25 关门：${go("ringling","Ringling")}、${go("dali","达利博物馆")}、${go("aquarium","Florida Aquarium")}、Clearwater Marine Aquarium、${go("manatee-center","电厂看海牛")}（各家官网）。${go("silver-springs","Silver Springs")} 全年开放，海滩随时能去。${go("weeki","Weeki Wachee")} 有人圣诞早上划过 ${c("001693")}，但也有网站说圣诞关门，要去就先查官网。很多餐厅圣诞关门或要订位，Airbnb 有厨房的话可以提前买菜。</div></div>
     <div class="fact"><b>26、27 号是周末</b><div>圣诞后的周末，Weeki Wachee、海滩和 Little Toot 人最多，越早订越好。电厂看海牛有过"圣诞第二天人最多"的新闻。</div></div>
