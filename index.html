@@ -81,6 +81,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .homepin .hi{width:40px;height:40px;border-radius:50%;background:var(--home);border:3px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px color-mix(in srgb,var(--home) 40%,transparent),0 2px 8px rgba(0,0,0,.3)}
 .homepin .hi svg{width:20px;height:20px;display:block;fill:#fff}
 .homepin .hn{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;height:20px;padding:0 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-display);color:#fff;background:var(--home);border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.tdr{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
+.tdh .tdr .note{margin-left:0}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
 .tend{font-size:12.5px;color:var(--muted);padding:6px 0 0 30px;border-top:1px dashed var(--line)}
@@ -410,7 +412,7 @@ function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">
 function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
 let STARS=new Set(), starDoc=null, starOnly=false;
 let INBOX=[], inboxCol=null;
-let HOME=null;
+let HOME=null, EDITD=new Set();
 let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
 const norm=s=>String(s||"").toLowerCase();
 const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
@@ -769,26 +771,26 @@ function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.da
 function itinStops(){const it=mapItin();if(!it)return null;const s=new Set();it.days.forEach((d,i)=>{if(it.day==="all"||it.day===i)d.stops.forEach(id=>s.add(id))});return s}
 function tabTrip(el){
   const n=PLAN.reduce((a,d)=>a+d.length,0), ref=D.itins.find(x=>x.id==="mine");
-  let h=`<div class="sec"><p class="note">每天从住处出发、最后回住处（12/25 从机场出发，12/29 最后去机场）。车程按道路算、不含堵车。想加地点：在地图弹窗里点标题旁的 ＋ 选日期。</p>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="linkbtn" data-import="1">${n?"恢复成参考路线":"用参考路线填一版"}</button></div>
+  let h=`<div class="sec"><p class="note">车程按道路算、不含堵车。想加地点：在地图弹窗里点标题旁的 ＋ 选日期。</p>
     <div class="daybar"><button data-tday="all" aria-pressed="${TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}</div>`;
   TDAYS.forEach((d,i)=>{
     const stops=PLAN[i].map(getPt).filter(Boolean), [s0,s1]=dayEnds(i).map(getPt), rd=ref&&ref.days[i]; let tot=0;
     const rows=stops.map((p,k)=>{const prev=k===0?s0:stops[k-1], r=route(prev,p); tot+=r.min;
-      const from=k===0?(i===0?"从机场":"从住处"):"从上一站", far=k>0?route(HOME,p):null;
-      const lg=`${from}开车 ${r.est?"约 ":""}${r.min} 分钟${far?` · 离住处 ${far.est?"约 ":""}${far.min} 分钟`:""}`;
+      const from=k===0?(i===0?"从机场":"从住处"):"从上一站", ed=EDITD.has(i);
+      const lg=`${from}开车 ${r.est?"约 ":""}${r.min} 分钟`;
       return `<div class="tstop"><span class="onum static" style="background:${DAYC[i%DAYC.length]}">${k+1}</span>
         <div class="tn"><div class="nmx" data-go="${p.id}">${esc(p.en)} <span class="note">${esc(p.zh||"")}</span></div><div class="lg">${lg}</div></div>
-        <div class="tctl"><button class="ib" data-tmv="${i}|${k}|-1" ${k===0?"disabled":""} aria-label="上移">${ICO.up}</button><button class="ib" data-tmv="${i}|${k}|1" ${k===stops.length-1?"disabled":""} aria-label="下移">${ICO.down}</button>
+        ${ed?`<div class="tctl"><button class="ib" data-tmv="${i}|${k}|-1" ${k===0?"disabled":""} aria-label="上移">${ICO.up}</button><button class="ib" data-tmv="${i}|${k}|1" ${k===stops.length-1?"disabled":""} aria-label="下移">${ICO.down}</button>
           <select data-tmove="${i}|${k}" aria-label="移到其他天">${TDAYS.map((x,j)=>`<option value="${j}" ${j===i?"selected":""}>${x.d}</option>`).join("")}</select>
-          <button class="ib" data-trm="${i}|${k}" aria-label="从行程删除">${ICO.x}</button></div></div>`}).join("");
+          <button class="ib" data-trm="${i}|${k}" aria-label="从行程删除">${ICO.x}</button></div>`:"<span></span>"}</div>`}).join("");
     let end=""; if(stops.length){const r=route(stops[stops.length-1],s1);tot+=r.min;end=`<div class="tend">${i===TDAYS.length-1?"✈️ 去机场":"🏠 回住处"} ${r.est?"约 ":""}${r.min} 分钟</div>`}
     const title=rd?String(rd.d).replace(/^\S+\s*/,""):"";
-    h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}${title?` · ${esc(title)}`:""}</b>${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}</div>
+    h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}${title?` · ${esc(title)}`:""}</b><span class="tdr">${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}${stops.length?`<button class="linkbtn" data-tedit="${i}">${EDITD.has(i)?"完成":"编辑"}</button>`:""}</span></div>
       ${rd&&rd.tips?`<ul class="tdtips">${rd.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
       ${rows||`<div class="note">还没有安排。在地图上点一个地点，再点标题旁的 ＋ 选 ${d.d}。</div>`}${end}</div>`;
   });
   el.innerHTML=h+`</div>`;
+  el.querySelectorAll("[data-tedit]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.tedit;EDITD.has(i)?EDITD.delete(i):EDITD.add(i);renderTab()}));
   el.querySelectorAll("[data-tmove]").forEach(s=>s.addEventListener("change",()=>{const [i,k]=s.dataset.tmove.split("|").map(Number);const j=+s.value;if(j===i)return;const d=PLAN.map(x=>x.slice());const [id]=d[i].splice(k,1);if(!d[j].includes(id))d[j].push(id);setPlan(d)}));
 }
 function tabItin(el){
@@ -814,10 +816,10 @@ function syncItin(){
   itinLayer=L.layerGroup();
   it.days.forEach((d,i)=>{if(it.day!=="all"&&it.day!==i)return;const col=DAYC[i%DAYC.length];
     const pts=d.stops.map(id=>getPt(id)).filter(Boolean);
-    if(pts.length>1)L.polyline(pts.map(p=>[p.lat,p.lng]),{color:col,weight:4,opacity:.85,interactive:false}).addTo(itinLayer);
+    if(pts.length>1&&state.tab!=="trip")L.polyline(pts.map(p=>[p.lat,p.lng]),{color:col,weight:4,opacity:.85,interactive:false}).addTo(itinLayer);
     let num=0;
     pts.forEach((p,k)=>{
-      if(k>0){const a=pts[k-1],r=route(a,p);if(r.min>=8)lblMarker([(a.lat+p.lat)/2,(a.lng+p.lng)/2],`<div class="leglbl" style="border-color:${col}">${r.min} 分钟</div>`,`${a.en} → ${p.en}`,{zIndexOffset:4000}).addTo(itinLayer)}
+      if(k>0&&state.tab!=="trip"){const a=pts[k-1],r=route(a,p);if(r.min>=8)lblMarker([(a.lat+p.lat)/2,(a.lng+p.lng)/2],`<div class="leglbl" style="border-color:${col}">${r.min} 分钟</div>`,`${a.en} → ${p.en}`,{zIndexOffset:4000}).addTo(itinLayer)}
       if(p.home||p.airport) return;
       num++; L.marker([p.lat,p.lng],{interactive:false,zIndexOffset:5000,icon:L.divIcon({className:"",html:`<div class="onum" style="background:${col}">${num}</div>`,iconSize:[20,20],iconAnchor:[-6,26]})}).addTo(itinLayer);
     });
