@@ -357,7 +357,6 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
       <div class="controls">
         <div class="seg" role="group" aria-label="类别">
           <button id="c-all" data-cat="all" aria-pressed="true">全部</button>
-          <button id="c-stay" data-cat="stay" aria-pressed="false"><i class="dot stay"></i>住</button>
           <button id="c-play" data-cat="play" aria-pressed="false"><i class="dot play"></i>玩</button>
           <button id="c-eat" data-cat="eat" aria-pressed="false"><i class="dot eat"></i>吃</button>
         </div>
@@ -439,7 +438,7 @@ function save(k,v){try{localStorage.setItem("tpa_"+k,JSON.stringify(v))}catch(e)
 fetch("data.json").then(r=>r.json()).then(data=>{
   D=data; D.noteById={}; D.notes.forEach(n=>D.noteById[n.id]=n);
   D.placeById={}; const mxi={}; D.mx.ids.forEach((id,i)=>mxi[id]=i); D.places.forEach(p=>{D.placeById[p.id]=p;p._i=mxi[p.id]});
-  state.cat=load("cat","all"); state.winter=false; state.base=load("base2","home"); state.tab=load("tab","list"); if(!["list","trip","book","posts","plan"].includes(state.tab))state.tab="list";
+  state.cat=load("cat","all"); if(state.cat==="stay")state.cat="all"; state.winter=false; state.base=load("base2","home"); state.tab=load("tab","list"); if(!["list","trip","book","posts","plan"].includes(state.tab))state.tab="list";
   HOME={...D.home,id:"home",home:true};
   fillBases();
   const w=D.notes.filter(isWinter).length;
@@ -1025,7 +1024,7 @@ function openAddForm(){
     <div class="orline"><span>或者自己填</span></div>
     <form class="form" id="addf">
     <label for="mf-name">名字<input id="mf-name" required maxlength="60" placeholder="比如：Columbia Restaurant" value="${esc(a.name)}"></label>
-    <label for="mf-cat">类别<select id="mf-cat">${["stay","play","eat","other"].map(c=>`<option value="${c}" ${a.cat===c?"selected":""}>${CATS[c]}</option>`).join("")}</select></label>
+    <label for="mf-cat">类别<select id="mf-cat">${["play","eat","other"].map(c=>`<option value="${c}" ${a.cat===c?"selected":""}>${CATS[c]}</option>`).join("")}</select></label>
     <div class="geo" id="mf-geo"><label for="mf-q">搜索位置<input id="mf-q" placeholder="输入地点名或地址，比如 Columbia Restaurant Ybor" autocomplete="off" value="${esc(a.q||"")}"></label><div class="geores" id="mf-res"></div></div>
     <label for="mf-coord">或者粘贴坐标 / Google 地图链接<input id="mf-coord" placeholder="27.9506, -82.4572 或 google.com/maps/... 的完整链接" value="${a.lat!=null?a.lat+", "+a.lng:""}"></label>
     <div class="row"><button class="btn ghost" type="button" id="mf-pick">在地图上点选位置</button><span class="note" id="mf-locnote">${a.lat!=null?"✓ 已选好位置":""}</span></div>
