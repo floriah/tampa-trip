@@ -107,6 +107,9 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .daychip.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .tday{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
 .tday.dim{opacity:.5}
+.tday{cursor:pointer}
+.tday.on{border-color:var(--dc);box-shadow:inset 0 0 0 1px var(--dc)}
+.pin.dayc .ph{border-color:var(--c)!important}
 .tdh{display:flex;align-items:center;gap:8px}
 .tdh b{font-size:14px}
 .tdh .note{margin-left:auto}
@@ -351,9 +354,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
     </div>
     <div class="head">
       <h1>Tampa Trip</h1>
-      <div class="sub" id="sub">12 月 25 日 – 12 月 29 日 · 自驾 · 住 Indian Rocks Beach</div>
-      <div class="note" id="sync" hidden style="font-size:12.5px;color:var(--good)"></div>
-      <div class="note" style="font-size:12.5px;color:var(--muted)">查看推荐和避雷 · 加星标 · 排每天行程 · 车程从住处算</div>
+      <div class="sub" id="sub">12 月 25 日 – 12 月 29 日 · 住 Indian Rocks Beach</div>
       <div class="controls">
         <div class="seg" role="group" aria-label="类别">
           <button id="c-all" data-cat="all" aria-pressed="true">全部</button>
@@ -410,7 +411,7 @@ function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">
 function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
 let STARS=new Set(), starDoc=null, starOnly=false;
 let INBOX=[], inboxCol=null;
-let HOME=null, EDITD=new Set();
+let HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
 let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
 const norm=s=>String(s||"").toLowerCase();
 const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
@@ -438,7 +439,7 @@ function save(k,v){try{localStorage.setItem("tpa_"+k,JSON.stringify(v))}catch(e)
 fetch("data.json").then(r=>r.json()).then(data=>{
   D=data; D.noteById={}; D.notes.forEach(n=>D.noteById[n.id]=n);
   D.placeById={}; const mxi={}; D.mx.ids.forEach((id,i)=>mxi[id]=i); D.places.forEach(p=>{D.placeById[p.id]=p;p._i=mxi[p.id]});
-  state.cat=load("cat","all"); if(state.cat==="stay")state.cat="all"; state.winter=false; state.base=load("base2","home"); state.tab=load("tab","list"); if(!["list","trip","book","posts","plan"].includes(state.tab))state.tab="list";
+  state.cat=load("cat","all"); if(state.cat==="stay")state.cat="all"; state.winter=false; state.base=load("base2","home"); state.tab="trip";
   HOME={...D.home,id:"home",home:true};
   fillBases();
   const w=D.notes.filter(isWinter).length;
@@ -465,7 +466,7 @@ function bind(){
     const pa=e.target.closest("[data-plan]"); if(pa){togglePlan(pa.dataset.plan,+pa.dataset.day,pa);return}
     const tu=e.target.closest("[data-tmv]"); if(tu){const [i,k,dir]=tu.dataset.tmv.split("|").map(Number);moveStop(i,k,dir);return}
     const tr=e.target.closest("[data-trm]"); if(tr){const [i,k]=tr.dataset.trm.split("|").map(Number);const d=PLAN.map(x=>x.slice());d[i].splice(k,1);setPlan(d);return}
-    const tday=e.target.closest("[data-tday]"); if(tday){const v=tday.dataset.tday;TRIPDAY=v==="all"?"all":+v;render();fitItin();return}
+    const tday=e.target.closest("[data-tday]"); if(tday){const v=tday.dataset.tday;TRIPDAY=v==="all"?"all":+v;render();fitItin();const on=document.querySelector(".tday.on");if(on)on.scrollIntoView({block:"nearest"});return}
     const imp=e.target.closest("[data-import]"); if(imp){if(imp.dataset.armed||!PLAN.some(d=>d.length)){const it=D.itins.find(x=>x.id==="mine");setPlan(TDAYS.map((_,i)=>it.days[i]?it.days[i].stops.slice():[]))}else{imp.dataset.armed="1";imp.textContent="会覆盖现在的行程，再点一次确认"}return}
     const hd=e.target.closest("[data-hide]"); if(hd){if(hd.dataset.armed){hidePlace(hd.dataset.hide,true)}else{hd.dataset.armed="1";hd.textContent="再点一次确认删除"}return}
     const un=e.target.closest("[data-unhide]"); if(un){hidePlace(un.dataset.unhide,false);return}
@@ -589,7 +590,7 @@ function declutter(){
   if(dotLayer){map.removeLayer(dotLayer);dotLayer=null}
   const list=Object.values(markers).sort((a,b)=>(b._p.id===state.sel)-(a._p.id===state.sel)||pri(b._p)-pri(a._p));
   const rset=itinStops();
-  if(rset){list.forEach(m=>{const hm=L.latLng(m._p.lat,m._p.lng);if(!m.getLatLng().equals(hm))m.setLatLng(hm);const show=rset.has(m._p.id);if(show&&!map.hasLayer(m))m.addTo(map);if(!show&&map.hasLayer(m)&&!m.isPopupOpen())map.removeLayer(m);const el=m.getElement();if(el)el.classList.remove("nolabel")});return}
+  if(rset){list.forEach(m=>{const hm=L.latLng(m._p.lat,m._p.lng);if(!m.getLatLng().equals(hm))m.setLatLng(hm);const show=rset.has(m._p.id);if(show&&!map.hasLayer(m))m.addTo(map);if(!show&&map.hasLayer(m)&&!m.isPopupOpen())map.removeLayer(m);const el=m.getElement();if(el){el.classList.remove("nolabel");const pin=el.querySelector(".pin"),col=ROUTECOL[m._p.id];if(pin){if(col){pin.style.setProperty("--c",col);pin.classList.add("dayc")}else{pin.style.removeProperty("--c");pin.classList.remove("dayc")}}}});return}
   const ap=map.latLngToContainerPoint(APT), hp=map.latLngToContainerPoint([HOME.lat,HOME.lng]);
   taken.push([ap.x-19,ap.y-19,ap.x+19,ap.y+19],[ap.x-38,ap.y+21,ap.x+38,ap.y+43],[hp.x-22,hp.y-22,hp.x+22,hp.y+22],[hp.x-28,hp.y+23,hp.x+28,hp.y+46]);
   // Zoomed in to street level, a crowded place moves to the nearest free spot (with a thin line back to its real location).
@@ -680,8 +681,9 @@ function goPlace(id){
 
 function renderTab(){
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===state.tab));
-  const el=$("#tabbody"); el.scrollTop=0;
+  const el=$("#tabbody"); const keep=(state.tab==="trip"&&renderTab._last==="trip")?el.scrollTop:0; renderTab._last=state.tab;
   ({list:tabList,stay:tabStay,plan:tabPlan,itin:tabItin,trip:tabTrip,book:tabBook,drive:tabDrive,posts:tabPosts})[state.tab](el);
+  el.scrollTop=keep;
   syncItin();
 }
 function tabList(el){
@@ -782,11 +784,12 @@ function tabTrip(el){
           <button class="ib" data-trm="${i}|${k}" aria-label="从行程删除">${ICO.x}</button></div>`:"<span></span>"}</div>`}).join("");
     let end=""; if(stops.length){const r=route(stops[stops.length-1],s1);tot+=r.min;end=`<div class="tend">${i===TDAYS.length-1?"✈️ 去机场":"🏠 回住处"} ${r.est?"约 ":""}${r.min} 分钟</div>`}
     const title=rd?String(rd.d).replace(/^\S+\s*/,""):"";
-    h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}${title?` · ${esc(title)}`:""}</b><span class="tdr">${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}${stops.length?`<button class="linkbtn" data-tedit="${i}">${EDITD.has(i)?"完成":"编辑"}</button>`:""}</span></div>
+    h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}${TRIPDAY===i?" on":""}" data-tcard="${i}" style="--dc:${DAYC[i%DAYC.length]}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}${title?` · ${esc(title)}`:""}</b><span class="tdr">${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}${stops.length?`<button class="linkbtn" data-tedit="${i}">${EDITD.has(i)?"完成":"编辑"}</button>`:""}</span></div>
       ${rd&&rd.tips?`<ul class="tdtips">${rd.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
       ${rows||`<div class="note">还没有安排。在地图上点一个地点，再点标题旁的 ＋ 选 ${d.d}。</div>`}${end}</div>`;
   });
   el.innerHTML=h+`</div>`;
+  el.querySelectorAll("[data-tcard]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("button,select,a,[data-go]"))return;const i=+c.dataset.tcard;if(TRIPDAY===i)return;TRIPDAY=i;render();fitItin()}));
   el.querySelectorAll("[data-tedit]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.tedit;EDITD.has(i)?EDITD.delete(i):EDITD.add(i);renderTab()}));
   el.querySelectorAll("[data-tmove]").forEach(s=>s.addEventListener("change",()=>{const [i,k]=s.dataset.tmove.split("|").map(Number);const j=+s.value;if(j===i)return;const d=PLAN.map(x=>x.slice());const [id]=d[i].splice(k,1);if(!d[j].includes(id))d[j].push(id);setPlan(d)}));
 }
@@ -810,8 +813,9 @@ function syncItin(){
   if(!map) return;
   if(itinLayer){map.removeLayer(itinLayer);itinLayer=null}
   const it=mapItin(); map.getContainer().classList.toggle("routemode",!!it); if(!it){declutter();return}
-  itinLayer=L.layerGroup();
+  itinLayer=L.layerGroup(); ROUTECOL={};
   it.days.forEach((d,i)=>{if(it.day!=="all"&&it.day!==i)return;const col=DAYC[i%DAYC.length];
+    if(state.tab==="trip")d.stops.forEach(id=>{if(!ROUTECOL[id])ROUTECOL[id]=col});
     const pts=d.stops.map(id=>getPt(id)).filter(Boolean);
     if(pts.length>1&&state.tab!=="trip")L.polyline(pts.map(p=>[p.lat,p.lng]),{color:col,weight:4,opacity:.85,interactive:false}).addTo(itinLayer);
     let num=0;
@@ -882,7 +886,7 @@ function setRoute(key,id){state[key]=id;state.tab="drive";save("tab","drive");ma
 
 /* ---------- stars ---------- */
 let toastT;function toast(msg){const el=$("#toast");el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{el.hidden=true},2600)}
-function applyPlan(days){PLAN=TDAYS.map((_,i)=>Array.isArray(days&&days[i])?days[i].filter(x=>typeof x==="string").slice(0,30):[]);if(state.tab==="trip")render();}
+function applyPlan(days){PLAN=TDAYS.map((_,i)=>Array.isArray(days&&days[i])?days[i].filter(x=>typeof x==="string").slice(0,30):[]);if(state.tab==="trip"){render();if(!planFitted&&PLAN.some(d=>d.length)){planFitted=true;fitItin()}}}
 async function setPlan(days){
   PLAN=days; if(state.tab==="trip"||state.tab==="itin")render(); else renderTab();
   const data={updated:Date.now()}; TDAYS.forEach((_,i)=>data["d"+i]=PLAN[i]);
