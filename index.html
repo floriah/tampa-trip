@@ -342,7 +342,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
     </div>
     <div class="head">
       <h1>Tampa Trip</h1>
-      <div class="sub" id="sub">12 月 28 日 – 1 月 2 日（暂定）· 自驾</div>
+      <div class="sub" id="sub">12 月 25 日 – 12 月 29 日 · 自驾</div>
       <div class="note" id="sync" hidden style="font-size:12.5px;color:var(--good)"></div>
       <div class="note" style="font-size:12.5px;color:var(--muted)">查看推荐和避雷 · 加星标 · 排每天行程 · 查两地车程</div>
       <div class="controls">
@@ -395,7 +395,7 @@ let D, map, markers={}, state={cat:"all",winter:false,base:"airport",tab:"list",
 let itinLayer=null, ITIN={id:"mine",day:"all"};
 const DAYC=["#e4572e","#2e86ab","#7b2cbf","#2a9d8f","#f4a259","#c2185b","#5c6b73"];
 let HIDDEN=new Set(), hideDoc=null;
-const TDAYS=[{d:"12/28",w:"周一"},{d:"12/29",w:"周二"},{d:"12/30",w:"周三"},{d:"12/31",w:"周四"},{d:"1/1",w:"周五"},{d:"1/2",w:"周六"}];
+const TDAYS=[{d:"12/25",w:"周五"},{d:"12/26",w:"周六"},{d:"12/27",w:"周日"},{d:"12/28",w:"周一"},{d:"12/29",w:"周二"}];
 let PLAN=TDAYS.map(()=>[]), planDoc=null, TRIPDAY="all";
 const inPlan=id=>PLAN.some(d=>d.includes(id));
 const plusSVG=on=>on?`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.8v8.4M7.8 12h8.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`;
@@ -623,7 +623,7 @@ function navHTML(p){
 const NAVSVG=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.8 10.6c-.8.3-.7 1.4.1 1.6l6.6 1.6 1.6 6.6c.2.8 1.3.9 1.6.1z" fill="currentColor"/></svg>`;
 const money=n=>"$"+Number(n).toLocaleString("en-US");
 function hotelHTML(p){const h=p.hotel;if(!h)return "";
-  return `<div class="hbox"><div class="hbh"><span class="petpill ${h.pet?"yes":"no"}">${h.pet?"可带狗":"不能带狗"}</span><span class="note">12/28–1/2 · 5 晚 · 每间 2 人</span></div>
+  return `<div class="hbox"><div class="hbh"><span class="petpill ${h.pet?"yes":"no"}">${h.pet?"可带狗":"不能带狗"}</span><span class="note">价格按原日期 12/28–1/2 查的 · 每间 2 人</span></div>
   <div class="note" style="color:var(--ink)">${esc(h.petNote)}</div>
   <div class="hprices"><div><b>${money(h.night)}</b>每晚起</div><div><b>${h.two?money(h.two[0]):"待确认"}</b>两床房/晚</div><div><b>${h.estSure?"":"≥"}${money(h.est)}</b>两间 5 晚</div></div>
   ${h.twoNote?`<div class="note">${esc(h.twoNote)}</div>`:""}
@@ -696,16 +696,16 @@ function tabStay(el){
   const H=D.hubs.map(h=>h[0]);
   const row=i=>`<div class="note">开车到 Clearwater ${hub(i,2)} · St. Pete ${hub(i,3)} · Siesta/Ringling ${hub(i,4)} · Weeki ${hub(i,5)} · Silver Springs ${hub(i,6)} 分钟</div>`;
   const hs=D.places.filter(p=>p.hotel).sort((a,b)=>(b.hotel.pet-a.hotel.pet)||(a.hotel.est-b.hotel.est));
-  const htable=`<div class="card"><h3>带狗 · 两间房 · 12/28–1/2</h3>
+  const htable=`<div class="card"><h3>带狗 · 两间房</h3>
     <div class="mtx" style="border:0"><table class="htable"><thead><tr><th>酒店</th><th>带狗</th><th>每晚起</th><th>两间 5 晚约</th></tr></thead><tbody>
     ${hs.map(p=>`<tr data-go="${p.id}" class="${p.hotel.pet?"":"nopet"}"><td>${esc(p.en)}</td><td>${p.hotel.pet?"✓":"✕"}</td><td>${money(p.hotel.night)}</td><td>${p.hotel.estSure?"":"≥"}${money(p.hotel.est)}</td></tr>`).join("")}
     </tbody></table></div>
-    <p class="note">Google Hotels 11/20 查的最低价，每间 2 位大人；可能不含税、度假村费和宠物费。「两间 5 晚」= 一间最便宜的房 + 一间两床房，两床房没查到时按最便宜房估（标 ≥）。点一行看宠物规定。</p></div>`;
+    <p class="note">⚠️ 这些价格是 11/20 按原来的 12/28–1/2（5 晚）查的，改成 12/25–12/29 后还没重新查。Google Hotels 最低价，每间 2 位大人；可能不含税、度假村费和宠物费。「两间 5 晚」= 一间最便宜的房 + 一间两床房，两床房没查到时按最便宜房估（标 ≥）。点一行看宠物规定。</p></div>`;
   el.innerHTML=`<div class="sec">${htable}
   <p>帖子里的共识是：Tampa 景点分成几块（Clearwater 海滩、St. Pete、Sarasota、北边泉水看海牛），块和块之间开车很远，最好<strong>一天只玩一块</strong> <span class="cite" data-note="${D.notes.find(n=>n.s==="03340f").id}">— Anaklusmos</span>。下面按住的区域对比，数字是不堵车的开车时间。</p>
   <div class="card pick"><h3>机场 / Westshore <span class="pill">最适合你们</span></h3>
     ${row(0)}
-    <ul class="pro"><li>在所有区域的正中间，去哪都不超过 75 分钟（Silver Springs 除外）</li><li>28 号落地就能直接入住</li><li>Grand Hyatt 被 3 篇帖子推荐，可用积分换</li></ul>
+    <ul class="pro"><li>在所有区域的正中间，去哪都不超过 75 分钟（Silver Springs 除外）</li><li>25 号落地就能直接入住</li><li>Grand Hyatt 被 3 篇帖子推荐，可用积分换</li></ul>
     <ul class="con"><li>不在海边，看日落要开车 35 分钟以上</li></ul>
     ${stays("tampa").filter(p=>["grand-hyatt"].includes(p.id)).map(hotelRow).join("")}</div>
   <div class="card"><h3>Clearwater Beach</h3>
@@ -725,7 +725,7 @@ function tabStay(el){
   <div class="card"><h3>Sarasota / Siesta Key</h3>
     <ul class="pro"><li>Siesta Key "非常美，人少一些"</li></ul><ul class="con"><li>离其他区域都远，只适合专门多留一晚</li></ul>
     ${stays("sarasota").map(hotelRow).join("")}</div>
-  <p class="note">组合方案：如果想住海边，可以 28–30 号住机场附近，30–1 号换到 Clearwater Beach（跨年夜 + 海钓 + Little Toot 都在岛上）。</p>
+  <p class="note">组合方案：如果想住海边，可以 25–27 号住机场附近，27–29 号换到 Clearwater Beach（海钓、Little Toot、日落都在岛上）。</p>
   </div>`;
 }
 function tabPlan(el){
@@ -733,29 +733,30 @@ function tabPlan(el){
   const c=(s,label)=>`<span class="cite" data-note="${N(s).id}">${label||N(s).author}</span>`;
   const go=(id,t)=>`<span class="cite" data-go="${id}">${t}</span>`;
   el.innerHTML=`<div class="sec">
-  <h2>12/28–1/2 要注意的</h2>
+  <h2>12/25–12/29 要注意的</h2>
   <div class="facts">
+    <div class="fact"><b>圣诞当天很多地方关门</b><div>12/25 关门：${go("ringling","Ringling")}、${go("dali","达利博物馆")}、${go("aquarium","Florida Aquarium")}、Clearwater Marine Aquarium、${go("manatee-center","电厂看海牛")}（各家官网）。${go("silver-springs","Silver Springs")} 全年开放，海滩随时能去。${go("weeki","Weeki Wachee")} 有人圣诞早上划过 ${c("001693")}，但也有网站说圣诞关门，要去就先查官网。很多餐厅圣诞关门或要订位，Airbnb 有厨房的话可以提前买菜。</div></div>
+    <div class="fact"><b>26、27 号是周末</b><div>圣诞后的周末，Weeki Wachee、海滩和 Little Toot 人最多，越早订越好。电厂看海牛有过"圣诞第二天人最多"的新闻。</div></div>
     <div class="fact"><b>海牛季</b><div>11/15–3/31 是海牛季，天冷时海牛会躲进温暖的泉水，正好赶上。帖子里说天冷时 Silver Springs 看到海牛的概率更高 ${c("039cce")}；Weeki Wachee 冬天也有人一次看到 4 只 ${c("03b288")}。不想划船可以去免费的${go("manatee-center","电厂看海牛")} ${c("022fb3")}。</div></div>
-    <div class="fact"><b>Ringling 1/1 闭馆</b><div>Ringling 博物馆圣诞节和元旦闭馆（官网），要排在 12/29–12/31。圣诞那天也有人扑空 ${c("032a04")}。</div></div>
-    <div class="fact"><b>日落约 17:45</b><div>Little Toot 选最晚一班 / 日落场，几篇都说最值 ${c("009c3e")} ${c("0030f9")}。停车要车尾朝外，否则吃罚单 ${c("009c3e")}。</div></div>
+    <div class="fact"><b>Ringling 12/25 闭馆</b><div>Ringling 博物馆圣诞节闭馆（官网），要排在 12/26–12/29。圣诞那天有人扑空 ${c("032a04")}。</div></div>
+    <div class="fact"><b>日落约 17:40</b><div>Little Toot 选最晚一班 / 日落场，几篇都说最值 ${c("009c3e")} ${c("0030f9")}。停车要车尾朝外，否则吃罚单 ${c("009c3e")}。</div></div>
     <div class="fact"><b>天气</b><div>往年这几天白天约 21–23°C，早晚 12°C 左右，海水约 18°C。沙滩以散步看日落为主，下水偏冷（潜水的人说"水里好冷" ${c("03345a")}）。Weeki 划船裤子会湿，带干衣服 ${c("008209")}。</div></div>
     <div class="fact"><b>假期要早订</b><div>Weeki Wachee 官网订票、别迟到（迟到 15 分钟作废）${c("00802b")}；Little Toot 提前订 ${c("039cce","没订到的后悔帖")}；海钓提前 1 小时到，船上只收现金 ${c("0377b7")} ${c("00802b")}。Queen Fleet 有人遇到 check-in 混乱 ${c("00c2f9")}。</div></div>
     <div class="fact"><b>石头蟹季</b><div>10 月中到 5 月初是石头蟹季，冬天正好吃：${go("seafood-connection","Seafood Connection")}、${go("frenchys","Frenchy's")}、${go("tides-market","The Tides Market")}、${go("rusty-bellies","Rusty Bellies")}。</div></div>
     <div class="fact"><b>租车</b><div>一定提前租，晚了没车还贵 ${c("03340f")}。可以 waive 租车公司的 toll 套餐，带自己的 E-ZPass ${c("021000")}。</div></div>
   </div>
   <h2>按区域排的参考路线</h2>
-  <p class="note">我根据帖子"一天一块区域"的建议排的，住机场 / Westshore。车程是不堵车的估计，节假日多留 20–30%。</p>
-  <div class="day"><div class="d">12/28<small>周一</small></div><div>落地取车，入住机场附近。<ul><li>${go("grand-hyatt","Grand Hyatt Tampa Bay")}（离机场 5 分钟）</li></ul></div></div>
-  <div class="day"><div class="d">12/29<small>海牛日</small></div><div>机场 → Weeki Wachee 65 分 → Tarpon Springs 47 分 → Honeymoon Island 30 分
-    <ul><li>${go("weeki","Weeki Wachee")} 上午划船（早场水清人少）</li><li>午饭 ${go("hellas","Hellas 希腊菜")}，逛 ${go("tarpon","希腊小镇")} 买海绵</li><li>回程 ${go("seafood-connection","Seafood Connection")} 买石头蟹，带去 ${go("honeymoon","Honeymoon Island")} 看日落</li><li>想看更多海牛：换成 ${go("silver-springs","Silver Springs")}（单程约 2 小时）</li></ul></div></div>
-  <div class="day"><div class="d">12/30<small>Sarasota</small></div><div>机场 → Ringling 73 分 → Siesta 25 分
-    <ul><li>${go("ringling","Ringling 博物馆")}（至少 2–3 小时，元旦闭馆所以今天去）</li><li>${go("jungle-gardens","Jungle Gardens 喂火烈鸟")}（带 25 美分硬币）</li><li>${go("siesta","Siesta Beach")} 看日落，晚饭 ${go("walts","Walt's Fish Market")}</li></ul></div></div>
-  <div class="day"><div class="d">12/31<small>Clearwater</small></div><div>机场 → Clearwater Beach 36 分
-    <ul><li>上午 ${go("fishing","半天海钓")}，鱼拿去 ${go("salt-cracker","Salt Cracker")} 加工</li><li>午饭 ${go("frenchys","Frenchy's")} 石斑鱼堡 / ${go("bait-house","The Bait House")}</li><li>${go("little-toot","Little Toot")} 日落场追海豚，然后在海滩跨年</li></ul></div></div>
-  <div class="day"><div class="d">1/1<small>St. Pete</small></div><div>机场 → St. Pete 30 分
-    <ul><li>${go("pass-a-grille","Pass-a-Grille")} 退潮时捡贝壳（查 St Pete Beach tide chart）</li><li>${go("dali","达利博物馆")} / ${go("stpete-pier","St. Pete Pier")}（元旦营业时间出发前查官网）</li><li>或者去 ${go("manatee-center","电厂看海牛")}（免费）</li></ul></div></div>
-  <div class="day"><div class="d">1/2<small>返程</small></div><div>
-    <ul><li>${go("oxford","Oxford Exchange")} brunch（要预约）→ ${go("ut-riverwalk","坦帕大学银顶 + Riverwalk")}</li><li>去机场前吃 ${go("royal-thai","Royal Thai")}（机场附近，芒果糯米饭）</li></ul></div></div>
+  <p class="note">我根据帖子"一天一块区域"的建议排的。车程是从机场附近出发、不堵车的估计；住 Indian Rocks Beach 的话，去 Clearwater 和 St. Pete 更近，去 Weeki 和 Sarasota 多 10–25 分钟。节假日多留 20–30%。</p>
+  <div class="day"><div class="d">12/25<small>圣诞 · 周五</small></div><div>落地取车。博物馆、水族馆今天都关门，安排轻松一点。
+    <ul><li>${go("clearwater-beach","Clearwater Beach")} 散步，Pier 60 看日落（机场 36 分）</li><li>晚饭提前订位，或者买菜回住处做</li></ul></div></div>
+  <div class="day"><div class="d">12/26<small>海牛日 · 周六</small></div><div>机场 → Weeki Wachee 65 分 → Tarpon Springs 47 分 → Honeymoon Island 30 分
+    <ul><li>${go("weeki","Weeki Wachee")} 上午划船（早场水清人少，周末一定提前订）</li><li>午饭 ${go("hellas","Hellas 希腊菜")}，逛 ${go("tarpon","希腊小镇")} 买海绵</li><li>回程 ${go("seafood-connection","Seafood Connection")} 买石头蟹，带去 ${go("honeymoon","Honeymoon Island")} 看日落</li><li>想看更多海牛：换成 ${go("silver-springs","Silver Springs")}（单程约 2 小时）</li></ul></div></div>
+  <div class="day"><div class="d">12/27<small>Sarasota · 周日</small></div><div>机场 → Ringling 73 分 → Siesta 25 分
+    <ul><li>${go("ringling","Ringling 博物馆")}（至少 2–3 小时，圣诞闭馆所以排在今天）</li><li>${go("jungle-gardens","Jungle Gardens 喂火烈鸟")}（带 25 美分硬币）</li><li>${go("siesta","Siesta Beach")} 看日落，晚饭 ${go("walts","Walt's Fish Market")}</li></ul></div></div>
+  <div class="day"><div class="d">12/28<small>Clearwater · 周一</small></div><div>机场 → Clearwater Beach 36 分
+    <ul><li>上午 ${go("fishing","半天海钓")}，鱼拿去 ${go("salt-cracker","Salt Cracker")} 加工</li><li>午饭 ${go("frenchys","Frenchy's")} 石斑鱼堡 / ${go("bait-house","The Bait House")}</li><li>${go("little-toot","Little Toot")} 日落场追海豚</li></ul></div></div>
+  <div class="day"><div class="d">12/29<small>St. Pete · 返程</small></div><div>机场 → St. Pete 30 分（看航班时间取舍）
+    <ul><li>${go("pass-a-grille","Pass-a-Grille")} 退潮时捡贝壳（查 St Pete Beach tide chart）</li><li>${go("dali","达利博物馆")} / ${go("stpete-pier","St. Pete Pier")}，或者去 ${go("manatee-center","电厂看海牛")}（免费，离机场 35 分）</li><li>去机场前吃 ${go("royal-thai","Royal Thai")}（机场附近，芒果糯米饭）</li></ul></div></div>
   <p class="note">晚饭备选：${go("bulla","Bulla 西班牙菜")}（多篇强推，记得订位）、${go("mr-mrs-crab","Mr & Mrs Crab")}。${go("ulele","Ulele")} 被提到 8 次，但一半说太咸。</p>
   </div>`;
 }
@@ -793,7 +794,7 @@ function tabItin(el){
         h+=`<div class="dayrow${ITIN.day!=="all"&&ITIN.day!==i?" dim":""}" data-iday="${i}"><span class="dd" style="background:${DAYC[i%DAYC.length]}"></span><div><div class="dt2">${esc(d.d)} · ${esc(d.label)}</div><div class="chain">${parts}</div>${tot?`<div class="note">当天开车合计约 ${tot} 分钟</div>`:""}</div></div>`});
     }
     return h+`</div>`};
-  el.innerHTML=`<div class="sec"><p class="note">帖子里按天写的路线，选一条在地图上看，不同颜色是不同天，数字是顺序，线上是每段车程（不含堵车）。第一条是我按帖子给你们 12/28–1/2 整理的参考。</p>
+  el.innerHTML=`<div class="sec"><p class="note">帖子里按天写的路线，选一条在地图上看，不同颜色是不同天，数字是顺序，线上是每段车程（不含堵车）。第一条是我按帖子给你们 12/25–12/29 整理的参考。</p>
     ${D.itins.map(card).join("")}</div>`;
   el.querySelectorAll("[data-itin]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("[data-note],[data-go],[data-iday]"))return;if(ITIN.id!==c.dataset.itin){ITIN={id:c.dataset.itin,day:"all"};render();fitItin()}}));
   el.querySelectorAll("[data-iday]").forEach(b=>b.addEventListener("click",e=>{if(e.target.closest("[data-go]"))return;const v=b.dataset.iday;ITIN.day=v==="all"?"all":+v;render();fitItin()}));
@@ -821,7 +822,7 @@ function tabBook(el){
     <div class="bl" style="display:flex;flex-wrap:wrap;gap:6px">${p.book.links.map(l=>`<a class="linkbtn" style="text-decoration:none" href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div></div></div>`;
   const must=D.places.filter(p=>!HIDDEN.has(p.id)&&p.book&&p.book.level==="must").sort((a,b)=>b.count-a.count);
   const tick=D.places.filter(p=>!HIDDEN.has(p.id)&&p.book&&p.book.level==="ticket").sort((a,b)=>b.count-a.count);
-  el.innerHTML=`<div class="sec"><p class="note">帖子里提到要提前订的，以及建议网上买票或查节假日营业的。链接都是官网或官方合作的预订页。12/28–1/2 是旺季，船和皮划艇越早订越好。</p>
+  el.innerHTML=`<div class="sec"><p class="note">帖子里提到要提前订的，以及建议网上买票或查节假日营业的。链接都是官网或官方合作的预订页。12/25–12/29 是圣诞假期旺季，26、27 号又是周末，船和皮划艇越早订越好。</p>
   <h2>需要提前预订 · ${must.length}</h2><div>${must.map(row).join("")}</div>
   <h2>买票 / 查营业时间 · ${tick.length}</h2><div>${tick.map(row).join("")}</div></div>`;
 }
