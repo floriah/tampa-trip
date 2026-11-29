@@ -628,8 +628,7 @@ function homePopupHTML(){const h=HOME;
   return `<div class="pop" style="padding-top:14px"><h3>🏠 ${esc(h.en)}</h3><div class="en">我们的住处 · ${esc(h.area)} · 12/25 入住 – 12/29 退房</div>
   <div class="tip">${esc(h.info)}</div>${h.pet?`<div class="tip good">🐶 ${esc(h.pet)}</div>`:""}
   ${navHTML(h)}<a class="linkbtn" style="text-decoration:none" href="${h.link}" target="_blank" rel="noopener">打开 Airbnb 房源 ↗</a>
-  <div class="dt">${h.hubs.map(([n,m])=>`<div><b>${m}</b>分钟<br>到${esc(n)}</div>`).join("")}</div>
-  <div class="note">车程按道路算、不含堵车。地点列表和每个弹窗里的车程默认都从这里出发。</div></div>`}
+  <div class="dt">${h.hubs.map(([n,m])=>`<div><b>${m}</b>分钟<br>到${esc(n)}</div>`).join("")}</div></div>`}
 function navHTML(p){
   const dest=p.approx?encodeURIComponent(p.name):`${p.lat},${p.lng}`;
   const g=`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`;
@@ -690,17 +689,14 @@ function tabList(el){
   const my=visibleMy();
   const vis=[...visible(),...my].sort((a,b)=>(state.q?score(b,state.q)-score(a,state.q):0)||(STARS.has(b.id)-STARS.has(a.id))||countOf(b)-countOf(a)||dmin(a)-dmin(b));
   const bn=baseName();
-  el.innerHTML=`<div class="mysec"><div class="h"><span>${MY.length?`添加的地点 ${MY.length} 个，已混在下面的列表里${myMode==="local"?"（只存在这个浏览器）":""}`:"刷到新地方？粘贴小红书链接或自己填"}</span><button class="linkbtn" data-add="play">＋ 添加地点</button></div>
-    ${INBOX.length?`<div class="inbox"><div class="h"><span>等 Claude 整理 · ${INBOX.length}</span></div>${INBOX.map(r=>`<div class="ibrow${r.status==="fail"?" fail":""}"><span class="ibtxt">${r.status==="fail"?`⚠ ${esc(r.reason||"没找到具体地点")}`:"⏳ 等待整理"} · <a href="${esc(r.link)}" target="_blank" rel="noopener">小红书原帖 ↗</a>${r.by?` · ${esc(r.by)}`:""}</span><button class="linkbtn" data-unq="${esc(r._doc)}">移除</button></div>`).join("")}</div>`:""}</div>
-  <div class="listhead"><span>${vis.length} 个地点 · ${state.q?`按和「${esc(state.q)}」的相关度排序`:"按被提到次数排序"}${state.winter?" · 仅冬天的帖子":""}</span><span>开车时间从 ${esc(bn)} 出发</span></div>
+  el.innerHTML=`<div class="mysec"><div class="h"><span></span><button class="linkbtn" data-add="play">＋ 添加地点</button></div>
+    ${INBOX.length?`<div class="inbox"><div class="h"><span>等 Claude 整理</span></div>${INBOX.map(r=>`<div class="ibrow${r.status==="fail"?" fail":""}"><span class="ibtxt">${r.status==="fail"?`⚠ ${esc(r.reason||"没找到地点")}`:"⏳"} <a href="${esc(r.link)}" target="_blank" rel="noopener">小红书原帖 ↗</a></span><button class="linkbtn" data-unq="${esc(r._doc)}">移除</button></div>`).join("")}</div>`:""}</div>
   <ul class="plist">${vis.map(p=>{const ms=mentionsOf(p);const g=p.mine?(p.good?1:0):ms.filter(m=>m.s==="good").length,b=p.mine?(p.bad?1:0):ms.filter(m=>m.s==="bad").length;
     const on=STARS.has(p.id);
     return `<li class="prow${on?" starred":""}" data-go="${p.id}" tabindex="0"><span class="lthumb ${p.cat}${on?" starred":""}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span>${p.mine&&!countOf(p)?"":`<span class="ct">${countOf(p)}</span>`}</span>
     <div style="min-width:0"><div class="pname">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div><div class="pmeta"><span>${p.mine?(p.src==="claude"?"小红书新帖":"自己添加")+(p.addr?" · "+esc((p.addr.split(",")[1]||"").trim()):""):AREA[p.area]||""}</span>${whoText(p.id)?`<span class="whostar">★ ${esc(whoText(p.id))}</span>`:""}${g?`<span class="g">推荐 ${g}</span>`:""}${b?`<span class="b">避雷 ${b}</span>`:""}</div></div>
     <button class="staric sm${on?" on":""}" data-star="${p.id}" title="${on?"取消星标":"加星标"}" aria-label="${on?"取消星标":"加星标"}" aria-pressed="${on}">${starSVG(on)}</button>
-    <div class="drv"><span class="dl">开车</span><b>${dmin(p)}</b> 分钟${(baseObj()&&baseObj().mine)||p.mine?"*":""}</div></li>`}).join("")}</ul>${(baseObj()&&baseObj().mine)||my.length?`<p class="note" style="padding:6px">* 涉及你自己加的地点时，车程按直线距离估算，误差约 ±20%。</p>`:""}`;
-  if(HIDDEN.size){const hs=[...HIDDEN].map(id=>D.placeById[id]).filter(Boolean);
-    el.insertAdjacentHTML("beforeend",`<div class="hidsec"><div class="note">已删除 ${hs.length} 个地点（不在地图和列表里显示）</div>${hs.map(p=>`<div class="hidrow"><span>${esc(p.en)} <span class="note">${esc(p.zh)}</span></span><button class="linkbtn" data-unhide="${p.id}">恢复</button></div>`).join("")}</div>`)}
+    <div class="drv"><span class="dl">开车</span><b>${dmin(p)}</b> 分钟</div></li>`}).join("")}</ul>`;
   el.querySelectorAll(".prow").forEach(r=>r.addEventListener("keydown",e=>{if(e.key==="Enter")goPlace(r.dataset.go)}));
 }
 function hub(i,j){return D.matrix[i][j]}
@@ -760,7 +756,6 @@ function tabPlan(el){
     <div class="fact"><b>石头蟹季</b><div>10 月中到 5 月初是石头蟹季，冬天正好吃：${go("seafood-connection","Seafood Connection")}、${go("frenchys","Frenchy's")}、${go("tides-market","The Tides Market")}、${go("rusty-bellies","Rusty Bellies")}。</div></div>
     <div class="fact"><b>租车</b><div>一定提前租，晚了没车还贵 ${c("03340f")}。可以 waive 租车公司的 toll 套餐，带自己的 E-ZPass ${c("021000")}。</div></div>
   </div>
-  <p class="note">每天的安排在「行程安排」里。</p>
   <p class="note">晚饭备选：${go("bulla","Bulla 西班牙菜")}（多篇强推，记得订位）、${go("mr-mrs-crab","Mr & Mrs Crab")}。${go("ulele","Ulele")} 被提到 8 次，但一半说太咸。</p>
   </div>`;
 }
@@ -770,8 +765,7 @@ function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.da
 function itinStops(){const it=mapItin();if(!it)return null;const s=new Set();it.days.forEach((d,i)=>{if(it.day==="all"||it.day===i)d.stops.forEach(id=>s.add(id))});return s}
 function tabTrip(el){
   const n=PLAN.reduce((a,d)=>a+d.length,0), ref=D.itins.find(x=>x.id==="mine");
-  let h=`<div class="sec"><p class="note">车程按道路算、不含堵车。想加地点：在地图弹窗里点标题旁的 ＋ 选日期。</p>
-    <div class="daybar"><button data-tday="all" aria-pressed="${TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}</div>`;
+  let h=`<div class="sec">    <div class="daybar"><button data-tday="all" aria-pressed="${TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}</div>`;
   TDAYS.forEach((d,i)=>{
     const stops=PLAN[i].map(getPt).filter(Boolean), [s0,s1]=dayEnds(i).map(getPt), rd=ref&&ref.days[i]; let tot=0;
     const rows=stops.map((p,k)=>{const prev=k===0?s0:stops[k-1], r=route(prev,p); tot+=r.min;
@@ -786,7 +780,7 @@ function tabTrip(el){
     const title=rd?String(rd.d).replace(/^\S+\s*/,""):"";
     h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}${TRIPDAY===i?" on":""}" data-tcard="${i}" style="--dc:${DAYC[i%DAYC.length]}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}${title?` · ${esc(title)}`:""}</b><span class="tdr">${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}${stops.length?`<button class="linkbtn" data-tedit="${i}">${EDITD.has(i)?"完成":"编辑"}</button>`:""}</span></div>
       ${rd&&rd.tips?`<ul class="tdtips">${rd.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-      ${rows||`<div class="note">还没有安排。在地图上点一个地点，再点标题旁的 ＋ 选 ${d.d}。</div>`}${end}</div>`;
+      ${rows||`<div class="note">还没有安排</div>`}${end}</div>`;
   });
   el.innerHTML=h+`</div>`;
   el.querySelectorAll("[data-tcard]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("button,select,a,[data-go]"))return;const i=+c.dataset.tcard;if(TRIPDAY===i)return;TRIPDAY=i;render();fitItin()}));
@@ -835,8 +829,7 @@ function tabBook(el){
     <div class="bl" style="display:flex;flex-wrap:wrap;gap:6px">${p.book.links.map(l=>`<a class="linkbtn" style="text-decoration:none" href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join("")}</div></div></div>`;
   const must=D.places.filter(p=>!HIDDEN.has(p.id)&&p.book&&p.book.level==="must").sort((a,b)=>b.count-a.count);
   const tick=D.places.filter(p=>!HIDDEN.has(p.id)&&p.book&&p.book.level==="ticket").sort((a,b)=>b.count-a.count);
-  el.innerHTML=`<div class="sec"><p class="note">帖子里提到要提前订的，以及建议网上买票或查节假日营业的。链接都是官网或官方合作的预订页。12/25–12/29 是圣诞假期旺季，26、27 号又是周末，船和皮划艇越早订越好。</p>
-  <h2>需要提前预订 · ${must.length}</h2><div>${must.map(row).join("")}</div>
+  el.innerHTML=`<div class="sec">  <h2>需要提前预订 · ${must.length}</h2><div>${must.map(row).join("")}</div>
   <h2>买票 / 查营业时间 · ${tick.length}</h2><div>${tick.map(row).join("")}</div></div>`;
 }
 function tabDrive(el){
@@ -1005,7 +998,6 @@ function myPopupHTML(p){
   ${p.link?`<a class="linkbtn" style="text-decoration:none;align-self:flex-start" href="${esc(p.link)}" target="_blank" rel="noopener">${/xhslink|xiaohongshu|rednote/i.test(p.link)?"打开小红书原帖":"打开链接"} ↗</a>`:""}
   ${navHTML(p)}
   <div class="dt">${D.bases.map(b=>`<div><b>${est(p,{lat:b[2],lng:b[3]}).min}</b>分钟<br>到${esc(b[1].replace(" / Westshore","").replace(" 市中心",""))}</div>`).join("")}</div>
-  <div class="note">车程为估算（±20%）。在「车程从」里选它，地点列表就会按从这里出发的车程显示。</div>
   <div class="rbtns"><button class="linkbtn" style="border-color:var(--bad);color:var(--bad)" data-del="${p.doc}">删除这个地点</button></div></div>`;
 }
 // Read coordinates from "27.95, -82.45" or a full Google Maps URL (@lat,lng / !3dlat!4dlng / ?q=lat,lng).
@@ -1023,7 +1015,7 @@ function openAddForm(){
   m.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-label="添加地点"><header><h2>添加地点</h2><button class="x" id="mx" aria-label="关闭">×</button></header>
   <div class="body"><div class="form xhsbox">
     <label for="mf-xhs">只有小红书链接？交给 Claude 整理<textarea id="mf-xhs" rows="2" maxlength="1200" placeholder="把小红书的分享内容整段粘进来就行"></textarea></label>
-    <div class="row"><button class="btn" type="button" id="mf-xhsgo">交给 Claude</button><span class="note">Claude 会读帖子，找到地址、分好类，加到地图上</span></div>
+    <div class="row"><button class="btn" type="button" id="mf-xhsgo">交给 Claude</button></div>
     <div class="err" id="mf-xerr"></div></div>
     <div class="orline"><span>或者自己填</span></div>
     <form class="form" id="addf">
@@ -1033,7 +1025,6 @@ function openAddForm(){
     <label for="mf-coord">或者粘贴坐标 / Google 地图链接<input id="mf-coord" placeholder="27.9506, -82.4572 或 google.com/maps/... 的完整链接" value="${a.lat!=null?a.lat+", "+a.lng:""}"></label>
     <div class="row"><button class="btn ghost" type="button" id="mf-pick">在地图上点选位置</button><span class="note" id="mf-locnote">${a.lat!=null?"✓ 已选好位置":""}</span></div>
     <label for="mf-link">小红书 / 网页链接（可选）<input id="mf-link" maxlength="400" placeholder="粘贴小红书分享链接，弹窗里可以一键打开" value="${esc(a.link||"")}"></label>
-    <div class="note" id="mf-linknote" hidden>自己填的话名字和位置要手动填。想让 Claude 读帖子自动整理，用上面的「交给 Claude」。</div>
     <label for="mf-note">备注（可选）<input id="mf-note" maxlength="200" placeholder="比如：朋友推荐 · 要预约" value="${esc(a.note)}"></label>
     <div class="err" id="mf-err"></div>
     <div class="row"><button class="btn" type="submit">保存</button><button class="btn ghost" type="button" id="mf-cancel">取消</button></div>
@@ -1054,8 +1045,6 @@ function openAddForm(){
   $("#mf-coord").addEventListener("input",e=>{const v=e.target.value.trim();const c=parseLoc(v);
     if(c){setLoc(c.lat,c.lng);e.target.value=v.startsWith("http")?c.lat+", "+c.lng:v}
     else if(/goo\.gl|maps\.app/i.test(v)) $("#mf-locnote").textContent="这种短链接读不出坐标：在 Google 地图里点开地点，复制浏览器地址栏的完整链接，或右键复制坐标。"});
-  $("#mf-link").addEventListener("input",e=>{$("#mf-linknote").hidden=!/xhslink|xiaohongshu|rednote/i.test(e.target.value)});
-  if(/xhslink|xiaohongshu|rednote/i.test(a.link||"")) $("#mf-linknote").hidden=false;
   $("#mx").onclick=$("#mf-cancel").onclick=()=>{ADD=null;closeModal()};
   $("#mf-xhsgo").onclick=async()=>{const err=$("#mf-xerr"),raw=$("#mf-xhs").value;err.textContent="";
     const link=(raw.match(/https?:\/\/[^\s，。、！!“”"'<>]+/)||[""])[0].replace(/[),.;]+$/,"");
@@ -1096,7 +1085,7 @@ async function delMy(doc){
 function tabPosts(el){
   const order={holiday:0,winter:1,shoulder:2,other:3};
   const ns=[...D.notes].filter(n=>!state.winter||isWinter(n)).sort((a,b)=>order[a.season]-order[b.season]||(+b.likes)-(+a.likes));
-  el.innerHTML=`<div class="listhead"><span>${ns.length} 篇 · 圣诞-新年去的排最前</span></div><div class="posts">${ns.map(n=>`<div class="post" data-note="${n.id}" tabindex="0">
+  el.innerHTML=`<div class="posts">${ns.map(n=>`<div class="post" data-note="${n.id}" tabindex="0">
     <div class="pb"><div class="pt">${esc(n.title)}</div><div class="ps">${esc(n.sum)}</div>
     <div class="pm">${SEASON[n.season]?`<span class="season ${n.season}">${SEASON[n.season]}</span>`:""}<span>${esc(n.trip)}</span></div>
     <div class="pm"><span>${esc(n.author)}</span><span>♥ ${esc(n.likes)}</span></div></div></div>`).join("")}</div>`;
@@ -1109,8 +1098,8 @@ function openNote(id){
    <div class="mnh" style="margin-top:4px">${SEASON[n.season]?`<span class="season ${n.season}">${SEASON[n.season]}</span>`:""}<span>${esc(n.trip)}</span><span>· ${esc(n.author)} · 发布于 ${n.date} · ♥ ${esc(n.likes)}</span>
    </div></div>
    <button class="x" id="mx" aria-label="关闭">×</button></header>
-   <div class="body"><div class="note">我的整理（原文和配图请看小红书原帖）</div><p class="txt">${esc(n.sum)}</p>
-   ${places.length?`<div><div class="note" style="margin-bottom:6px">这篇提到的地点（点一下在地图上看）</div><div style="display:flex;flex-wrap:wrap;gap:6px">${places.map(p=>`<button class="linkbtn" data-go="${p.id}" style="border-color:var(--${p.cat});color:var(--${p.cat})">${esc(p.zh)}</button>`).join("")}</div></div>`:""}
+   <div class="body"><div class="note">整理</div><p class="txt">${esc(n.sum)}</p>
+   ${places.length?`<div><div class="note" style="margin-bottom:6px">提到的地点</div><div style="display:flex;flex-wrap:wrap;gap:6px">${places.map(p=>`<button class="linkbtn" data-go="${p.id}" style="border-color:var(--${p.cat});color:var(--${p.cat})">${esc(p.zh)}</button>`).join("")}</div></div>`:""}
    <a class="openx" href="${n.url}" target="_blank" rel="noopener">在小红书打开原帖 · ${n.imgs} 张配图 ↗</a></div></div>`;
   m.hidden=false; $("#mx").onclick=closeModal; $("#mx").focus();
   m.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>closeModal()));
