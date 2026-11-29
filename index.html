@@ -15,7 +15,7 @@
   color-scheme:light;
   --bg:#eef3f3; --panel:#ffffff; --ink:#13262c; --muted:#56696f; --line:#d6e1e2; --soft:#f4f8f8;
   --water:#cfe3e9; --land:#f3eee3; --land-line:#d9cfbb; --road:#c9a36a;
-  --accent:#0e7c86; --stay:#3d5a99; --play:#11806b; --eat:#cf5039;
+  --accent:#0e7c86; --home:#ff3f7f; --stay:#3d5a99; --play:#11806b; --eat:#cf5039;
   --star:#d99a06; --star-ink:#a86f00; --good:#23824a; --bad:#c2410c; --mixed:#a16207; --info:#5f7279; --winter:#2c6cb0; --holiday:#b5357a;
   --f-display:"Bricolage Grotesque","Noto Sans SC",system-ui,sans-serif;
   --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
@@ -78,9 +78,9 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 
 #map.z1 .routelbl,#map.routemode .routelbl{display:none}
 .homepin{position:relative;width:40px;height:40px}
-.homepin .hi{width:40px;height:40px;border-radius:50%;background:var(--stay);border:3px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px color-mix(in srgb,var(--stay) 35%,transparent),0 2px 8px rgba(0,0,0,.3)}
+.homepin .hi{width:40px;height:40px;border-radius:50%;background:var(--home);border:3px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px color-mix(in srgb,var(--home) 40%,transparent),0 2px 8px rgba(0,0,0,.3)}
 .homepin .hi svg{width:20px;height:20px;display:block;fill:#fff}
-.homepin .hn{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;height:20px;padding:0 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-display);color:#fff;background:var(--stay);border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.homepin .hn{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;height:20px;padding:0 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-display);color:#fff;background:var(--home);border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
 .tend{font-size:12.5px;color:var(--muted);padding:6px 0 0 30px;border-top:1px dashed var(--line)}
