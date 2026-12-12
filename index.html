@@ -83,6 +83,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .homepin .hn{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;height:20px;padding:0 9px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--f-display);color:#fff;background:var(--home);border-radius:999px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
 .tdr{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
 .tdh .tdr .note{margin-left:0}
+.tm{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
 .tend{font-size:12.5px;color:var(--muted);padding:6px 0 0 30px;border-top:1px dashed var(--line)}
@@ -772,7 +773,7 @@ function tabTrip(el){
       const from=k===0?(i===0?"从机场":"从住处"):"从上一站", ed=EDITD.has(i);
       const lg=`${from}开车 ${r.est?"约 ":""}${r.min} 分钟`;
       return `<div class="tstop"><span class="onum static" style="background:${DAYC[i%DAYC.length]}">${k+1}</span>
-        <div class="tn"><div class="nmx" data-go="${p.id}">${esc(p.en)} <span class="note">${esc(p.zh||"")}</span></div><div class="lg">${lg}</div></div>
+        <div class="tn"><div class="nmx" data-go="${p.id}">${rd&&rd.times&&rd.times[p.id]?`<b class="tm">${rd.times[p.id]}</b>`:""}${esc(p.en)} <span class="note">${esc(p.zh||"")}</span></div><div class="lg">${lg}</div></div>
         ${ed?`<div class="tctl"><button class="ib" data-tmv="${i}|${k}|-1" ${k===0?"disabled":""} aria-label="上移">${ICO.up}</button><button class="ib" data-tmv="${i}|${k}|1" ${k===stops.length-1?"disabled":""} aria-label="下移">${ICO.down}</button>
           <select data-tmove="${i}|${k}" aria-label="移到其他天">${TDAYS.map((x,j)=>`<option value="${j}" ${j===i?"selected":""}>${x.d}</option>`).join("")}</select>
           <button class="ib" data-trm="${i}|${k}" aria-label="从行程删除">${ICO.x}</button></div>`:"<span></span>"}</div>`}).join("");
