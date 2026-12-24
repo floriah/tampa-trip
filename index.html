@@ -84,6 +84,10 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .tdr{margin-left:auto;display:inline-flex;align-items:center;gap:8px}
 .tdh .tdr .note{margin-left:0}
 .tm{color:var(--accent);margin-right:6px;font-variant-numeric:tabular-nums}
+.hotelpin .hi{background:var(--stay)}
+.hotelpin .hn{background:var(--stay)}
+.scpin{width:26px;height:26px;border-radius:50%;background:#1d2a30;border:2px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.scpin svg{width:15px;height:15px;display:block;fill:#ffd23f}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
 .tend{font-size:12.5px;color:var(--muted);padding:6px 0 0 30px;border-top:1px dashed var(--line)}
@@ -355,7 +359,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
     </div>
     <div class="head">
       <h1>Tampa Trip</h1>
-      <div class="sub" id="sub">12 月 25 日 – 12 月 29 日 · 住 Indian Rocks Beach</div>
+      <div class="sub" id="sub">12 月 24 日 – 12 月 29 日 · 住 Indian Rocks Beach</div>
       <div class="controls">
         <div class="seg" role="group" aria-label="类别">
           <button id="c-all" data-cat="all" aria-pressed="true">全部</button>
@@ -401,7 +405,7 @@ let D, map, markers={}, state={cat:"all",winter:false,base:"home",tab:"list",sel
 let itinLayer=null, ITIN={id:"mine",day:"all"};
 const DAYC=["#e4572e","#2e86ab","#7b2cbf","#2a9d8f","#f4a259","#c2185b","#5c6b73"];
 let HIDDEN=new Set(), hideDoc=null;
-const TDAYS=[{d:"12/25",w:"周五"},{d:"12/26",w:"周六"},{d:"12/27",w:"周日"},{d:"12/28",w:"周一"},{d:"12/29",w:"周二"}];
+const TDAYS=[{d:"12/24",w:"周四"},{d:"12/25",w:"周五"},{d:"12/26",w:"周六"},{d:"12/27",w:"周日"},{d:"12/28",w:"周一"},{d:"12/29",w:"周二"}];
 let PLAN=TDAYS.map(()=>[]), planDoc=null, TRIPDAY="all";
 const inPlan=id=>PLAN.some(d=>d.includes(id));
 const plusSVG=on=>on?`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M7.8 12.3l2.8 2.8 5.6-5.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7.8v8.4M7.8 12h8.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`;
@@ -412,14 +416,14 @@ function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">
 function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
 let STARS=new Set(), starDoc=null, starOnly=false;
 let INBOX=[], inboxCol=null;
-let HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
+let HOTEL=null, HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
 let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
 const norm=s=>String(s||"").toLowerCase();
 const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
-function getPt(id){if(id==="airport-pt")return AIRPORT;if(id==="home")return HOME;return D.placeById[id]||MY.find(m=>m.id===id)}
+function getPt(id){if(id==="airport-pt")return AIRPORT;if(id==="home")return HOME;if(id==="hotel")return HOTEL;return D.placeById[id]||MY.find(m=>m.id===id)}
 function hav(a,b){const R=3958.8,r=Math.PI/180,dLa=(b.lat-a.lat)*r,dLo=(b.lng-a.lng)*r;const h=Math.sin(dLa/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function est(a,b){const m=hav(a,b);return {min:Math.round(12+1.43*m),mi:Math.round(m*1.26),est:true}}
-function route(a,b){if(!a||!b)return null;if(a.id===b.id)return {min:0,mi:0,est:false};if((a.home&&b.airport)||(a.airport&&b.home))return {min:HOME.apt[0],mi:HOME.apt[1],est:false};if(a.home&&b.drive&&b.drive.home)return {min:b.drive.home[0],mi:b.drive.home[1],est:false};if(b.home&&a.drive&&a.drive.home)return {min:a.drive.home[0],mi:a.drive.home[1],est:false};if(a.airport&&b.drive)return {min:b.drive.airport[0],mi:b.drive.airport[1],est:false};if(b.airport&&a.drive)return {min:a.drive.airport[0],mi:a.drive.airport[1],est:false};if(!a.mine&&!b.mine&&a._i!=null&&b._i!=null)return {min:D.mx.dur[a._i][b._i],mi:D.mx.mi[a._i][b._i],est:false};return est(a,b)}
+function route(a,b){if(!a||!b)return null;if(a.id===b.id)return {min:0,mi:0,est:false};if((a.home&&b.airport)||(a.airport&&b.home))return {min:HOME.apt[0],mi:HOME.apt[1],est:false};if(a.hotelpt&&b.drive&&b.drive.hotel)return {min:b.drive.hotel[0],mi:b.drive.hotel[1],est:false};if(a.home&&b.drive&&b.drive.home)return {min:b.drive.home[0],mi:b.drive.home[1],est:false};if(b.home&&a.drive&&a.drive.home)return {min:a.drive.home[0],mi:a.drive.home[1],est:false};if(a.airport&&b.drive)return {min:b.drive.airport[0],mi:b.drive.airport[1],est:false};if(b.airport&&a.drive)return {min:a.drive.airport[0],mi:a.drive.airport[1],est:false};if(!a.mine&&!b.mine&&a._i!=null&&b._i!=null)return {min:D.mx.dur[a._i][b._i],mi:D.mx.mi[a._i][b._i],est:false};return est(a,b)}
 function baseObj(){if(state.base.startsWith("my:"))return getPt(state.base);const b=D.bases.find(x=>x[0]===state.base);return {id:b[0],en:b[1],lat:b[2],lng:b[3]}}
 function baseName(){const b=baseObj();return b?(b.mine?"我的："+b.en:b.en):""}
 function dmin(p){const b=baseObj();if(!b)return 0;if(!b.mine&&!p.mine)return p.drive[b.id][0];return est(b,p).min}
@@ -441,7 +445,7 @@ fetch("data.json").then(r=>r.json()).then(data=>{
   D=data; D.noteById={}; D.notes.forEach(n=>D.noteById[n.id]=n);
   D.placeById={}; const mxi={}; D.mx.ids.forEach((id,i)=>mxi[id]=i); D.places.forEach(p=>{D.placeById[p.id]=p;p._i=mxi[p.id]});
   state.cat=load("cat","all"); if(state.cat==="stay")state.cat="all"; state.winter=false; state.base=load("base2","home"); state.tab="trip";
-  HOME={...D.home,id:"home",home:true};
+  HOME={...D.home,id:"home",home:true}; HOTEL=D.hotel?{...D.hotel,id:"hotel",hotelpt:true}:null;
   fillBases();
   const w=D.notes.filter(isWinter).length;
   starOnly=load("staronly",false); initMap(); bind(); initSheet(); render(); initMy();
@@ -504,6 +508,11 @@ function initMap(){
    .forEach(([t,la,ln,c])=>L.marker([la,ln],{interactive:false,icon:L.divIcon({className:"",html:`<div class="maplabel ${c}">${t}</div>`,iconSize:null})}).addTo(labelLayer));
   L.marker([HOME.lat,HOME.lng],{zIndexOffset:9500,keyboard:false,title:HOME.en,icon:L.divIcon({className:"",html:`<div class="homepin"><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4L2.6 11.2h2.6v9.4h5.2v-5.9h3.2v5.9h5.2v-9.4h2.6z"/></svg></span><span class="hn">住处</span></div>`,iconSize:[40,40],iconAnchor:[20,20],popupAnchor:[0,-22]})})
     .bindPopup(homePopupHTML,{maxWidth:400,minWidth:260}).addTo(map);
+  if(HOTEL) L.marker([HOTEL.lat,HOTEL.lng],{zIndexOffset:9400,keyboard:false,title:HOTEL.en,icon:L.divIcon({className:"",html:`<div class="homepin hotelpin"><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5V6h2.2v7.3h6.3V8.5h6.3a3.2 3.2 0 0 1 3.2 3.2v6.8h-2.2v-2.3H5.2v2.3zM8.2 12.4a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span class="hn">12/24 酒店</span></div>`,iconSize:[40,40],iconAnchor:[20,20],popupAnchor:[0,-22]})})
+    .bindPopup(()=>`<div class="pop" style="padding-top:14px"><h3>${esc(HOTEL.en)}</h3><div class="en">${esc(HOTEL.when)}</div><div class="note">${esc(HOTEL.addr)}</div>${navHTML(HOTEL)}</div>`,{maxWidth:360,minWidth:240}).addTo(map);
+  (D.chargers||[]).forEach(c=>L.marker([c.lat,c.lng],{zIndexOffset:9600,keyboard:false,title:c.name,icon:L.divIcon({className:"",html:`<div class="scpin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5L5 13.4h5.6l-1.3 8.1 8.3-11h-5.7z"/></svg></div>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]})})
+    .bindTooltip(esc(c.name),{direction:"top",offset:[0,-12],className:"rtip",opacity:1})
+    .bindPopup(()=>`<div class="pop" style="padding-top:14px"><h3>⚡ ${esc(c.name)}</h3><div class="en">${c.stalls} 个桩 · 最高 ${c.kw} kW</div><div class="note">${esc(c.addr)}</div><div class="tip">${esc(c.day)}</div>${navHTML(c)}</div>`,{maxWidth:360,minWidth:240}).addTo(map));
 }
 // A time label centred on a point; tapping (or hovering) it shows where the leg goes from and to.
 function lblMarker(ll,html,tip,opts){
@@ -745,7 +754,7 @@ function tabPlan(el){
   const c=(s,label)=>`<span class="cite" data-note="${N(s).id}">${label||N(s).author}</span>`;
   const go=(id,t)=>`<span class="cite" data-go="${id}">${t}</span>`;
   el.innerHTML=`<div class="sec">
-  <h2>12/25–12/29 注意事项</h2>
+  <h2>12/24–12/29 注意事项</h2>
   <div class="facts">
     <div class="fact"><b>圣诞当天很多地方关门</b><div>12/25 关门：${go("ringling","Ringling")}、${go("dali","达利博物馆")}、${go("aquarium","Florida Aquarium")}、Clearwater Marine Aquarium、${go("manatee-center","电厂看海牛")}（各家官网）。${go("silver-springs","Silver Springs")} 全年开放，海滩随时能去。${go("weeki","Weeki Wachee")} 有人圣诞早上划过 ${c("001693")}，但也有网站说圣诞关门，要去就先查官网。很多餐厅圣诞关门或要订位，Airbnb 有厨房的话可以提前买菜。</div></div>
     <div class="fact"><b>26、27 号是周末</b><div>圣诞后的周末，Weeki Wachee、海滩和 Little Toot 人最多，越早订越好。电厂看海牛有过"圣诞第二天人最多"的新闻。</div></div>
@@ -761,27 +770,27 @@ function tabPlan(el){
   </div>`;
 }
 function curItin(){return D.itins.find(x=>x.id===ITIN.id)||D.itins[0]}
-function dayEnds(i){return [i===0?"airport-pt":"home",i===TDAYS.length-1?"airport-pt":"home"]}
-function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.day};if(state.tab==="trip"&&PLAN.some(d=>d.length))return {days:PLAN.map((s,i)=>{const st=s.filter(id=>getPt(id));return {stops:st.length?[dayEnds(i)[0],...st,dayEnds(i)[1]]:[]}}),day:TRIPDAY};return null}
+function dayEnds(i){const n=TDAYS.length-1;return [i===0?null:i===1?"hotel":"home",i===0?"hotel":i===n?null:"home"]}
+function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.day};if(state.tab==="trip"&&PLAN.some(d=>d.length))return {days:PLAN.map((s,i)=>{const st=s.filter(id=>getPt(id));return {stops:st.length?[dayEnds(i)[0],...st,dayEnds(i)[1]].filter(Boolean):[]}}),day:TRIPDAY};return null}
 function itinStops(){const it=mapItin();if(!it)return null;const s=new Set();it.days.forEach((d,i)=>{if(it.day==="all"||it.day===i)d.stops.forEach(id=>s.add(id))});return s}
 function tabTrip(el){
   const n=PLAN.reduce((a,d)=>a+d.length,0), ref=D.itins.find(x=>x.id==="mine");
   let h=`<div class="sec">    <div class="daybar"><button data-tday="all" aria-pressed="${TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}</div>`;
   TDAYS.forEach((d,i)=>{
-    const stops=PLAN[i].map(getPt).filter(Boolean), [s0,s1]=dayEnds(i).map(getPt), rd=ref&&ref.days[i]; let tot=0;
-    const rows=stops.map((p,k)=>{const prev=k===0?s0:stops[k-1], r=route(prev,p); tot+=r.min;
-      const from=k===0?(i===0?"从机场":"从住处"):"从上一站", ed=EDITD.has(i);
-      const lg=`${from}开车 ${r.est?"约 ":""}${r.min} 分钟`;
+    const stops=PLAN[i].map(getPt).filter(Boolean), [s0,s1]=dayEnds(i).map(x=>x&&getPt(x)), rd=ref&&ref.days[i]; let tot=0;
+    const rows=stops.map((p,k)=>{const prev=k===0?s0:stops[k-1], r=prev?route(prev,p):null; if(r)tot+=r.min;
+      const from=k===0?(prev&&prev.hotelpt?"从酒店":"从住处"):"从上一站", ed=EDITD.has(i);
+      const lg=r?`${from}开车 ${r.est?"约 ":""}${r.min} 分钟`:"";
       return `<div class="tstop"><span class="onum static" style="background:${DAYC[i%DAYC.length]}">${k+1}</span>
         <div class="tn"><div class="nmx" data-go="${p.id}">${rd&&rd.times&&rd.times[p.id]?`<b class="tm">${rd.times[p.id]}</b>`:""}${esc(p.en)} <span class="note">${esc(p.zh||"")}</span></div><div class="lg">${lg}</div></div>
         ${ed?`<div class="tctl"><button class="ib" data-tmv="${i}|${k}|-1" ${k===0?"disabled":""} aria-label="上移">${ICO.up}</button><button class="ib" data-tmv="${i}|${k}|1" ${k===stops.length-1?"disabled":""} aria-label="下移">${ICO.down}</button>
           <select data-tmove="${i}|${k}" aria-label="移到其他天">${TDAYS.map((x,j)=>`<option value="${j}" ${j===i?"selected":""}>${x.d}</option>`).join("")}</select>
           <button class="ib" data-trm="${i}|${k}" aria-label="从行程删除">${ICO.x}</button></div>`:"<span></span>"}</div>`}).join("");
-    let end=""; if(stops.length){const r=route(stops[stops.length-1],s1);tot+=r.min;end=`<div class="tend">${i===TDAYS.length-1?"✈️ 去机场":"🏠 回住处"} ${r.est?"约 ":""}${r.min} 分钟</div>`}
+    let end=""; if(stops.length&&s1){const r=route(stops[stops.length-1],s1);tot+=r.min;end=`<div class="tend">${s1.hotelpt?"🏨 到酒店":"🏠 回住处"} ${r.est?"约 ":""}${r.min} 分钟</div>`}else if(stops.length&&i===TDAYS.length-1)end=`<div class="tend">🚗 开回 Cary</div>`;
     const title=rd?String(rd.d).replace(/^\S+\s*/,""):"";
     h+=`<div class="tday${TRIPDAY!=="all"&&TRIPDAY!==i?" dim":""}${TRIPDAY===i?" on":""}" data-tcard="${i}" style="--dc:${DAYC[i%DAYC.length]}"><div class="tdh"><span class="dd" style="background:${DAYC[i%DAYC.length]};width:12px;height:12px;border-radius:50%"></span><b>${d.d} ${d.w}${title?` · ${esc(title)}`:""}</b><span class="tdr">${tot?`<span class="note">开车合计约 ${tot} 分钟</span>`:""}${stops.length?`<button class="linkbtn" data-tedit="${i}">${EDITD.has(i)?"完成":"编辑"}</button>`:""}</span></div>
       ${rd&&rd.tips?`<ul class="tdtips">${rd.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
-      ${rows||`<div class="note">还没有安排</div>`}${end}</div>`;
+      ${rows||(rd&&rd.tips?"":`<div class="note">还没有安排</div>`)}${end}</div>`;
   });
   el.innerHTML=h+`</div>`;
   el.querySelectorAll("[data-tcard]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("button,select,a,[data-go]"))return;const i=+c.dataset.tcard;if(TRIPDAY===i)return;TRIPDAY=i;render();fitItin()}));
@@ -816,7 +825,7 @@ function syncItin(){
     let num=0;
     pts.forEach((p,k)=>{
       if(k>0&&state.tab!=="trip"){const a=pts[k-1],r=route(a,p);if(r.min>=8)lblMarker([(a.lat+p.lat)/2,(a.lng+p.lng)/2],`<div class="leglbl" style="border-color:${col}">${r.min} 分钟</div>`,`${a.en} → ${p.en}`,{zIndexOffset:4000}).addTo(itinLayer)}
-      if(p.home||p.airport) return;
+      if(p.home||p.airport||p.hotelpt) return;
       num++; L.marker([p.lat,p.lng],{interactive:false,zIndexOffset:5000,icon:L.divIcon({className:"",html:`<div class="onum" style="background:${col}">${num}</div>`,iconSize:[20,20],iconAnchor:[-6,26]})}).addTo(itinLayer);
     });
   });
