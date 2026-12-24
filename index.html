@@ -87,6 +87,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .hotelpin .hi{background:var(--stay)}
 .hotelpin .hn{background:var(--stay)}
 .scpin{width:26px;height:26px;border-radius:50%;background:#1d2a30;border:2px solid var(--panel);box-sizing:border-box;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.scpin.on{background:var(--dc);border-width:3px;transform:scale(1.25)}
+.scpin.on svg{fill:#fff}
 .scpin svg{width:15px;height:15px;display:block;fill:#ffd23f}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
@@ -416,7 +418,7 @@ function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">
 function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
 let STARS=new Set(), starDoc=null, starOnly=false;
 let INBOX=[], inboxCol=null;
-let HOTEL=null, HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
+let CHM=[], HOTEL=null, HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
 let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
 const norm=s=>String(s||"").toLowerCase();
 const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
@@ -510,9 +512,9 @@ function initMap(){
     .bindPopup(homePopupHTML,{maxWidth:400,minWidth:260}).addTo(map);
   if(HOTEL) L.marker([HOTEL.lat,HOTEL.lng],{zIndexOffset:9400,keyboard:false,title:HOTEL.en,icon:L.divIcon({className:"",html:`<div class="homepin hotelpin"><span class="hi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18.5V6h2.2v7.3h6.3V8.5h6.3a3.2 3.2 0 0 1 3.2 3.2v6.8h-2.2v-2.3H5.2v2.3zM8.2 12.4a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></span><span class="hn">12/24 酒店</span></div>`,iconSize:[40,40],iconAnchor:[20,20],popupAnchor:[0,-22]})})
     .bindPopup(()=>`<div class="pop" style="padding-top:14px"><h3>${esc(HOTEL.en)}</h3><div class="en">${esc(HOTEL.when)}</div><div class="note">${esc(HOTEL.addr)}</div>${navHTML(HOTEL)}</div>`,{maxWidth:360,minWidth:240}).addTo(map);
-  (D.chargers||[]).forEach(c=>L.marker([c.lat,c.lng],{zIndexOffset:9600,keyboard:false,title:c.name,icon:L.divIcon({className:"",html:`<div class="scpin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5L5 13.4h5.6l-1.3 8.1 8.3-11h-5.7z"/></svg></div>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]})})
+  (D.chargers||[]).forEach(c=>CHM.push({c,m:L.marker([c.lat,c.lng],{zIndexOffset:9600,keyboard:false,title:c.name,icon:L.divIcon({className:"",html:`<div class="scpin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 2.5L5 13.4h5.6l-1.3 8.1 8.3-11h-5.7z"/></svg></div>`,iconSize:[26,26],iconAnchor:[13,13],popupAnchor:[0,-14]})})
     .bindTooltip(esc(c.name),{direction:"top",offset:[0,-12],className:"rtip",opacity:1})
-    .bindPopup(()=>`<div class="pop" style="padding-top:14px"><h3>⚡ ${esc(c.name)}</h3><div class="en">${c.stalls} 个桩 · 最高 ${c.kw} kW</div><div class="note">${esc(c.addr)}</div><div class="tip">${esc(c.day)}</div>${navHTML(c)}</div>`,{maxWidth:360,minWidth:240}).addTo(map));
+    .bindPopup(()=>`<div class="pop" style="padding-top:14px"><h3>⚡ ${esc(c.name)}</h3><div class="en">${c.stalls} 个桩 · 最高 ${c.kw} kW</div><div class="note">${esc(c.addr)}</div><div class="tip">${esc(c.day)}</div>${navHTML(c)}</div>`,{maxWidth:360,minWidth:240}).addTo(map)}));
 }
 // A time label centred on a point; tapping (or hovering) it shows where the leg goes from and to.
 function lblMarker(ll,html,tip,opts){
@@ -816,7 +818,7 @@ function tabItin(el){
 function syncItin(){
   if(!map) return;
   if(itinLayer){map.removeLayer(itinLayer);itinLayer=null}
-  const it=mapItin(); map.getContainer().classList.toggle("routemode",!!it); if(!it){declutter();return}
+  const it=mapItin(); map.getContainer().classList.toggle("routemode",!!it); if(!it){declutter();syncChargers();return}
   itinLayer=L.layerGroup(); ROUTECOL={};
   it.days.forEach((d,i)=>{if(it.day!=="all"&&it.day!==i)return;const col=DAYC[i%DAYC.length];
     if(state.tab==="trip")d.stops.forEach(id=>{if(!ROUTECOL[id])ROUTECOL[id]=col});
@@ -829,7 +831,12 @@ function syncItin(){
       num++; L.marker([p.lat,p.lng],{interactive:false,zIndexOffset:5000,icon:L.divIcon({className:"",html:`<div class="onum" style="background:${col}">${num}</div>`,iconSize:[20,20],iconAnchor:[-6,26]})}).addTo(itinLayer);
     });
   });
-  itinLayer.addTo(map); declutter();
+  itinLayer.addTo(map); declutter(); syncChargers();
+}
+function syncChargers(){
+  CHM.forEach(({c,m})=>{const el=m.getElement()&&m.getElement().querySelector(".scpin");if(!el)return;
+    const ds=c.days||[], i=state.tab!=="trip"?-1:TRIPDAY==="all"?(ds.length?ds[ds.length-1]:-1):(ds.includes(TRIPDAY)?TRIPDAY:-1);
+    el.classList.toggle("on",i>=0); if(i>=0)el.style.setProperty("--dc",DAYC[i%DAYC.length]); else el.style.removeProperty("--dc")});
 }
 function fitItin(){const s=itinStops();if(!s||!s.size)return;const ll=[...s].map(getPt).filter(Boolean).map(p=>[p.lat,p.lng]);if(!ll.length)return;const b=L.latLngBounds(ll);map.fitBounds(b,{padding:[60,60],maxZoom:12})}
 function tabBook(el){
