@@ -91,6 +91,16 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .scpin svg{width:15px;height:15px;display:block;fill:#ffd23f}
 .scmini{width:22px;height:22px;border-radius:50%;background:#1d2a30;border:2.5px solid var(--dc);box-sizing:border-box;display:flex;align-items:center;justify-content:center}
 .scmini svg{width:12px;height:12px;display:block;fill:#ffd23f}
+.viewrow{display:flex;gap:8px;align-items:center}
+#tomap{display:none}
+body.planfirst #tomap{display:inline-flex}
+body.planfirst #toplan{display:none}
+body.planfirst .app{grid-template-columns:minmax(0,1fr)}
+body.planfirst .mapwrap{display:none}
+body.planfirst .panel{max-width:760px;width:100%;margin:0 auto;border-right:0}
+body.planfirst .controls,body.planfirst .search,body.planfirst .tabs{display:none}
+body.planfirst .head{border-bottom:0;padding-top:28px}
+body.planfirst .head h1{font-size:32px}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
 .tend{font-size:12.5px;color:var(--muted);padding:6px 0 0 30px;border-top:1px dashed var(--line)}
@@ -350,11 +360,15 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
   .tabbody{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(var(--sheet-h,78px) + 12px)}
   .leaflet-control-zoom{display:none}
+  body.planfirst .panel{position:fixed;inset:0;height:100%;border-radius:0;box-shadow:none;max-width:none}
+  body.planfirst .sheetbar{display:none}
+  body.planfirst .head h1,body.planfirst .head .sub{display:block}
+  body.planfirst .head{padding-top:max(20px,env(safe-area-inset-top,0px))}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 
-<div class="app">
+<div class="app" id="app">
   <aside class="panel" id="panel">
     <div class="sheetbar" id="sheetbar" role="button" tabindex="0" aria-label="展开或收起列表" aria-expanded="false">
       <span class="grab" aria-hidden="true"></span>
@@ -363,6 +377,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
     <div class="head">
       <h1>Tampa Trip</h1>
       <div class="sub" id="sub">12 月 24 日 – 12 月 29 日 · 住 Indian Rocks Beach</div>
+      <div class="viewrow"><button class="btn" id="tomap" type="button">查看地图</button><button class="linkbtn" id="toplan" type="button">只看行程</button></div>
       <div class="controls">
         <div class="seg" role="group" aria-label="类别">
           <button id="c-all" data-cat="all" aria-pressed="true">全部</button>
@@ -451,11 +466,13 @@ fetch("data.json").then(r=>r.json()).then(data=>{
   HOME={...D.home,id:"home",home:true}; HOTEL=D.hotel?{...D.hotel,id:"hotel",hotelpt:true}:null;
   fillBases();
   const w=D.notes.filter(isWinter).length;
-  starOnly=load("staronly",false); initMap(); bind(); initSheet(); render(); initMy();
+  starOnly=load("staronly",false); document.body.classList.add("planfirst"); initMap(); bind(); initSheet(); render(); initMy();
 }).catch(e=>{$("#sub").textContent="数据加载失败，请刷新页面。"});
 
 function bind(){
   document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;save("cat",state.cat);render()});
+  $("#tomap").onclick=()=>setView(false,TRIPDAY);
+  $("#toplan").onclick=()=>setView(true);
   $("#base").onchange=e=>{state.base=e.target.value;save("base2",state.base);render()};
   $("#staronly").onclick=()=>{starOnly=!starOnly;save("staronly",starOnly);render()};
   let qt; $("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();if(state.q&&state.tab!=="list"){state.tab="list"}render()},150)});
@@ -474,7 +491,7 @@ function bind(){
     const pa=e.target.closest("[data-plan]"); if(pa){togglePlan(pa.dataset.plan,+pa.dataset.day,pa);return}
     const tu=e.target.closest("[data-tmv]"); if(tu){const [i,k,dir]=tu.dataset.tmv.split("|").map(Number);moveStop(i,k,dir);return}
     const tr=e.target.closest("[data-trm]"); if(tr){const [i,k]=tr.dataset.trm.split("|").map(Number);const d=PLAN.map(x=>x.slice());d[i].splice(k,1);setPlan(d);return}
-    const tday=e.target.closest("[data-tday]"); if(tday){const v=tday.dataset.tday;TRIPDAY=v==="all"?"all":+v;render();fitItin();const on=document.querySelector(".tday.on");if(on)on.scrollIntoView({block:"nearest"});return}
+    const tday=e.target.closest("[data-tday]"); if(tday){const v=tday.dataset.tday;if(planView()){setView(false,v==="all"?"all":+v);return}TRIPDAY=v==="all"?"all":+v;render();fitItin();const on=document.querySelector(".tday.on");if(on)on.scrollIntoView({block:"nearest"});return}
     const imp=e.target.closest("[data-import]"); if(imp){if(imp.dataset.armed||!PLAN.some(d=>d.length)){const it=D.itins.find(x=>x.id==="mine");setPlan(TDAYS.map((_,i)=>it.days[i]?it.days[i].stops.slice():[]))}else{imp.dataset.armed="1";imp.textContent="会覆盖现在的行程，再点一次确认"}return}
     const hd=e.target.closest("[data-hide]"); if(hd){if(hd.dataset.armed){hidePlace(hd.dataset.hide,true)}else{hd.dataset.armed="1";hd.textContent="再点一次确认删除"}return}
     const un=e.target.closest("[data-unhide]"); if(un){hidePlace(un.dataset.unhide,false);return}
@@ -682,7 +699,16 @@ function initSheet(){
   addEventListener("resize",()=>setSheet(sheetState,false));
   setSheet("peek",false);
 }
+const planView=()=>document.body.classList.contains("planfirst");
+function setView(plan,day){
+  document.body.classList.toggle("planfirst",plan); state.tab="trip";
+  if(plan){TRIPDAY="all";render();$("#tabbody").scrollTop=0;return}
+  if(day!==undefined)TRIPDAY=day;
+  map.invalidateSize(); render(); if(isPhone())setSheet("half"); const on=document.querySelector(".tday.on"); if(on)on.scrollIntoView({block:"start"});
+  setTimeout(()=>{map.invalidateSize();fitItin()},isPhone()?340:80);
+}
 function goPlace(id){
+  if(planView())setView(false);
   if(isPhone()&&sheetState!=="peek") setSheet("peek");
   const p=getPt(id); if(!p) return;
   if(!markers[id]){ if(state.cat!=="all"&&state.cat!==p.cat){state.cat=p.cat;save("cat",state.cat)} if(!p.mine&&countOf(p)===0){state.winter=false;save("winter",false)} if(state.q&&score(p,state.q)===0){state.q="";$("#q").value=""} render(); }
@@ -799,8 +825,8 @@ function tabTrip(el){
       ${rows||(rd&&rd.tips?"":`<div class="note">还没有安排</div>`)}${tail}${end}</div>`;
   });
   el.innerHTML=h+`</div>`;
-  el.querySelectorAll("[data-tcard]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("button,select,a,[data-go],[data-sc]"))return;const i=+c.dataset.tcard;if(TRIPDAY===i)return;TRIPDAY=i;render();fitItin()}));
-  el.querySelectorAll("[data-sc]").forEach(b=>b.addEventListener("click",()=>{const o=CHM.find(x=>x.c.id===b.dataset.sc);if(o){map.setView(o.m.getLatLng(),Math.max(map.getZoom(),12));o.m.openPopup()}}));
+  el.querySelectorAll("[data-tcard]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("button,select,a,[data-go],[data-sc]"))return;const i=+c.dataset.tcard;if(planView()){setView(false,i);return}if(TRIPDAY===i)return;TRIPDAY=i;render();fitItin()}));
+  el.querySelectorAll("[data-sc]").forEach(b=>b.addEventListener("click",()=>{const o=CHM.find(x=>x.c.id===b.dataset.sc);if(o){if(planView())setView(false);map.setView(o.m.getLatLng(),Math.max(map.getZoom(),12));o.m.openPopup()}}));
   el.querySelectorAll("[data-tedit]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.tedit;EDITD.has(i)?EDITD.delete(i):EDITD.add(i);renderTab()}));
   el.querySelectorAll("[data-tmove]").forEach(s=>s.addEventListener("change",()=>{const [i,k]=s.dataset.tmove.split("|").map(Number);const j=+s.value;if(j===i)return;const d=PLAN.map(x=>x.slice());const [id]=d[i].splice(k,1);if(!d[j].includes(id))d[j].push(id);setPlan(d)}));
 }
@@ -843,7 +869,7 @@ function syncChargers(){
     const ds=c.days||[], i=state.tab!=="trip"?-1:TRIPDAY==="all"?(ds.length?ds[ds.length-1]:-1):(ds.includes(TRIPDAY)?TRIPDAY:-1);
     el.classList.toggle("on",i>=0); if(i>=0)el.style.setProperty("--dc",DAYC[i%DAYC.length]); else el.style.removeProperty("--dc")});
 }
-function fitItin(){const s=itinStops();if(!s||!s.size)return;const ll=[...s].map(getPt).filter(Boolean).map(p=>[p.lat,p.lng]);if(!ll.length)return;const b=L.latLngBounds(ll);map.fitBounds(b,{padding:[60,60],maxZoom:12})}
+function fitItin(){const s=itinStops();if(!s||!s.size)return;const ll=[...s].map(getPt).filter(Boolean).map(p=>[p.lat,p.lng]);if(!ll.length)return;const b=L.latLngBounds(ll);map.fitBounds(b,{paddingTopLeft:[40,40],paddingBottomRight:[40,isPhone()?sheetH(sheetState)+24:40],maxZoom:12})}
 function tabBook(el){
   const row=p=>`<div class="brow"><span class="lthumb ${p.cat}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span><span class="ct">${p.count}</span></span>
     <div style="min-width:0;display:flex;flex-direction:column;gap:5px"><div class="bn" data-go="${p.id}">${esc(p.en)} <span class="note">${esc(p.zh)}</span></div>
