@@ -98,7 +98,7 @@ body.planfirst #toplan{display:none}
 body.planfirst .app{grid-template-columns:minmax(0,1fr)}
 body.planfirst .mapwrap{display:none}
 body.planfirst .panel{max-width:760px;width:100%;margin:0 auto;border-right:0}
-body.planfirst .controls,body.planfirst .search,body.planfirst .tabs{display:none}
+.head .controls,.head .search,.tabs{display:none}
 body.planfirst .head{border-bottom:0;padding-top:28px}
 body.planfirst .head h1{font-size:32px}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
@@ -462,11 +462,11 @@ function save(k,v){try{localStorage.setItem("tpa_"+k,JSON.stringify(v))}catch(e)
 fetch("data.json").then(r=>r.json()).then(data=>{
   D=data; D.noteById={}; D.notes.forEach(n=>D.noteById[n.id]=n);
   D.placeById={}; const mxi={}; D.mx.ids.forEach((id,i)=>mxi[id]=i); D.places.forEach(p=>{D.placeById[p.id]=p;p._i=mxi[p.id]});
-  state.cat=load("cat","all"); if(state.cat==="stay")state.cat="all"; state.winter=false; state.base=load("base2","home"); state.tab="trip";
+  state.cat="all"; state.winter=false; state.base=load("base2","home"); state.tab="trip";
   HOME={...D.home,id:"home",home:true}; HOTEL=D.hotel?{...D.hotel,id:"hotel",hotelpt:true}:null;
   fillBases();
   const w=D.notes.filter(isWinter).length;
-  starOnly=load("staronly",false); document.body.classList.add("planfirst"); initMap(); bind(); initSheet(); render(); initMy();
+  starOnly=false; document.body.classList.add("planfirst"); initMap(); bind(); initSheet(); render(); initMy();
 }).catch(e=>{$("#sub").textContent="数据加载失败，请刷新页面。"});
 
 function bind(){
