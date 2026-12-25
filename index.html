@@ -377,7 +377,7 @@ h3.th{display:flex;justify-content:space-between;align-items:center;gap:8px}
     <div class="head">
       <h1>Tampa Trip</h1>
       <div class="sub" id="sub">12 月 24 日 – 12 月 29 日 · 住 Indian Rocks Beach</div>
-      <div class="viewrow"><button class="btn" id="tomap" type="button">查看地图</button><button class="linkbtn" id="toplan" type="button">只看行程</button></div>
+      <div class="viewrow"><button class="btn" id="tomap" type="button">查看地图</button></div>
       <div class="controls">
         <div class="seg" role="group" aria-label="类别">
           <button id="c-all" data-cat="all" aria-pressed="true">全部</button>
@@ -472,7 +472,6 @@ fetch("data.json").then(r=>r.json()).then(data=>{
 function bind(){
   document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{state.cat=b.dataset.cat;save("cat",state.cat);render()});
   $("#tomap").onclick=()=>setView(false,TRIPDAY);
-  $("#toplan").onclick=()=>setView(true);
   $("#base").onchange=e=>{state.base=e.target.value;save("base2",state.base);render()};
   $("#staronly").onclick=()=>{starOnly=!starOnly;save("staronly",starOnly);render()};
   let qt; $("#q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();if(state.q&&state.tab!=="list"){state.tab="list"}render()},150)});
