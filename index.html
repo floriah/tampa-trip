@@ -101,6 +101,13 @@ body.planfirst .panel{max-width:760px;width:100%;margin:0 auto;border-right:0}
 .head .controls,.head .search,.tabs{display:none}
 body.planfirst .head{border-bottom:0;padding-top:28px}
 body.planfirst .head h1{font-size:32px}
+.catlist{display:flex;flex-direction:column;gap:10px}
+.catrow{border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--panel)}
+.catrow.starred{background:color-mix(in srgb,var(--star) 9%,var(--panel))}
+.cth{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center}
+.catrow .nmx{font-weight:500;cursor:pointer}
+.cq{font-size:13px;line-height:1.55;padding-left:2px}
+.cq .sent{margin-right:4px}
 .tdsub{font-size:12.5px;color:var(--muted);margin:-2px 0 0}
 .tdtips{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink)}
 .tend{font-size:12.5px;color:var(--muted);padding:6px 0 0 30px;border-top:1px dashed var(--line)}
@@ -434,7 +441,7 @@ function planMenuHTML(id){return `<div class="planmenu" hidden><div class="pmh">
 function addBtnHTML(id){const on=inPlan(id);return `<button class="staric addic${on?" on":""}" data-planmenu="${id}" title="加入行程" aria-label="加入行程">${plusSVG(on)}</button>`}
 let STARS=new Set(), starDoc=null, starOnly=false;
 let INBOX=[], inboxCol=null;
-let CHM=[], HOTEL=null, HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
+let TRIPCAT=null, CHM=[], HOTEL=null, HOME=null, EDITD=new Set(), ROUTECOL={}, planFitted=false;
 let MY=[], myCol=null, myMode="loading", ADD=null, picking=false, routeLayer=null;
 const norm=s=>String(s||"").toLowerCase();
 const AIRPORT={id:"airport-pt",en:"TPA 机场",zh:"Tampa 国际机场",name:"Tampa International Airport",lat:APT[0],lng:APT[1],airport:true};
@@ -490,7 +497,7 @@ function bind(){
     const pa=e.target.closest("[data-plan]"); if(pa){togglePlan(pa.dataset.plan,+pa.dataset.day,pa);return}
     const tu=e.target.closest("[data-tmv]"); if(tu){const [i,k,dir]=tu.dataset.tmv.split("|").map(Number);moveStop(i,k,dir);return}
     const tr=e.target.closest("[data-trm]"); if(tr){const [i,k]=tr.dataset.trm.split("|").map(Number);const d=PLAN.map(x=>x.slice());d[i].splice(k,1);setPlan(d);return}
-    const tday=e.target.closest("[data-tday]"); if(tday){const v=tday.dataset.tday;if(planView()){setView(false,v==="all"?"all":+v);return}TRIPDAY=v==="all"?"all":+v;render();fitItin();const on=document.querySelector(".tday.on");if(on)on.scrollIntoView({block:"nearest"});return}
+    const tday=e.target.closest("[data-tday]"); if(tday){TRIPCAT=null;state.cat="all";const v=tday.dataset.tday;if(planView()){setView(false,v==="all"?"all":+v);return}TRIPDAY=v==="all"?"all":+v;render();fitItin();const on=document.querySelector(".tday.on");if(on)on.scrollIntoView({block:"nearest"});return}
     const imp=e.target.closest("[data-import]"); if(imp){if(imp.dataset.armed||!PLAN.some(d=>d.length)){const it=D.itins.find(x=>x.id==="mine");setPlan(TDAYS.map((_,i)=>it.days[i]?it.days[i].stops.slice():[]))}else{imp.dataset.armed="1";imp.textContent="会覆盖现在的行程，再点一次确认"}return}
     const hd=e.target.closest("[data-hide]"); if(hd){if(hd.dataset.armed){hidePlace(hd.dataset.hide,true)}else{hd.dataset.armed="1";hd.textContent="再点一次确认删除"}return}
     const un=e.target.closest("[data-unhide]"); if(un){hidePlace(un.dataset.unhide,false);return}
@@ -799,11 +806,27 @@ function tabPlan(el){
 }
 function curItin(){return D.itins.find(x=>x.id===ITIN.id)||D.itins[0]}
 function dayEnds(i){const n=TDAYS.length-1;return [i===0?null:i===1?"hotel":"home",i===0?"hotel":i===n?null:"home"]}
-function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.day};if(state.tab==="trip"&&PLAN.some(d=>d.length))return {days:PLAN.map((s,i)=>{const st=s.filter(id=>getPt(id));return {stops:st.length?[dayEnds(i)[0],...st,dayEnds(i)[1]].filter(Boolean):[]}}),day:TRIPDAY};return null}
+function mapItin(){if(state.tab==="itin")return {days:curItin().days,day:ITIN.day};if(state.tab==="trip"&&!TRIPCAT&&PLAN.some(d=>d.length))return {days:PLAN.map((s,i)=>{const st=s.filter(id=>getPt(id));return {stops:st.length?[dayEnds(i)[0],...st,dayEnds(i)[1]].filter(Boolean):[]}}),day:TRIPDAY};return null}
 function itinStops(){const it=mapItin();if(!it)return null;const s=new Set();it.days.forEach((d,i)=>{if(it.day==="all"||it.day===i)d.stops.forEach(id=>s.add(id))});return s}
+function catListHTML(cat){
+  const ps=[...D.places.filter(p=>p.cat===cat&&!HIDDEN.has(p.id)&&(p.mentions||[]).length),...MY.filter(p=>p.cat===cat)]
+    .sort((a,b)=>(STARS.has(b.id)-STARS.has(a.id))||countOf(b)-countOf(a)||dmin(a)-dmin(b));
+  const q=(m)=>{const n=D.noteById[m.n];return `<div class="cq ${m.s}"><span class="sent ${m.s}">${SENT[m.s]}</span> ${esc(m.q)}${n?` <span class="note">— ${esc(n.author)}</span>`:""}</div>`};
+  return `<div class="catlist">${ps.map(p=>{const ms=p.mine?[]:(p.mentions||[]);const g=ms.filter(m=>m.s==="good"),b=ms.filter(m=>m.s==="bad"),on=STARS.has(p.id);
+    const picks=[...g.slice(0,2),...b.slice(0,1)];
+    return `<div class="catrow${on?" starred":""}"><div class="cth"><span class="lthumb ${p.cat}${on?" starred":""}"><span class="ph" ${p.thumb?`style="background-image:url('${p.thumb}')"`:""}>${p.thumb?"":p.icon}</span>${countOf(p)?`<span class="ct">${countOf(p)}</span>`:""}</span>
+      <div style="min-width:0"><div class="nmx" data-go="${p.id}">${esc(p.en)} <span class="note">${esc(p.zh||"")}</span></div>
+      <div class="pmeta"><span>${p.mine?"自己添加":esc(AREA[p.area]||"")}</span>${g.length?`<span class="g">推荐 ${g.length}</span>`:""}${b.length?`<span class="b">避雷 ${b.length}</span>`:""}<span>离住处 ${dmin(p)} 分钟</span></div></div></div>
+      ${p.mine?(p.good?`<div class="cq good"><span class="sent good">推荐</span> ${esc(p.good)}</div>`:"")+(p.bad?`<div class="cq bad"><span class="sent bad">避雷</span> ${esc(p.bad)}</div>`:""):picks.map(q).join("")}
+      ${ms.length>picks.length?`<button class="linkbtn" data-go="${p.id}">看全部 ${ms.length} 条</button>`:""}</div>`}).join("")}</div>`;
+}
+function bindTripCats(el){
+  el.querySelectorAll("[data-tcat]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();TRIPCAT=TRIPCAT===b.dataset.tcat?null:b.dataset.tcat;state.cat=TRIPCAT||"all";render();$("#tabbody").scrollTop=0}));
+}
 function tabTrip(el){
   const n=PLAN.reduce((a,d)=>a+d.length,0), ref=D.itins.find(x=>x.id==="mine");
-  let h=`<div class="sec">    <div class="daybar"><button data-tday="all" aria-pressed="${TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}</div>`;
+  let h=`<div class="sec">    <div class="daybar"><button data-tday="all" aria-pressed="${!TRIPCAT&&TRIPDAY==="all"}">全部</button>${TDAYS.map((d,i)=>`<button data-tday="${i}" aria-pressed="${!TRIPCAT&&TRIPDAY===i}" style="border-color:${DAYC[i%DAYC.length]}">${d.d}</button>`).join("")}<button data-tcat="eat" aria-pressed="${TRIPCAT==="eat"}">吃的</button><button data-tcat="play" aria-pressed="${TRIPCAT==="play"}">玩的</button></div>`;
+  if(TRIPCAT){el.innerHTML=h+catListHTML(TRIPCAT)+`</div>`;bindTripCats(el);return}
   TDAYS.forEach((d,i)=>{
     const stops=PLAN[i].map(getPt).filter(Boolean), [s0,s1]=dayEnds(i).map(x=>x&&getPt(x)), rd=ref&&ref.days[i]; let tot=0;
     const chg=(rd&&rd.charge)||[], chgRow=x=>{const c=(D.chargers||[]).find(y=>y.id===x.sc);if(!c)return "";
@@ -826,6 +849,7 @@ function tabTrip(el){
   el.innerHTML=h+`</div>`;
   el.querySelectorAll("[data-tcard]").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("button,select,a,[data-go],[data-sc]"))return;const i=+c.dataset.tcard;if(planView()){setView(false,i);return}if(TRIPDAY===i)return;TRIPDAY=i;render();fitItin()}));
   el.querySelectorAll("[data-sc]").forEach(b=>b.addEventListener("click",()=>{const o=CHM.find(x=>x.c.id===b.dataset.sc);if(o){if(planView())setView(false);map.setView(o.m.getLatLng(),Math.max(map.getZoom(),12));o.m.openPopup()}}));
+  bindTripCats(el);
   el.querySelectorAll("[data-tedit]").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.tedit;EDITD.has(i)?EDITD.delete(i):EDITD.add(i);renderTab()}));
   el.querySelectorAll("[data-tmove]").forEach(s=>s.addEventListener("change",()=>{const [i,k]=s.dataset.tmove.split("|").map(Number);const j=+s.value;if(j===i)return;const d=PLAN.map(x=>x.slice());const [id]=d[i].splice(k,1);if(!d[j].includes(id))d[j].push(id);setPlan(d)}));
 }
