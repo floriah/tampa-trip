@@ -625,7 +625,7 @@ function declutter(){
   const size=map.getSize(), taken=[], k=pinK(), dots=[];
   if(dotLayer){map.removeLayer(dotLayer);dotLayer=null}
   const list=Object.values(markers).sort((a,b)=>(b._p.id===state.sel)-(a._p.id===state.sel)||pri(b._p)-pri(a._p));
-  const rset=itinStops();
+  const rset=itinStops()||(TRIPCAT&&state.tab==="trip"?new Set(list.filter(m=>m._p.cat===TRIPCAT).map(m=>m._p.id)):null);
   if(rset){list.forEach(m=>{const hm=L.latLng(m._p.lat,m._p.lng);if(!m.getLatLng().equals(hm))m.setLatLng(hm);const show=rset.has(m._p.id);if(show&&!map.hasLayer(m))m.addTo(map);if(!show&&map.hasLayer(m)&&!m.isPopupOpen())map.removeLayer(m);const el=m.getElement();if(el){el.classList.remove("nolabel");const pin=el.querySelector(".pin"),col=ROUTECOL[m._p.id];if(pin){if(col){pin.style.setProperty("--c",col);pin.classList.add("dayc")}else{pin.style.removeProperty("--c");pin.classList.remove("dayc")}}}});return}
   const ap=map.latLngToContainerPoint(APT), hp=map.latLngToContainerPoint([HOME.lat,HOME.lng]);
   taken.push([ap.x-19,ap.y-19,ap.x+19,ap.y+19],[ap.x-38,ap.y+21,ap.x+38,ap.y+43],[hp.x-22,hp.y-22,hp.x+22,hp.y+22],[hp.x-28,hp.y+23,hp.x+28,hp.y+46]);
@@ -820,8 +820,12 @@ function catListHTML(cat){
       ${p.mine?(p.good?`<div class="cq good"><span class="sent good">推荐</span> ${esc(p.good)}</div>`:"")+(p.bad?`<div class="cq bad"><span class="sent bad">避雷</span> ${esc(p.bad)}</div>`:""):picks.map(q).join("")}
       ${ms.length>picks.length?`<button class="linkbtn" data-go="${p.id}">看全部 ${ms.length} 条</button>`:""}</div>`}).join("")}</div>`;
 }
+function fitCat(){map.invalidateSize();const ll=Object.values(markers).filter(m=>m._p.cat===TRIPCAT).map(m=>[m._p.lat,m._p.lng]);if(!ll.length)return;
+  map.fitBounds(L.latLngBounds(ll),{paddingTopLeft:[40,40],paddingBottomRight:[40,isPhone()?sheetH(sheetState)+24:40],maxZoom:12})}
 function bindTripCats(el){
-  el.querySelectorAll("[data-tcat]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();TRIPCAT=TRIPCAT===b.dataset.tcat?null:b.dataset.tcat;state.cat=TRIPCAT||"all";render();$("#tabbody").scrollTop=0}));
+  el.querySelectorAll("[data-tcat]").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();TRIPCAT=TRIPCAT===b.dataset.tcat?null:b.dataset.tcat;state.cat=TRIPCAT||"all";
+    if(TRIPCAT&&planView()){document.body.classList.remove("planfirst");map.invalidateSize();if(isPhone())setSheet("half")}
+    render();$("#tabbody").scrollTop=0;if(TRIPCAT)setTimeout(fitCat,isPhone()?340:80)}));
 }
 function tabTrip(el){
   const n=PLAN.reduce((a,d)=>a+d.length,0), ref=D.itins.find(x=>x.id==="mine");
